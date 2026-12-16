@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Quote } from "lucide-react";
+import { ArrowRight, Handshake, Lightbulb, Quote, RefreshCw, Users } from "lucide-react";
 import { PageHero, Section, SectionHeading } from "@/components/site/bits";
-import { CtaTrio, Photo, Prose, StatBand } from "@/components/site/blocks";
+import { CtaTrio, Photo, Prose, SponsorGrid, StatBand } from "@/components/site/blocks";
 import {
   advisors,
   beliefs,
   board,
   boardRecruiting,
+  coreValues,
   creed,
   founder,
   history,
@@ -25,15 +26,19 @@ import { site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "SUPERGirls SHINE Foundation’s mission, story, founder, board and partners.",
+  description: "SUPERGirls SHINE Foundation’s mission, vision, core values, HERstory, team and partners.",
 };
 
 const jump = [
-  { href: "#story", label: "Our story" },
-  { href: "#founder", label: "Founder" },
-  { href: "#board", label: "Board" },
+  { href: "#mission", label: "Mission" },
+  { href: "#vision", label: "Vision" },
+  { href: "#values", label: "Core Values" },
+  { href: "#herstory", label: "Our HERstory" },
+  { href: "#team", label: "Team" },
   { href: "#partners", label: "Partners" },
 ];
+
+const valueIcons = [Lightbulb, RefreshCw, Handshake, Users];
 
 export default function AboutPage() {
   return (
@@ -54,23 +59,40 @@ export default function AboutPage() {
 
       <Section>
         <div className="grid gap-6 md:grid-cols-2">
-          <div className="rounded-3xl bg-[var(--brand-petrol)] p-8 text-white">
+          <div id="mission" className="rounded-3xl bg-[var(--brand-petrol)] p-8 text-white">
             <h2 className="text-sm font-semibold tracking-[0.2em] text-brand-teal-light uppercase">Our mission</h2>
             <p className="mt-3 text-2xl leading-snug font-medium">{mission}</p>
           </div>
-          <div className="rounded-3xl bg-secondary p-8">
+          <div id="vision" className="rounded-3xl bg-secondary p-8">
             <h2 className="text-sm font-semibold tracking-[0.2em] text-brand-teal uppercase">Our vision</h2>
             <p className="mt-3 text-2xl leading-snug font-medium">{vision}</p>
           </div>
+        </div>
+
+        <div id="values" className="mt-16">
+          <SectionHeading center eyebrow="Core values" title={coreValues.values.join(". ") + "."} lead={coreValues.note} className="mx-auto max-w-3xl" />
+          <ul className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
+            {coreValues.values.map((v, i) => {
+              const Icon = valueIcons[i % valueIcons.length];
+              return (
+                <li key={v} className="rounded-3xl border bg-card p-6 text-center">
+                  <span className="mx-auto grid size-14 place-items-center rounded-full bg-accent text-accent-foreground">
+                    <Icon className="size-6" aria-hidden />
+                  </span>
+                  <p className="mt-4 text-lg font-semibold">{v}</p>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </Section>
 
       <StatBand stats={impactStats} />
 
-      <Section id="story">
+      <Section id="herstory">
         <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr]">
           <div>
-            <SectionHeading eyebrow="Our story" title="The history of SUPERGirls SHINE" />
+            <SectionHeading eyebrow="Our HERstory" title="The HERstory of SUPERGirls SHINE" />
             <Prose className="mt-6">
               {history.map((p, i) => (
                 <p key={i}>{p}</p>
@@ -97,7 +119,7 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      <Section id="founder" className="bg-secondary/60">
+      <Section id="team" className="bg-secondary/60">
         <div className="grid items-start gap-12 lg:grid-cols-[0.8fr_1.2fr]">
           <div className="lg:sticky lg:top-28">
             <div className="overflow-hidden rounded-3xl">
@@ -107,7 +129,7 @@ export default function AboutPage() {
             <p className="text-muted-foreground">{founder.person.role}</p>
           </div>
           <div>
-            <SectionHeading eyebrow="Meet our founder" title="“I love science and math!”" />
+            <SectionHeading eyebrow="Our team · Meet our founder" title="“I love science and math!”" />
             <figure className="mt-6 rounded-2xl bg-card p-6 shadow-sm">
               <Quote className="size-6 text-brand-teal" aria-hidden />
               <blockquote className="mt-2 text-lg leading-relaxed font-medium">{founder.quote}</blockquote>
@@ -125,7 +147,7 @@ export default function AboutPage() {
       </Section>
 
       <Section id="board">
-        <SectionHeading eyebrow="Leadership" title="Our board" lead={boardRecruiting} />
+        <SectionHeading eyebrow="Our team" title="Our board" lead={boardRecruiting} />
         <p className="mt-4">
           <a href={`mailto:${site.boardEmail}`} className="font-semibold text-primary hover:underline">
             {site.boardEmail}
@@ -191,13 +213,7 @@ export default function AboutPage() {
         </div>
 
         <h3 className="mt-16 text-center text-xl font-semibold">2024 sponsors</h3>
-        <ul className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-          {sponsors.map((s) => (
-            <li key={s.name} className="flex h-28 items-center justify-center rounded-2xl bg-white p-5">
-              <Image src={s.logo.src} alt={s.logo.alt} width={s.logo.width} height={s.logo.height} sizes="200px" className="max-h-16 w-auto object-contain" />
-            </li>
-          ))}
-        </ul>
+        <SponsorGrid partners={sponsors} className="mt-8" />
       </Section>
 
       <CtaTrio />

@@ -8,17 +8,19 @@ export type Img = {
   height: number;
 };
 
-export type NavItem = { href: string; label: string };
+export type NavItem = { href: string; label: string; external?: boolean; children?: NavItem[] };
 
 export type Program = {
   slug: string;
+  /** Shown in the menu and on the home page. Others are listed lower on /programs. */
+  featured?: boolean;
   name: string;
   audience: string;
   summary: string;
   image: Img;
   intro: string[];
-  highlightsTitle: string;
-  highlights: string[];
+  highlightsTitle?: string;
+  highlights?: string[];
   benefits?: { title: string; items: string[] };
   cta: { label: string; href: string };
 };

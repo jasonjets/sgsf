@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, CalendarDays, Heart, MapPin } from "lucide-react";
-import type { GalleryAlbum, Img, NewsPost, Program, SgsfEvent, Stat } from "@/content/types";
+import type { GalleryAlbum, Img, NewsPost, Partner, Program, SgsfEvent, Stat } from "@/content/types";
 import { dateParts, fmtDate } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { Eyebrow, Section } from "./bits";
@@ -21,11 +21,15 @@ export function Photo({ img, className, sizes, priority }: { img: Img; className
 }
 
 export function StatBand({ stats, className }: { stats: Stat[]; className?: string }) {
+  const cols = { 3: "lg:grid-cols-3", 4: "lg:grid-cols-4", 5: "lg:grid-cols-5" }[stats.length] ?? "lg:grid-cols-4";
   return (
-    <section aria-label="Our impact" className={cn("border-y bg-card px-4 sm:px-6", className)}>
-      <dl className="mx-auto grid max-w-7xl grid-cols-2 lg:grid-cols-4">
+    <section aria-label="Our impact" className={cn("border-y bg-card", className)}>
+      <dl className={cn("mx-auto grid max-w-7xl grid-cols-2 gap-px bg-border", cols)}>
         {stats.map((s, i) => (
-          <div key={s.label} className={cn("px-2 py-8 sm:px-6", i % 2 === 0 && "border-r lg:border-r-0", i < 2 && "border-b lg:border-b-0", i > 0 && "lg:border-l")}>
+          <div
+            key={s.label}
+            className={cn("bg-card px-4 py-8 sm:px-6", stats.length % 2 === 1 && i === stats.length - 1 && "col-span-2 lg:col-span-1")}
+          >
             <dt className="sr-only">{s.label}</dt>
             <dd>
               <p className="text-4xl font-semibold tracking-tight text-primary sm:text-5xl">{s.value}</p>
@@ -190,4 +194,27 @@ export function CtaTrio({ title = "Ready to SHINE with us?" }: { title?: string 
 
 export function Prose({ children, className }: { children: React.ReactNode; className?: string }) {
   return <div className={cn("max-w-3xl space-y-4 text-base leading-relaxed text-foreground/85 sm:text-lg", className)}>{children}</div>;
+}
+
+/** Sponsor logos, large, in white cards. The last row is centered. */
+export function SponsorGrid({ partners, className }: { partners: Partner[]; className?: string }) {
+  return (
+    <ul className={cn("flex flex-wrap justify-center gap-4 sm:gap-5", className)}>
+      {partners.map((p) => (
+        <li
+          key={p.name}
+          className="flex h-32 basis-[calc(50%-0.5rem)] items-center justify-center rounded-2xl border bg-white p-5 sm:h-40 sm:basis-[calc(33.333%-0.84rem)] sm:p-7 lg:h-44 lg:basis-[calc(25%-0.94rem)]"
+        >
+          <Image
+            src={p.logo.src}
+            alt={p.logo.alt}
+            width={p.logo.width}
+            height={p.logo.height}
+            sizes="(min-width: 1024px) 300px, (min-width: 640px) 33vw, 50vw"
+            className="max-h-full w-auto max-w-full object-contain"
+          />
+        </li>
+      ))}
+    </ul>
+  );
 }

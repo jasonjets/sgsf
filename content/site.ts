@@ -15,11 +15,17 @@ export const site = {
   email: "Grow@SUPERGirlsSHINE.com",
   boardEmail: "NomGov@SUPERGirlsSHINE.com",
   phone: null as string | null,
-  ein: null as string | null,
+  ein: "47-5124307" as string | null,
   mailingAddress: ["2800 E Broadway Ste C PMB 318", "Pearland, TX 77581"],
 
-  /** Zeffy donation form URL. Until it's set, the Donate page shows mail-in giving only. */
-  zeffyDonateUrl: (process.env.NEXT_PUBLIC_ZEFFY_DONATE_URL || null) as string | null,
+  /** Zeffy donation form (Founders Legacy Fund). Embedded on /donate. */
+  zeffyDonateUrl: (process.env.NEXT_PUBLIC_ZEFFY_DONATE_URL ||
+    "https://www.zeffy.com/en-US/donation-form/sgsfs-founders-legacy-fund-impacting-the-world-together") as string | null,
+
+  /** "Connect with us": the owner's Microsoft Form, until the site's own
+   *  forms are connected to the database. */
+  connectUrl:
+    "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=q3A7nQ_4wkC-9bVZAvLEIYFQytoNhz9FkVeIK_xvZeBUMEpCVTAzUVJaMFdRUlJFTDIyQ1RWNkFIRy4u",
 
   social: [
     { label: "Instagram", href: "https://www.instagram.com/supergirlsshine/" },
@@ -31,54 +37,85 @@ export const site = {
 
   /** Slim bar above the header. Set to null to hide. */
   announcement: {
-    text: "Mentors, sponsors and families: we'd love to hear from you.",
-    href: "/get-involved",
-    cta: "Get involved",
+    text: "Community IMPACT Activation Days are open to the public.",
+    href: "/events",
+    cta: "See events",
   } as { text: string; href: string; cta: string } | null,
 };
 
-/** The one menu: header, mobile menu and footer all read from this. */
+/** The one menu: header, mobile menu and footer all read from this.
+ *  Giving and Connect with us are buttons in the header (see site-header.tsx). */
 export const mainNav: NavItem[] = [
-  { href: "/programs", label: "Programs" },
-  { href: "/events", label: "Events" },
-  { href: "/get-involved", label: "Get Involved" },
-  { href: "/about", label: "About" },
-  { href: "/news", label: "News" },
+  {
+    href: "/about",
+    label: "Who We Are",
+    children: [
+      { href: "/about#mission", label: "Mission" },
+      { href: "/about#vision", label: "Vision" },
+      { href: "/about#values", label: "Core Values" },
+      { href: "/about#herstory", label: "Our HERstory" },
+      { href: "/about#team", label: "Team" },
+    ],
+  },
+  {
+    href: "/programs",
+    label: "Programs",
+    children: [
+      { href: "/programs/mentor-membership", label: "#SUPERGirls in STEM Mentorship Program" },
+      { href: "/programs/internships", label: "Project-Based Internships" },
+      { href: "/programs/global-pen-pal", label: "Global Pen Pal Program" },
+      { href: "/programs", label: "All programs" },
+    ],
+  },
+  { href: "/events", label: "Events", children: [{ href: "/events#calendar", label: "Calendar" }] },
+  {
+    href: "/impact",
+    label: "IMPACT",
+    children: [
+      { href: "/impact#report", label: "IMPACT Report" },
+      { href: "/impact#newsletters", label: "Newsletters" },
+    ],
+  },
 ];
 
 export const footerGroups: { title: string; links: NavItem[] }[] = [
   {
-    title: "For girls & families",
+    title: "Who we are",
     links: [
-      { href: "/programs/mentor-membership", label: "40/40 Mentor Membership" },
-      { href: "/get-involved#join", label: "Join a program" },
-      { href: "/events", label: "Events" },
+      { href: "/about#mission", label: "Mission & vision" },
+      { href: "/about#values", label: "Core values" },
+      { href: "/about#herstory", label: "Our HERstory" },
+      { href: "/about#team", label: "Team" },
+      { href: "/about#partners", label: "Partners" },
     ],
   },
   {
-    title: "For professionals",
+    title: "Programs",
     links: [
+      { href: "/programs/mentor-membership", label: "#SUPERGirls in STEM Mentorship" },
+      { href: "/programs/internships", label: "Project-Based Internships" },
+      { href: "/programs/global-pen-pal", label: "Global Pen Pal Program" },
+      { href: "/programs", label: "All programs" },
+    ],
+  },
+  {
+    title: "Events & IMPACT",
+    links: [
+      { href: "/events#calendar", label: "Calendar" },
+      { href: "/events#gallery", label: "Photo galleries" },
+      { href: "/impact#report", label: "IMPACT Report" },
+      { href: "/impact#newsletters", label: "Newsletters" },
+      { href: "/news", label: "News" },
+    ],
+  },
+  {
+    title: "Get involved",
+    links: [
+      { href: "/donate", label: "Giving" },
+      { href: site.connectUrl, label: "Connect with us", external: true },
       { href: "/get-involved#mentor", label: "Become a mentor" },
       { href: "/get-involved#volunteer", label: "Volunteer" },
-      { href: "/programs/internships", label: "Internships" },
-      { href: "/programs/superlady-network", label: "SUPERLady NetWORK" },
-    ],
-  },
-  {
-    title: "For partners",
-    links: [
       { href: "/get-involved#sponsor", label: "Sponsor SGSF" },
-      { href: "/about#partners", label: "Our partners" },
-      { href: "/donate", label: "Donate" },
-    ],
-  },
-  {
-    title: "About SGSF",
-    links: [
-      { href: "/about", label: "Who we are" },
-      { href: "/about#board", label: "Our board" },
-      { href: "/news", label: "News" },
-      { href: "/get-involved#contact", label: "Contact" },
     ],
   },
 ];

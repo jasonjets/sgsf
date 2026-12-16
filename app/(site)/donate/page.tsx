@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Check, Mail, ShieldCheck } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, Mail, ShieldCheck } from "lucide-react";
 import { PageHero, Section, SectionHeading } from "@/components/site/bits";
 import { Photo } from "@/components/site/blocks";
 import { photos } from "@/content/images";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "Donate",
+  title: "Giving",
   description: "Support SUPERGirls SHINE Foundation. Your gift funds STEM activities, certifications, mentorships, scholarships and internships for underserved girls.",
 };
 
@@ -21,11 +21,13 @@ const funds = [
 
 export default function DonatePage() {
   const zeffy = site.zeffyDonateUrl;
+  // Zeffy serves an iframe-friendly version of each form under /embed/.
+  const zeffyEmbed = zeffy?.replace("/donation-form/", "/embed/donation-form/");
 
   return (
     <>
       <PageHero
-        eyebrow="Donate"
+        eyebrow="Giving"
         title="Invest in a girl’s future in STEM."
         lead="With your donations and partnerships, girls like Kelly become leadHERs today, building a better family, business, economy and community for us all."
       />
@@ -35,9 +37,24 @@ export default function DonatePage() {
           <div>
             {zeffy ? (
               <div className="overflow-hidden rounded-3xl border bg-card shadow-sm">
+                <div className="flex flex-wrap items-center justify-between gap-4 border-b px-6 py-5">
+                  <div>
+                    <p className="text-lg font-semibold">SGSF’s Founders Legacy Fund</p>
+                    <p className="text-sm text-muted-foreground">Give below, or open the secure Zeffy form on its own page.</p>
+                  </div>
+                  <a
+                    href={zeffy}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-11 items-center gap-2 rounded-full bg-brand-teal px-5 text-sm font-semibold text-white hover:bg-[#0b6363]"
+                  >
+                    Give now <ArrowUpRight className="size-4" aria-hidden />
+                    <span className="sr-only"> (opens Zeffy in a new tab)</span>
+                  </a>
+                </div>
                 <iframe
                   title="Donation form powered by Zeffy"
-                  src={zeffy}
+                  src={zeffyEmbed}
                   className="h-[1100px] w-full border-0"
                   allow="payment"
                   allowTransparency

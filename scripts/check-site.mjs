@@ -66,7 +66,7 @@ while (queue.length) {
 
 for (const slug of OLD_SLUGS) {
   const res = await fetch(BASE + slug, { redirect: "manual" });
-  if (slug === "/programs") {
+  if (slug === "/programs" || slug === "/impact") {
     if (res.status !== 200) problems.push(`${slug} should be a live page, got ${res.status}`);
     continue;
   }

@@ -4,10 +4,25 @@ import type { Partner, Person, Stat } from "./types";
 // Copy migrated from the Wix site (about-us, our-founder, meet-our-board,
 // partners, become-a-sponsor), lightly edited for typos.
 
-export const mission = "To equip underserved girls and women with STEM opportunities through early exposure.";
+// Mission, vision, core values and impact figures: supplied by SGSF, December 2026.
+
+export const mission = "To equip untapped talent with STEM+ workforce opportunities through early exposure to advance their economics.";
 
 export const vision =
-  "A national STEM workforce and entrepreneurial pipeline with diverse talent through access, equity and sustainability.";
+  "To bridge economic & sustainable gaps in family, business, & community by creating a STEM pipeline of skilled talent, enabling underserved girls to thrive in leadership, workforce & careers that have traditionally been dominated by men.";
+
+export const coreValues = {
+  values: ["Innovation", "Transformation", "Partnerships", "Community"],
+  note: "All matter in the work and IMPACT we create together.",
+};
+
+export const impactStatement =
+  "Since our establishment in 2016, SGSF has served more than 3,100 students, from middle school to the collegiate level, and young professionals through SGSF Workforce STEM career development programs.";
+
+export const systemicGaps = {
+  title: "We stand where systemic gaps meet untapped potential.",
+  body: "SGSF has served girls in communities hit hardest by poverty, underfunded schools, and digital exclusion across Houston and surrounding areas. We don’t just open doors to STEM. We walk girls through them, with the mentorship, resources, and opportunity to go all the way.",
+};
 
 export const beliefs =
   "We believe that every single girl can triumph, conquer, SHINE and be the best version of herself. Being a SUPERGirl is a mindset that, when developed, IMPACTs others to believe it too! Our organization is here to prove that girls can become the professional, the leader and the woman who will change the world in her own special way through STEM, innovation and leadership.";
@@ -25,16 +40,16 @@ export const creed = [
 
 export const history = [
   "SUPERGirls SHINE Foundation (SGSF) was established on March 11, 2016, as a 501(c)(3) tax-exempt organization focused on STEM, innovation and leadHERship for girls ages 10–17 in underserved and underrepresented communities.",
-  "To date, we have reached over 2,000 SUPERGirls and 107 women leadHERs in industry, worked with more than 9 school districts and 6 university and college partners, and mentored 46 VIP Members.",
+  "Since then, SGSF has served more than 3,100 students, from middle school to the collegiate level, and young professionals through its Workforce STEM career development programs.",
   "Studies show women make up half of the total U.S. college-educated workforce but only 28% of the science and engineering workforce (NSF, 2018), and women of color are even less represented. That is why we work to increase the number of our girls in STEM classes, degrees and careers, a goal we can achieve with community partners, sponsors and mentors like you.",
 ];
 
-/** Figures as published on the old site. SGSF to confirm before launch (CONTENT-TODO.md). */
 export const impactStats: Stat[] = [
-  { value: "2,700+", label: "Girls and young women impacted since 2016" },
-  { value: "200+", label: "Girls each year in industry-led, hands-on STEM experiences" },
-  { value: "100%", label: "Of SUPERGirls graduate from high school" },
-  { value: "9", label: "School districts served, with 6 university and college partners" },
+  { value: "3,100+", label: "Students and young professionals served since 2016" },
+  { value: "100%", label: "Of our students graduate from high school" },
+  { value: "87%", label: "Declare STEM as their college major" },
+  { value: "82%", label: "Attend college debt-free" },
+  { value: "91%", label: "Earn graduate degrees" },
 ];
 
 export const sponsorImpact = [

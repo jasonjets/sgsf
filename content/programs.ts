@@ -1,4 +1,5 @@
 import { photos } from "./images";
+import { site } from "./site";
 import type { Program } from "./types";
 
 // Copy migrated from the Wix site (mentor-membership-program, internships,
@@ -7,7 +8,8 @@ import type { Program } from "./types";
 export const programs: Program[] = [
   {
     slug: "mentor-membership",
-    name: "40/40 Mentor Membership Program",
+    featured: true,
+    name: "#SUPERGirls in STEM Mentorship Program",
     audience: "Girls ages 10–17",
     summary:
       "A 10-month journey, September through June, that matches each SUPERGirl with an industry leader mentor and a community of like-minded girls.",
@@ -71,6 +73,7 @@ export const programs: Program[] = [
   },
   {
     slug: "internships",
+    featured: true,
     name: "Project-Based Internships",
     audience: "College & graduate students",
     summary:
@@ -91,6 +94,19 @@ export const programs: Program[] = [
       "Economics",
     ],
     cta: { label: "Apply for an internship", href: "/get-involved#join" },
+  },
+  {
+    slug: "global-pen-pal",
+    featured: true,
+    name: "Global Pen Pal Program",
+    audience: "New program",
+    summary: "SGSF’s newest program. Full details are coming soon.",
+    image: photos.studentsListening,
+    intro: [
+      "The Global Pen Pal Program is the newest addition to SGSF’s programs. Full program details are coming soon.",
+      "Interested in taking part, or in bringing the program to your school or organization? Connect with us and we’ll follow up as soon as details are available.",
+    ],
+    cta: { label: "Connect with us", href: site.connectUrl },
   },
   {
     slug: "superlady-network",
@@ -115,5 +131,8 @@ export const programs: Program[] = [
     cta: { label: "Nominate or sponsor", href: "/get-involved#sponsor" },
   },
 ];
+
+export const featuredPrograms = programs.filter((p) => p.featured);
+export const otherPrograms = programs.filter((p) => !p.featured);
 
 export const getProgram = (slug: string) => programs.find((p) => p.slug === slug);

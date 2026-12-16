@@ -49,12 +49,12 @@ export default function GetInvolvedPage() {
             <SectionHeading
               eyebrow="Join a program"
               title="Apply to an SGSF program."
-              lead="Parents and guardians apply for the 40/40 Mentor Membership Program for girls 10–17. College and graduate students apply for Collegiate Ambassadors or Project-Based Internships."
+              lead="Parents and guardians apply for the #SUPERGirls in STEM Mentorship Program for girls 10–17. College and graduate students apply for Collegiate Ambassadors or Project-Based Internships."
             />
             <ul className="mt-6 space-y-2 text-sm">
               <li>
                 <Link href="/programs/mentor-membership" className="inline-flex items-center gap-1 font-semibold text-primary hover:gap-2">
-                  About the 40/40 Mentor Membership Program <ArrowRight className="size-4" aria-hidden />
+                  About the #SUPERGirls in STEM Mentorship Program <ArrowRight className="size-4" aria-hidden />
                 </Link>
               </li>
               <li>
@@ -132,7 +132,7 @@ export default function GetInvolvedPage() {
             <SectionHeading
               eyebrow="Sponsor & partner"
               title="Invest in Houston’s future STEM workforce."
-              lead="Whether you sponsor the 40/40 Mentor Membership Program, a school-based program or an event like the SUPERLady Soirée, the outcome is the same: more underserved girls and women gain exposure and access to STEM, innovation, leadHERship and entrepreneurship pathways."
+              lead="Whether you sponsor the #SUPERGirls in STEM Mentorship Program, a school-based program or an event like the SUPERLady Soirée, the outcome is the same: more underserved girls and women gain exposure and access to STEM, innovation, leadHERship and entrepreneurship pathways."
             />
             <ul className="mt-6 space-y-3">
               {sponsorImpact.map((s) => (

@@ -5,14 +5,21 @@ Everything on the site came from the old Wix site (supergirlsshine.wixsite.com/m
 ## Needed for launch
 
 - [ ] **Contact email and phone.** The site uses `Grow@SUPERGirlsSHINE.com` (from the old pre-footer). Is it monitored? Is there a public phone number? → `content/site.ts`
-- [ ] **EIN.** Shown on Donate and in the footer once added. → `content/site.ts`
-- [ ] **Zeffy donation form URL.** Until it's set, Donate shows mail-in giving only. → `NEXT_PUBLIC_ZEFFY_DONATE_URL`
 - [ ] **Mailing address.** The footer address is in Pearland (2800 E Broadway Ste C PMB 318). Confirm it's current.
-- [ ] **Impact numbers.** The old site disagreed with itself: 2,743 vs 2,700+ vs 2,000+ vs "2K" girls impacted, and 82% vs 87% declaring a STEM major. The site now shows 2,700+ girls impacted, 200+ girls a year, a 100% high school graduation rate, and 9 districts with 6 university partners. Confirm each, with a year. → `content/about.ts`
 - [ ] **Who receives form notifications.** Email address(es) for `SGSF_NOTIFY_EMAIL`.
 - [ ] **Sending domain for email.** To verify supergirlsshine.com in Resend, SGSF needs to add DNS records at Bluehost, or at Cloudflare if DNS moves.
 - [ ] **High-resolution logo.** The only file on Wix was 225 px. The site currently uses a vector recreation of the sunburst (`components/brand/sunburst.tsx`).
 - [ ] **Privacy policy and terms:** legal review. Also set how long to keep form data about minors.
+
+## From the owner's December 2026 update
+
+- [x] Mission, vision, core values, impact figures, menu structure, Zeffy form, Tax ID: all on the site now.
+- [ ] **Global Pen Pal Program:** who it's for, how it works, how to sign up. The page currently says details are coming soon. → `content/programs.ts`
+- [ ] **IMPACT Report:** a PDF or the report content, for /impact#report.
+- [ ] **Newsletters:** past issues (PDFs or links), for /impact#newsletters.
+- [ ] **Mission wording:** confirm "to advance their economics" is the intended phrasing.
+- [ ] **Connect with us** goes to her Microsoft Form for now. Once the database is connected, decide whether to switch it to the site's own contact form, so everything lands in one place.
+- [ ] **Collegiate Ambassadors and SUPERLady NetWORK** are kept, but only listed lower on /programs. Confirm whether that's right.
 
 ## Nice to have
 

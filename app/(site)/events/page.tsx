@@ -17,11 +17,11 @@ export default function EventsPage() {
       <PageHero
         eyebrow="Events"
         title="Gatherings that connect SUPERGirls, families, mentors and partners."
-        lead="From the Annual Gathering to the leadHERs Tea and the SUPERLady Soirée, SGSF events bring our community together all year long."
+        lead="Community IMPACT Activation Days are open-to-the-public events that teach students and young professionals skills they can immediately apply."
       />
 
-      <Section>
-        <SectionHeading eyebrow="Upcoming" title={upcoming.length ? "Upcoming events" : "New dates are on the way"} />
+      <Section id="calendar">
+        <SectionHeading eyebrow="Calendar" title={upcoming.length ? "Upcoming events" : "New dates are on the way"} />
         {upcoming.length > 0 ? (
           <div className="mt-8 grid gap-4 md:grid-cols-2">
             {upcoming.map((e) => (

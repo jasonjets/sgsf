@@ -1,13 +1,12 @@
 import Link from "next/link";
 import { ArrowRight, Quote } from "lucide-react";
 import { Eyebrow, Section, SectionHeading } from "@/components/site/bits";
-import { CtaTrio, EventCard, NewsCard, Photo, ProgramCard, SplitFeature, StatBand } from "@/components/site/blocks";
+import { CtaTrio, EventCard, NewsCard, Photo, ProgramCard, SplitFeature, SponsorGrid, StatBand } from "@/components/site/blocks";
 import { ButtonLink } from "@/components/site/button-link";
-import { LogoMarquee } from "@/components/site/logo-marquee";
-import { founder, impactStats, sponsors } from "@/content/about";
+import { founder, impactStatement, impactStats, sponsors, systemicGaps } from "@/content/about";
 import { news, pastEvents, upcomingEvents } from "@/content/events";
 import { photos } from "@/content/images";
-import { programs } from "@/content/programs";
+import { featuredPrograms } from "@/content/programs";
 import { site } from "@/content/site";
 
 export default function HomePage() {
@@ -48,7 +47,7 @@ export default function HomePage() {
             </div>
             <div className="absolute -bottom-5 left-4 hidden rounded-2xl bg-white px-4 py-3 text-[var(--brand-petrol)] shadow-xl sm:block">
               <p className="text-2xl leading-none font-semibold">{impactStats[0].value}</p>
-              <p className="mt-1 text-xs font-medium text-slate-600">girls & young women impacted</p>
+              <p className="mt-1 text-xs font-medium text-slate-600">students served since 2016</p>
             </div>
           </div>
         </div>
@@ -79,7 +78,8 @@ export default function HomePage() {
       </Section>
 
       <Section className="pb-0 sm:pb-0">
-        <SectionHeading center eyebrow="Our impact" title="Exposure + Access = Opportunity" />
+        <SectionHeading center eyebrow="Our IMPACT" title={systemicGaps.title} lead={systemicGaps.body} className="mx-auto max-w-3xl" />
+        <p className="mx-auto mt-4 max-w-3xl text-center text-muted-foreground">{impactStatement}</p>
       </Section>
       <StatBand stats={impactStats} className="mt-10" />
 
@@ -89,14 +89,14 @@ export default function HomePage() {
           <SectionHeading
             eyebrow="Programs"
             title="A path from first spark to first career."
-            lead="From middle school mentorship to college ambassadors and internships, SGSF stays with girls and young women at every step."
+            lead="From middle school mentorship to project-based internships and global pen pals, SGSF stays with girls and young women at every step."
           />
           <ButtonLink href="/programs" variant="outline" size="lg" className="h-11 rounded-full px-5">
             All programs <ArrowRight />
           </ButtonLink>
         </div>
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {programs.map((p) => (
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {featuredPrograms.map((p) => (
             <ProgramCard key={p.slug} program={p} />
           ))}
         </div>
@@ -112,8 +112,8 @@ export default function HomePage() {
           </figcaption>
         </figure>
         <p>
-          <Link href="/about" className="inline-flex items-center gap-1 font-semibold text-primary hover:gap-2">
-            Read our story <ArrowRight className="size-4" aria-hidden />
+          <Link href="/about#herstory" className="inline-flex items-center gap-1 font-semibold text-primary hover:gap-2">
+            Read our HERstory <ArrowRight className="size-4" aria-hidden />
           </Link>
         </p>
       </SplitFeature>
@@ -161,9 +161,7 @@ export default function HomePage() {
               Become a sponsor <ArrowRight className="size-4" aria-hidden />
             </Link>
           </div>
-        </div>
-        <div className="mt-10">
-          <LogoMarquee partners={sponsors} label="Sponsor logos" />
+          <SponsorGrid partners={sponsors} className="mt-10" />
         </div>
       </section>
 

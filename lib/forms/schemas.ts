@@ -53,7 +53,7 @@ export const SPONSOR_INTERESTS = [
 ] as const;
 
 export const JOIN_PROGRAMS = {
-  "mentor-membership": "40/40 Mentor Membership (girls 10–17)",
+  "mentor-membership": "#SUPERGirls in STEM Mentorship (girls 10–17)",
   "collegiate-ambassadors": "Collegiate Ambassador Program (CAPs)",
   internships: "Project-Based Internship",
 } as const;
@@ -109,7 +109,7 @@ export const sponsorSchema = z.object({
 });
 
 /**
- * Program applications. The 40/40 program is for girls 10–17, so it is always
+ * Program applications. The mentorship program is for girls 10–17, so it is always
  * completed by a parent or guardian: we collect the adult's contact details
  * and only the girl's first name, age, grade and school (no child email or
  * phone), which keeps us clear of collecting personal info directly from

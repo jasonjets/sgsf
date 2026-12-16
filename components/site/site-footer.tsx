@@ -36,9 +36,16 @@ export function SiteFooter() {
                 <ul className="mt-4 space-y-2.5 text-sm">
                   {g.links.map((l) => (
                     <li key={l.href}>
-                      <Link href={l.href} className="hover:text-white hover:underline">
-                        {l.label}
-                      </Link>
+                      {l.external ? (
+                        <a href={l.href} target="_blank" rel="noopener noreferrer" className="hover:text-white hover:underline">
+                          {l.label}
+                          <span className="sr-only"> (opens in a new tab)</span>
+                        </a>
+                      ) : (
+                        <Link href={l.href} className="hover:text-white hover:underline">
+                          {l.label}
+                        </Link>
+                      )}
                     </li>
                   ))}
                 </ul>
@@ -82,9 +89,14 @@ export function SiteFooter() {
         </div>
 
         <div className="flex flex-col gap-3 py-6 text-xs text-white/60 md:flex-row md:items-center md:justify-between">
-          <p>
-            © {year} {site.name}. A 501(c)(3) nonprofit organization{site.ein ? ` · EIN ${site.ein}` : ""}. Gifts are tax-deductible as allowed by law.
-          </p>
+          <div className="space-y-1">
+            <p className="text-white/80">
+              {site.name} is a Registered 501(c)(3){site.ein ? ` · Tax ID: ${site.ein}` : ""}
+            </p>
+            <p>
+              © {year} {site.name}. Gifts are tax-deductible as allowed by law.
+            </p>
+          </div>
           <ul className="flex gap-4">
             {legalNav.map((l) => (
               <li key={l.href}>

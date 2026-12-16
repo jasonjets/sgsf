@@ -165,8 +165,7 @@
   body { background: #fff !important; }
 }
 
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
+/* Keep in-page anchors clear of the sticky header. */
+html {
+  scroll-padding-top: 6rem;
 }

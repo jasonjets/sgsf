@@ -112,7 +112,7 @@ export function JoinForm({ defaultProgram }: { defaultProgram?: JoinProgram }) {
       {isGirlsProgram && (
         <>
           <p className="rounded-xl bg-accent px-4 py-3 text-sm text-accent-foreground">
-            The 40/40 program is for girls ages 10–17, so a <strong>parent or guardian</strong> completes this application. We
+            The mentorship program is for girls ages 10–17, so a <strong>parent or guardian</strong> completes this application. We
             only ask for your daughter’s first name, age, grade and school.
           </p>
           <fieldset className="space-y-4">

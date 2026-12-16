@@ -4,7 +4,7 @@ import { ArrowRight, Check } from "lucide-react";
 import { Eyebrow, Section } from "@/components/site/bits";
 import { CtaTrio, Photo, ProgramCard } from "@/components/site/blocks";
 import { ButtonLink } from "@/components/site/button-link";
-import { getProgram, programs } from "@/content/programs";
+import { featuredPrograms, getProgram, programs } from "@/content/programs";
 
 export function generateStaticParams() {
   return programs.map((p) => ({ slug: p.slug }));
@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function ProgramPage({ params }: { params: Promise<{ slug: string }> }) {
   const program = getProgram((await params).slug);
   if (!program) notFound();
-  const others = programs.filter((p) => p.slug !== program.slug);
+  const others = featuredPrograms.filter((p) => p.slug !== program.slug);
 
   return (
     <>
@@ -59,6 +59,7 @@ export default async function ProgramPage({ params }: { params: Promise<{ slug: 
               </div>
             )}
           </div>
+          {program.highlights && program.highlights.length > 0 && (
           <aside className="h-fit rounded-3xl bg-secondary/70 p-7">
             <h2 className="text-xl font-semibold">{program.highlightsTitle}</h2>
             <ul className="mt-5 space-y-3">
@@ -73,6 +74,7 @@ export default async function ProgramPage({ params }: { params: Promise<{ slug: 
               {program.cta.label}
             </ButtonLink>
           </aside>
+          )}
         </div>
       </Section>
 

@@ -196,22 +196,22 @@ export function Prose({ children, className }: { children: React.ReactNode; clas
   return <div className={cn("max-w-3xl space-y-4 text-base leading-relaxed text-foreground/85 sm:text-lg", className)}>{children}</div>;
 }
 
-/** Sponsor logos, large, in white cards. The last row is centered. */
+/** Sponsor logos in white cards, five across on desktop. The last row is centered. */
 export function SponsorGrid({ partners, className }: { partners: Partner[]; className?: string }) {
   return (
-    <ul className={cn("flex flex-wrap justify-center gap-4 sm:gap-5", className)}>
+    <ul className={cn("flex flex-wrap justify-center gap-4", className)}>
       {partners.map((p) => (
         <li
           key={p.name}
-          className="flex h-32 basis-[calc(50%-0.5rem)] items-center justify-center rounded-2xl border bg-white p-5 sm:h-40 sm:basis-[calc(33.333%-0.84rem)] sm:p-7 lg:h-44 lg:basis-[calc(25%-0.94rem)]"
+          className="flex h-24 basis-[calc(50%-0.5rem)] items-center justify-center rounded-2xl border bg-white px-5 py-4 sm:h-28 sm:basis-[calc(33.333%-0.67rem)] lg:basis-[calc(20%-0.8rem)]"
         >
           <Image
             src={p.logo.src}
             alt={p.logo.alt}
             width={p.logo.width}
             height={p.logo.height}
-            sizes="(min-width: 1024px) 300px, (min-width: 640px) 33vw, 50vw"
-            className="max-h-full w-auto max-w-full object-contain"
+            sizes="(min-width: 1024px) 240px, (min-width: 640px) 33vw, 50vw"
+            className="max-h-16 w-auto max-w-full object-contain sm:max-h-20"
           />
         </li>
       ))}

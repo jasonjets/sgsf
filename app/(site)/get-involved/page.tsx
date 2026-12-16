@@ -32,7 +32,7 @@ export default function GetInvolvedPage() {
       <PageHero
         eyebrow="Get involved"
         title="There’s a place for you in the SGSF community."
-        lead="Join a program, mentor a SUPERGirl, volunteer at an event or partner with us. Every role helps a girl see herself in STEM."
+        lead="Join a program, mentor a SUPERGirl, volunteer at an event or partner with us. Every role opens a door for a girl to see herself in STEM."
       >
         <nav aria-label="On this page" className="mt-8 flex flex-wrap gap-2">
           {jump.map((j) => (
@@ -114,7 +114,7 @@ export default function GetInvolvedPage() {
             <SectionHeading
               eyebrow="Volunteer"
               title="Lend a hand at events and workshops."
-              lead="If you would like to enrich SGSF events, you can do so through volunteering and monetary gifts. Tell us how you’d like to help."
+              lead="If you would like to enrich SGSF events, you can do so through volunteering and monetary gifts. Tell us how you’d like to get involved."
             />
             <div className="mt-8 hidden overflow-hidden rounded-3xl lg:block">
               <Photo img={photos.internEventTeam} sizes="40vw" className="aspect-[4/3]" />
@@ -158,7 +158,7 @@ export default function GetInvolvedPage() {
             <SectionHeading
               eyebrow="Contact"
               title="We’d love to hear from you."
-              lead="Whether you have questions, ideas or want to collaborate, our team is here to help."
+              lead="Whether you have questions, ideas or want to collaborate, we’d love to hear from you."
             />
             <ul className="mt-8 space-y-4 text-[15px]">
               <li className="flex gap-3">

@@ -25,7 +25,7 @@ export default function AccessibilityPage() {
       <h2>Known limitations</h2>
       <p>
         Some content comes from other services, such as photo galleries on Pixieset and the Zeffy donation form, which we do not
-        control. If you have trouble with any of them, contact us and we’ll help another way.
+        control. If you have trouble with any of them, contact us and we’ll get you what you need another way.
       </p>
 
       <h2>Feedback</h2>

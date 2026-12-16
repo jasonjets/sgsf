@@ -40,7 +40,7 @@ export const VOLUNTEER_INTERESTS = [
   "Workshops & STEM activities",
   "Speaking / career panels",
   "Photography & media",
-  "Administrative help",
+  "Administrative support",
 ] as const;
 
 export const SPONSOR_INTERESTS = [

@@ -132,8 +132,8 @@ export const partnersIntro = [
 ];
 
 export const partnerReasons = [
-  { title: "Develop workforce-ready STEM talent", body: "Through mentorships, internships, scholarships and entrepreneurship labs, partners help us equip underserved girls and young women with the real-world skills industry demands." },
+  { title: "Develop workforce-ready STEM talent", body: "Through mentorships, internships, scholarships and entrepreneurship labs, partners join us in equipping underserved girls and young women with the real-world skills industry demands." },
   { title: "Strengthen Houston’s future workforce", body: "Partners enable SGSF to align programming with the rapidly changing needs of the energy, technology, healthcare, aviation and sustainability sectors." },
   { title: "Advance economic mobility", body: "Their support gives our rising leadHERs access to paid career experiences, certifications, scholarships and pathways that elevate earning potential." },
-  { title: "Fuel innovation and competitiveness", body: "Partners help build a diverse, prepared and ambitious STEM talent pool, improving retention, broadening perspectives and expanding the leadership pipeline." },
+  { title: "Fuel innovation and competitiveness", body: "Partners build a diverse, prepared and ambitious STEM talent pool, improving retention, broadening perspectives and expanding the leadership pipeline." },
 ];

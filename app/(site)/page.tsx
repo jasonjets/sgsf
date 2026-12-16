@@ -26,7 +26,7 @@ export default function HomePage() {
           <div>
             <Eyebrow light>{site.tagline}</Eyebrow>
             <h1 className="mt-4 text-[2.6rem] leading-[1.04] font-semibold tracking-tight text-balance sm:text-6xl">
-              Helping Houston girls <span className="text-brand-sun">SHINE</span> in STEM.
+              Equipping Houston girls to <span className="text-brand-sun">SHINE</span> in STEM.
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/85">
               Since 2016, SUPERGirls SHINE Foundation has connected girls ages 10–17 from underserved communities with industry

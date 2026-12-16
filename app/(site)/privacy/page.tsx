@@ -20,7 +20,7 @@ export default function PrivacyPage() {
       <ul>
         <li>
           <strong>Contact, volunteer, mentor and sponsor forms:</strong> your name, email, optional phone number, and the details you
-          enter (for example, your employer or how you’d like to help).
+          enter (for example, your employer or how you’d like to get involved).
         </li>
         <li>
           <strong>Program applications for girls ages 10–17:</strong> completed by a parent or guardian. We collect the parent or

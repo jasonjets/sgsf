@@ -27,7 +27,7 @@ export function ContactForm() {
   return (
     <FormShell formType="contact" submitLabel="Send message" successTitle={thanks} successBody="Your message is on its way. Our team will get back to you soon.">
       <NameEmailPhone />
-      <TextAreaField name="message" label="How can we help?" required rows={5} />
+      <TextAreaField name="message" label="What’s on your mind?" required rows={5} />
     </FormShell>
   );
 }
@@ -36,7 +36,7 @@ export function VolunteerForm() {
   return (
     <FormShell formType="volunteer" submitLabel="Sign up to volunteer" successTitle={thanks} successBody="We’ll be in touch about upcoming volunteer opportunities.">
       <NameEmailPhone />
-      <CheckboxGroup name="interests" label="How would you like to help?" options={VOLUNTEER_INTERESTS} required />
+      <CheckboxGroup name="interests" label="How would you like to get involved?" options={VOLUNTEER_INTERESTS} required />
       <TextField name="availability" label="When are you usually available?" hint="For example: weekday evenings, Saturdays" />
       <TextAreaField name="message" label="Anything else we should know?" rows={3} />
     </FormShell>

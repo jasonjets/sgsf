@@ -66,7 +66,7 @@ export const programs: Program[] = [
         "Qualify to apply for a continuation scholarship",
         "Qualify to apply for an exclusive industry internship",
         "Qualify to be matched with an industry mentor",
-        "Gain a network and community that will help you advance personally and professionally",
+        "Gain a network and community that will support you as you advance personally and professionally",
       ],
     },
     cta: { label: "Apply as an ambassador", href: "/get-involved#join" },
@@ -80,7 +80,7 @@ export const programs: Program[] = [
       "Hands-on, project-based internships for college and graduate students building toward a leadership career. Applications are accepted year-round.",
     image: photos.internPresenting,
     intro: [
-      "Are you a current college or graduate-level student looking to gain valuable hands-on skills and experience that will position you as a leader in your chosen career track? See if SGSF is a great fit to help you reach your goals.",
+      "Are you a current college or graduate-level student looking to gain valuable hands-on skills and experience that will position you as a leader in your chosen career track? See if SGSF is a great fit for reaching your goals.",
       "Applications are accepted year-round.",
     ],
     highlightsTitle: "Example degrees",

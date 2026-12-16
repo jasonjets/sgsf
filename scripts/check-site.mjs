@@ -8,7 +8,7 @@
 const BASE = (process.argv[2] ?? "http://localhost:3000").replace(/\/$/, "");
 const CHECK_EXTERNAL = process.env.CHECK_EXTERNAL === "1";
 
-const BANNED = [/mysite\.com/i, /123-456-7890/, /\bMy Site\b/, /goes here/i, /lorem ipsum/i, /\[enter /i, /wix\.com/i];
+const BANNED = [/mysite\.com/i, /123-456-7890/, /\bMy Site\b/, /goes here/i, /lorem ipsum/i, /\[enter /i, /wix\.com/i, /\bhelp/i];
 const OLD_SLUGS = [
   "/about-us", "/our-founder", "/meet-our-board", "/partners", "/programs", "/mentor-membership-program",
   "/supper-girls-in-stem-mentorship", "/internships", "/superlady-network", "/impact", "/success-stories",

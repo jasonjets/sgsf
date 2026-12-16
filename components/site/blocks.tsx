@@ -196,50 +196,45 @@ export function Prose({ children, className }: { children: React.ReactNode; clas
   return <div className={cn("max-w-3xl space-y-4 text-base leading-relaxed text-foreground/85 sm:text-lg", className)}>{children}</div>;
 }
 
-/** Sponsor logos in white cards, five across on desktop. The last row is centered. */
-export function SponsorGrid({ partners, className }: { partners: Partner[]; className?: string }) {
-  return (
-    <ul className={cn("flex flex-wrap justify-center gap-4", className)}>
-      {partners.map((p) => (
-        <li
-          key={p.name}
-          className="flex h-24 basis-[calc(50%-0.5rem)] items-center justify-center rounded-2xl border bg-white px-5 py-4 sm:h-28 sm:basis-[calc(33.333%-0.67rem)] lg:basis-[calc(20%-0.8rem)]"
-        >
-          <Image
-            src={p.logo.src}
-            alt={p.logo.alt}
-            width={p.logo.width}
-            height={p.logo.height}
-            sizes="(min-width: 1024px) 240px, (min-width: 640px) 33vw, 50vw"
-            className="max-h-16 w-auto max-w-full object-contain sm:max-h-20"
-          />
-        </li>
-      ))}
-    </ul>
-  );
-}
+// Size multipliers and vertical offsets (px) cycled across logos for a collage feel.
+const COLLAGE_SCALE = [1.05, 0.9, 1.15, 0.95, 1.1, 0.85, 1];
+const COLLAGE_OFFSET = [-10, 14, -4, 18, -14, 6, -8, 12];
 
-/** One row of sponsor logos: seven across on desktop, a swipeable row on small screens. */
-export function SponsorRow({ partners, className }: { partners: Partner[]; className?: string }) {
+/**
+ * Sponsor logos as a loose collage: no cards, staggered heights. Each logo's
+ * height is set from its aspect ratio so wide and square logos carry similar
+ * visual weight.
+ */
+export function SponsorCollage({ partners, className }: { partners: Partner[]; className?: string }) {
   return (
     <ul
       className={cn(
-        "-mx-4 flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-7 lg:overflow-visible lg:px-0 lg:pb-0",
+        "flex flex-wrap items-center justify-center gap-x-8 gap-y-8 [--logo-k:50px] [--offset:0.5] sm:gap-x-12 sm:gap-y-10 sm:[--logo-k:74px] sm:[--offset:1]",
         className,
       )}
     >
-      {partners.map((p) => (
-        <li key={p.name} className="flex h-24 w-40 shrink-0 snap-start items-center justify-center rounded-2xl border bg-white px-4 py-3 lg:w-auto">
-          <Image
-            src={p.logo.src}
-            alt={p.logo.alt}
-            width={p.logo.width}
-            height={p.logo.height}
-            sizes="180px"
-            className="max-h-16 w-auto max-w-full object-contain"
-          />
-        </li>
-      ))}
+      {partners.map((p, i) => {
+        const ratio = p.logo.width / p.logo.height;
+        const scale = COLLAGE_SCALE[i % COLLAGE_SCALE.length] / Math.sqrt(ratio);
+        return (
+          <li key={p.name}>
+            <Image
+              src={p.logo.src}
+              alt={p.logo.alt}
+              width={p.logo.width}
+              height={p.logo.height}
+              sizes="220px"
+              // Offset and blend on the image itself: a transform on a parent
+              // would isolate it and stop the white JPG background blending away.
+              className="w-auto mix-blend-multiply transition-transform duration-300 hover:scale-105"
+              style={{
+                height: `calc(var(--logo-k) * ${scale.toFixed(3)})`,
+                translate: `0 calc(var(--offset) * ${COLLAGE_OFFSET[i % COLLAGE_OFFSET.length]}px)`,
+              }}
+            />
+          </li>
+        );
+      })}
     </ul>
   );
 }

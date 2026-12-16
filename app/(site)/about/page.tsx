@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Handshake, Lightbulb, Quote, RefreshCw, Users } from "lucide-react";
 import { PageHero, Section, SectionHeading } from "@/components/site/bits";
-import { CtaTrio, Photo, Prose, SponsorGrid, StatBand } from "@/components/site/blocks";
+import { CtaTrio, Photo, Prose, SponsorCollage, StatBand } from "@/components/site/blocks";
 import {
   advisors,
   beliefs,
@@ -213,7 +213,7 @@ export default function AboutPage() {
         </div>
 
         <h3 className="mt-16 text-center text-xl font-semibold">2024 sponsors</h3>
-        <SponsorGrid partners={sponsors} className="mt-8" />
+        <SponsorCollage partners={sponsors} className="mt-10" />
       </Section>
 
       <CtaTrio />

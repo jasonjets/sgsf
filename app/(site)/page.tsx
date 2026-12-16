@@ -1,18 +1,14 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Quote } from "lucide-react";
 import { Eyebrow, Section, SectionHeading } from "@/components/site/bits";
 import { CtaTrio, EventCard, NewsCard, Photo, ProgramCard, SplitFeature, StatBand } from "@/components/site/blocks";
 import { ButtonLink } from "@/components/site/button-link";
+import { LogoMarquee } from "@/components/site/logo-marquee";
 import { founder, impactStats, sponsors } from "@/content/about";
 import { news, pastEvents, upcomingEvents } from "@/content/events";
 import { photos } from "@/content/images";
 import { programs } from "@/content/programs";
 import { site } from "@/content/site";
-
-// Logos on white backgrounds read best in the light strip.
-const STRIP = ["Microsoft", "Halliburton Charitable Foundation", "ExxonMobil Foundation", "TC Energy", "New York Life Foundation", "Civitas", "CI&T"];
-const homeSponsors = STRIP.flatMap((n) => sponsors.filter((s) => s.name === n));
 
 export default function HomePage() {
   const upcoming = upcomingEvents();
@@ -165,13 +161,9 @@ export default function HomePage() {
               Become a sponsor <ArrowRight className="size-4" aria-hidden />
             </Link>
           </div>
-          <ul className="mt-8 grid grid-cols-3 items-center gap-x-6 gap-y-8 sm:grid-cols-4 lg:grid-cols-7">
-            {homeSponsors.map((s) => (
-              <li key={s.name} className="flex h-16 items-center justify-center">
-                <Image src={s.logo.src} alt={s.logo.alt} width={s.logo.width} height={s.logo.height} sizes="160px" className="max-h-16 w-auto object-contain mix-blend-multiply" />
-              </li>
-            ))}
-          </ul>
+        </div>
+        <div className="mt-10">
+          <LogoMarquee partners={sponsors} label="Sponsor logos" />
         </div>
       </section>
 

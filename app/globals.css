@@ -164,3 +164,9 @@
   .no-print { display: none !important; }
   body { background: #fff !important; }
 }
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}

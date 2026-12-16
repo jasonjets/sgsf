@@ -90,17 +90,17 @@ const logo = (file: string, width: number, height: number, name: string) => ({
 
 /** "2024 Sponsors" from the old Sponsor page. */
 export const sponsors: Partner[] = [
-  { name: "Microsoft", logo: logo("microsoft", 800, 359, "Microsoft") },
-  { name: "Halliburton Charitable Foundation", logo: logo("halliburton-foundation", 800, 418, "Halliburton Charitable Foundation") },
-  { name: "ExxonMobil Foundation", logo: logo("exxonmobil-foundation", 300, 200, "ExxonMobil Foundation") },
-  { name: "TC Energy", logo: logo("tc-energy", 800, 419, "TC Energy") },
-  { name: "New York Life Foundation", logo: logo("new-york-life-foundation", 750, 340, "New York Life Foundation") },
+  { name: "Microsoft", logo: logo("microsoft", 617, 177, "Microsoft") },
+  { name: "Halliburton Charitable Foundation", logo: logo("halliburton-foundation", 650, 158, "Halliburton Charitable Foundation") },
+  { name: "ExxonMobil Foundation", logo: logo("exxonmobil-foundation", 225, 73, "ExxonMobil Foundation") },
+  { name: "TC Energy", logo: logo("tc-energy", 734, 214, "TC Energy") },
+  { name: "New York Life Foundation", logo: logo("new-york-life-foundation", 559, 206, "New York Life Foundation") },
   { name: "Houston Methodist", logo: logo("houston-methodist", 800, 504, "Houston Methodist") },
-  { name: "Flowserve Cares", logo: logo("flowserve-cares", 800, 800, "Flowserve Cares") },
-  { name: "Air Liquide", logo: logo("air-liquide", 474, 266, "Air Liquide") },
-  { name: "Civitas", logo: logo("civitas", 800, 400, "Civitas") },
-  { name: "CI&T", logo: logo("ci-and-t", 800, 600, "CI&T") },
-  { name: "ResMan", logo: logo("resman", 474, 266, "ResMan") },
+  { name: "Flowserve Cares", logo: logo("flowserve-cares", 415, 394, "Flowserve Cares") },
+  { name: "Air Liquide", logo: logo("air-liquide", 390, 152, "Air Liquide") },
+  { name: "Civitas", logo: logo("civitas", 800, 242, "Civitas") },
+  { name: "CI&T", logo: logo("ci-and-t", 626, 285, "CI&T") },
+  { name: "ResMan", logo: logo("resman", 406, 116, "ResMan") },
   { name: "HomeBank", logo: logo("homebank", 223, 78, "HomeBank") },
   { name: "Pearland Innovation Hub", logo: logo("pearland-innovation-hub", 800, 200, "Pearland Innovation Hub") },
 ];

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 const RINGS = [
@@ -80,16 +81,16 @@ export function Sunburst({
   );
 }
 
-export function Wordmark({ className, compact = false }: { className?: string; compact?: boolean }) {
+/** SGSF's official logo (public/images/brand/sgsf-logo.png, 373×144). */
+export function Wordmark({ className }: { className?: string; compact?: boolean }) {
   return (
-    <span className={cn("flex items-center gap-2.5", className)}>
-      <Sunburst className="size-10 shrink-0" title="" />
-      <span className="leading-none">
-        <span className="block text-[15px] font-semibold tracking-tight">
-          SUPER<span className="text-brand-teal">Girls</span> SHINE
-        </span>
-        {!compact && <span className="block text-[11px] uppercase tracking-[0.18em] opacity-70">Foundation</span>}
-      </span>
-    </span>
+    <Image
+      src="/images/brand/sgsf-logo.png"
+      alt="SUPERGirls SHINE Foundation"
+      width={373}
+      height={144}
+      priority
+      className={cn("h-14 w-auto", className)}
+    />
   );
 }

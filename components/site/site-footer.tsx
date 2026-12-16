@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Sunburst } from "@/components/brand/sunburst";
+import { Sunburst, Wordmark } from "@/components/brand/sunburst";
 import { NewsletterForm } from "@/components/forms/forms";
 import { footerGroups, legalNav, site } from "@/content/site";
 
@@ -12,14 +12,9 @@ export function SiteFooter() {
       <div className="relative mx-auto max-w-7xl px-4 pt-14 sm:px-6">
         <div className="grid gap-10 border-b border-white/10 pb-12 lg:grid-cols-[1.2fr_2fr]">
           <div>
-            <div className="flex items-center gap-3">
-              <span className="grid size-12 place-items-center rounded-full bg-white">
-                <Sunburst className="size-11" title="" />
-              </span>
-              <p className="text-lg font-semibold text-white">
-                SUPER<span className="text-brand-teal-light">Girls</span> SHINE Foundation
-              </p>
-            </div>
+            <Link href="/" className="inline-block rounded-2xl bg-white px-5 py-3">
+              <Wordmark className="h-16" />
+            </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed">{site.description}</p>
             <div className="mt-6 max-w-sm rounded-2xl bg-white p-5 text-foreground">
               <p className="font-semibold">Get SGSF news and events</p>

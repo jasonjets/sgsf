@@ -1,70 +1,99 @@
-"use client";
-
 import Link from "next/link";
 import { Sunburst } from "@/components/brand/sunburst";
-import { useT } from "@/components/providers/language";
-import { SITE_NAV } from "./site-header";
+import { NewsletterForm } from "@/components/forms/forms";
+import { footerGroups, legalNav, site } from "@/content/site";
 
 export function SiteFooter() {
-  const t = useT();
+  const year = new Date().getFullYear();
   return (
     <footer className="relative overflow-hidden bg-[var(--brand-petrol-deep)] text-white/80">
-      <Sunburst className="pointer-events-none absolute -right-24 -bottom-24 size-96 opacity-[0.07]" showLabel={false} />
-      <div className="relative mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
-        <div>
-          <div className="flex items-center gap-3">
-            <span className="grid size-12 place-items-center rounded-full bg-white">
-              <Sunburst className="size-11" />
-            </span>
-            <p className="text-lg font-semibold text-white">
-              SUPER<span className="text-brand-teal">Girls</span> SHINE Foundation
-            </p>
+      <Sunburst className="pointer-events-none absolute -right-24 -bottom-24 size-96 opacity-[0.06]" showLabel={false} title="" />
+
+      <div className="relative mx-auto max-w-7xl px-4 pt-14 sm:px-6">
+        <div className="grid gap-10 border-b border-white/10 pb-12 lg:grid-cols-[1.2fr_2fr]">
+          <div>
+            <div className="flex items-center gap-3">
+              <span className="grid size-12 place-items-center rounded-full bg-white">
+                <Sunburst className="size-11" title="" />
+              </span>
+              <p className="text-lg font-semibold text-white">
+                SUPER<span className="text-brand-teal-light">Girls</span> SHINE Foundation
+              </p>
+            </div>
+            <p className="mt-4 max-w-sm text-sm leading-relaxed">{site.description}</p>
+            <div className="mt-6 max-w-sm rounded-2xl bg-white p-5 text-foreground">
+              <p className="font-semibold">Get SGSF news and events</p>
+              <div className="mt-3">
+                <NewsletterForm />
+              </div>
+            </div>
           </div>
-          <p className="mt-4 max-w-sm text-sm leading-relaxed">
-            {t({
-              en: "Expanding STEM opportunities for Houston girls ages 10–17 through mentorship, scholarships and internships, since 2016.",
-              es: "Ampliamos las oportunidades en STEM para niñas de Houston de 10 a 17 años con mentorías, becas y pasantías, desde 2016.",
-            })}
-          </p>
-          <p className="mt-4 text-xs text-white/55">
-            {t({ en: "SUPERGirls SHINE Foundation is a 501(c)(3) nonprofit. Gifts are tax-deductible as allowed by law.", es: "SUPERGirls SHINE Foundation es una organización sin fines de lucro 501(c)(3). Las donaciones son deducibles de impuestos según la ley." })}
-          </p>
+
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
+            {footerGroups.map((g) => (
+              <div key={g.title}>
+                <p className="text-xs font-semibold tracking-[0.16em] text-white uppercase">{g.title}</p>
+                <ul className="mt-4 space-y-2.5 text-sm">
+                  {g.links.map((l) => (
+                    <li key={l.href}>
+                      <Link href={l.href} className="hover:text-white hover:underline">
+                        {l.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+            <div className="col-span-2 sm:col-span-4">
+              <p className="text-xs font-semibold tracking-[0.16em] text-white uppercase">Contact</p>
+              <div className="mt-4 grid gap-4 text-sm sm:grid-cols-3">
+                <address className="not-italic">
+                  {site.mailingAddress.map((l) => (
+                    <span key={l} className="block">
+                      {l}
+                    </span>
+                  ))}
+                </address>
+                <p>
+                  <a href={`mailto:${site.email}`} className="hover:text-white hover:underline">
+                    {site.email}
+                  </a>
+                  {site.phone && (
+                    <>
+                      <br />
+                      <a href={`tel:${site.phone}`} className="hover:text-white hover:underline">
+                        {site.phone}
+                      </a>
+                    </>
+                  )}
+                </p>
+                <ul className="flex flex-wrap gap-x-4 gap-y-2">
+                  {site.social.map((s) => (
+                    <li key={s.href}>
+                      <a href={s.href} target="_blank" rel="noopener noreferrer" className="hover:text-white hover:underline">
+                        {s.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
         </div>
-        <div>
-          <p className="text-xs font-semibold tracking-[0.18em] text-white uppercase">{t({ en: "Explore", es: "Explora" })}</p>
-          <ul className="mt-4 space-y-2 text-sm">
-            {SITE_NAV.map((n) => (
-              <li key={n.href}>
-                <Link href={n.href} className="hover:text-white">{t(n.label)}</Link>
+
+        <div className="flex flex-col gap-3 py-6 text-xs text-white/60 md:flex-row md:items-center md:justify-between">
+          <p>
+            © {year} {site.name}. A 501(c)(3) nonprofit organization{site.ein ? ` · EIN ${site.ein}` : ""}. Gifts are tax-deductible as allowed by law.
+          </p>
+          <ul className="flex gap-4">
+            {legalNav.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="hover:text-white hover:underline">
+                  {l.label}
+                </Link>
               </li>
             ))}
-            <li><Link href="/donate" className="hover:text-white">{t({ en: "Donate", es: "Donar" })}</Link></li>
           </ul>
-        </div>
-        <div>
-          <p className="text-xs font-semibold tracking-[0.18em] text-white uppercase">{t({ en: "Members", es: "Miembros" })}</p>
-          <ul className="mt-4 space-y-2 text-sm">
-            <li><Link href="/login" className="hover:text-white">{t({ en: "Girls' portal", es: "Portal de niñas" })}</Link></li>
-            <li><Link href="/login" className="hover:text-white">{t({ en: "Mentor portal", es: "Portal de mentores" })}</Link></li>
-            <li><Link href="/login" className="hover:text-white">{t({ en: "Parents & guardians", es: "Padres y tutores" })}</Link></li>
-          </ul>
-        </div>
-        <div>
-          <p className="text-xs font-semibold tracking-[0.18em] text-white uppercase">{t({ en: "Connect", es: "Conecta" })}</p>
-          <ul className="mt-4 space-y-2 text-sm">
-            <li>Houston, Texas</li>
-            <li><a href="#" className="hover:text-white">Instagram</a> · <a href="#" className="hover:text-white">Facebook</a></li>
-            <li><a href="#" className="hover:text-white">LinkedIn</a></li>
-          </ul>
-        </div>
-      </div>
-      <div className="relative border-t border-white/10">
-        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <p>© 2026 SUPERGirls SHINE Foundation</p>
-          <p>
-            {t({ en: "Donations securely processed by Zeffy — 100% goes to SGSF.", es: "Donaciones procesadas de forma segura por Zeffy: el 100% llega a SGSF." })} · {t({ en: "Site by", es: "Sitio por" })}{" "}
-            <Link href="/pitch" className="font-medium text-white/70 hover:text-white">Blackshore</Link>
-          </p>
         </div>
       </div>
     </footer>

@@ -1,64 +1,70 @@
-# SUPERGirls SHINE Foundation: platform prototype
+# SUPERGirls SHINE Foundation website
 
-A clickable prototype by Blackshore for **SUPERGirls SHINE Foundation (SGSF)**, a Houston STEM nonprofit for girls ages 10–17. It is meant to be shown in the pitch and to become the foundation of the real build.
+The public website for SGSF: Next.js 15 (App Router) on Vercel, with Neon Postgres for form submissions. It replaces the old Wix site.
 
-> Everything runs on **deterministic sample data**. No real people appear, mentors' employers are fictional, and every number is illustrative.
-
-## Run it
+## Run it locally
 
 ```bash
 npm install
-npm run dev        # http://localhost:3000
+cp .env.example .env.local   # fill in what you have; everything is optional locally
+npm run dev                  # http://localhost:3000
 ```
 
-Start at **`/pitch`** for the guided walkthrough. The "Demo as" switcher in the top bar moves between the Admin, Mentee, Mentor and Parent views.
+- **Without `DATABASE_URL`**, the pages work but forms show a friendly "not available" error.
+- **Without Turnstile keys**, spam protection is skipped. This only happens outside production.
+- **Without `RESEND_API_KEY`**, emails are skipped and a warning is logged.
 
-## What's inside
+## Where things live
 
-| Area | Route | Highlights |
-| --- | --- | --- |
-| Public site | `/`, `/programs`, `/get-involved`, `/events`, `/about`, `/donate` | Replaces the link tree. EN/ES toggle, Zeffy donate, mentor application, Ad Grants conversion events |
-| Admin | `/admin` | Live ticker (SSE), KPIs, alerts |
-| | `/admin/fundraising` | Zeffy analytics, donor retention vs. the 45% benchmark, lapsed donors, CSV export |
-| | `/admin/engagement` | Weekly and monthly response rates, email vs. SMS, girls × weeks heatmap, at-risk list |
-| | `/admin/campaigns` | AI automation builder for Constant Contact email and Twilio SMS, send calendar, reports |
-| | `/admin/mentors` | Mentor pipeline following MENTOR's Elements of Effective Practice, matching, closure |
-| | `/admin/scholarships`, `/admin/events` | Rubric scoring, budget, QR check-in |
-| | `/admin/impact` | Mission goal (+25% in STEM), alumni pipeline, AI sponsor reports (PDF) |
-| | `/admin/ask` | "Ask SGSF" assistant grounded in SGSF's data |
-| | `/admin/consent`, `/admin/people`, `/admin/settings` | Consent Center (under-13, SMS opt-in), directory, integrations |
-| Portal | `/portal/mentee`, `/portal/mentor`, `/portal/parent` | One-tap check-ins, touchpoint logging, e-consent, bilingual parent view |
-| Check-in link | `/checkin/[token]` (try `ck_demo_maya`) | What a girl opens from email or SMS. Submitting it updates the admin ticker live |
+| What | Where |
+| --- | --- |
+| Site name, contact info, nav, socials, announcement bar | `content/site.ts` |
+| Programs | `content/programs.ts` |
+| Mission, history, founder, board, sponsors, impact numbers | `content/about.ts` |
+| Events, news, photo galleries | `content/events.ts` |
+| Photos and their alt text | `content/images.ts` → files in `public/images/` |
+| Pages | `app/(site)/…` |
+| Forms (fields) | `components/forms/forms.tsx` |
+| Form validation (shared by browser and server) | `lib/forms/schemas.ts` |
+| Form submission: Turnstile → Neon → Resend | `lib/forms/submit.ts` |
+| Database schema / migrations | `lib/db/schema.ts`, `db/migrations/` |
+| Old Wix URL redirects | `next.config.ts` |
+| Submissions admin (Basic Auth, `ADMIN_PASSWORD`) | `/admin/submissions`, CSV at `/admin/submissions/export` |
 
-## Architecture (built to carry into the real build)
+Content is in typed files for now, so a missing field fails the build. When SGSF picks a CMS, it replaces the `content/` files without changing the pages.
 
-```
-lib/integrations/   zeffy · constantContact · twilio · ai
-                    each has types.ts, mock.ts and live.ts behind one interface
-lib/integrations/index.ts   getZeffy() / getConstantContact() / getTwilio() / getAI(), switched by USE_MOCKS
-lib/fundraising     retention, recurring, campaign and donor analytics from Zeffy data
-lib/engagement      response rates, channel comparison, engagement score, at-risk rules
-lib/outcomes        mission goal and sponsor goal metrics
-lib/data/seed.ts    deterministic demo dataset (DEMO_NOW = 2026-10-20)
-lib/realtime        pub/sub hub and simulated webhooks → /api/stream (SSE)
-app/api/webhooks    Zeffy and Twilio webhook stubs: where live events will land
+## Database
+
+```bash
+npm run db:generate   # after changing lib/db/schema.ts
+npm run db:migrate    # apply to the database in DATABASE_URL
 ```
 
-### Integration notes from research
+Run `db:migrate` against each Neon branch (production and preview) before forms are used there.
 
-- **Zeffy API**
-  - It's read-only and covers Payments, Contacts and Campaigns, with a Bearer key at `api.zeffy.com/api/v1`. It's marked Beta.
-  - Real-time works like this: payment webhook → `/api/webhooks/zeffy` → database → realtime push.
-  - Confirm the webhook events and rate limits in Zeffy's docs.
-- **Constant Contact v3**
-  - It reports sends, opens, clicks, bounces and opt-outs. It has **no reply tracking**, and **its API can't send SMS**.
-  - That's why responses come in through SHINE check-in links and two-way SMS via Twilio.
-- **SMS to minors:** requires parent opt-in, which the Consent Center captures, and A2P 10DLC registration.
+## Checks
 
-## Real-build checklist
+```bash
+npm run typecheck && npm run lint && npm run build
+npm run start &                                  # then:
+npm run check:links                              # crawl localhost:3000
+CHECK_EXTERNAL=1 node scripts/check-site.mjs https://<preview-url>
+```
 
-- [ ] Add a database and auth, for example Supabase (Postgres, Auth with role-based access, Realtime).
-- [ ] Implement `live.ts` clients, OAuth for Constant Contact, and webhook verification.
-- [ ] Replace the AI mock with a server-side LLM client using an SGSF voice guide.
-- [ ] Have a legal review of the consent flows, and set data retention for minors.
-- [ ] Swap `components/brand/sunburst.tsx` for the official logo file in `public/brand/`.
+The link checker fails on:
+- broken internal links
+- `#` or empty links
+- leftover Wix template text
+- images with no alt text
+- old Wix URLs that don't redirect
+
+## Deploy (Vercel)
+
+1. Import the GitHub repo into Vercel.
+2. Add the Neon integration. It sets `DATABASE_URL` and creates a database branch for each preview.
+3. Set the other variables from `.env.example` for Production and Preview.
+4. Run the migrations.
+5. Review on the preview URL.
+6. Only after the owner approves, connect supergirlsshine.com. Its DNS is currently at Bluehost and points to a GoHighLevel page.
+
+See `CONTENT-TODO.md` for what SGSF still needs to confirm.

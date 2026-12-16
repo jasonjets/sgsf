@@ -19,8 +19,8 @@ export function HeroBurst({ className, label = "SHINE", tone = "dark" }: { class
     <svg viewBox="-100 -100 200 200" className={cn("size-full", className)} aria-hidden>
       <defs>
         <radialGradient id="hb-glow">
-          <stop offset="0%" stopColor="var(--brand-teal)" stopOpacity="0.35" />
-          <stop offset="70%" stopColor="var(--brand-teal)" stopOpacity="0" />
+          <stop offset="0%" stopColor="var(--brand-teal-bright)" stopOpacity="0.35" />
+          <stop offset="70%" stopColor="var(--brand-teal-bright)" stopOpacity="0" />
         </radialGradient>
       </defs>
       <circle r="98" fill="url(#hb-glow)" />
@@ -31,7 +31,7 @@ export function HeroBurst({ className, label = "SHINE", tone = "dark" }: { class
           const inner = 70;
           const outer = long ? 99 : 90;
           const w = long ? 0.03 : 0.022;
-          return <polygon key={i} points={`${p(inner, a - w)} ${p(outer, a)} ${p(inner, a + w)}`} fill="var(--brand-teal)" opacity={long ? 1 : 0.7} />;
+          return <polygon key={i} points={`${p(inner, a - w)} ${p(outer, a)} ${p(inner, a + w)}`} fill="var(--brand-teal-bright)" opacity={long ? 1 : 0.7} />;
         })}
       </g>
       {RINGS.map((ring, ri) => (

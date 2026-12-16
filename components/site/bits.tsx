@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 
 export function Eyebrow({ children, className, light }: { children: React.ReactNode; className?: string; light?: boolean }) {
   return (
-    <p className={cn("text-xs font-semibold tracking-[0.2em] uppercase", light ? "text-brand-teal" : "text-brand-teal", className)}>{children}</p>
+    <p className={cn("text-xs font-semibold tracking-[0.2em] uppercase", light ? "text-brand-teal-light" : "text-brand-teal", className)}>{children}</p>
   );
 }
 
@@ -51,7 +51,7 @@ export function PageHero({ eyebrow, title, lead, children }: { eyebrow: React.Re
           WebkitMaskImage: "radial-gradient(ellipse at 85% 30%, black, transparent 60%)",
         }}
       />
-      <div aria-hidden className="pointer-events-none absolute -top-40 -right-40 size-[520px] rounded-full bg-brand-teal/25 blur-3xl" />
+      <div aria-hidden className="pointer-events-none absolute -top-40 -right-40 size-[520px] rounded-full bg-brand-teal-bright/25 blur-3xl" />
       <div className="relative mx-auto max-w-7xl">
         <Eyebrow light>{eyebrow}</Eyebrow>
         <h1 className="mt-3 max-w-3xl text-4xl leading-[1.05] font-semibold tracking-tight text-balance sm:text-5xl">{title}</h1>
@@ -60,8 +60,4 @@ export function PageHero({ eyebrow, title, lead, children }: { eyebrow: React.Re
       </div>
     </section>
   );
-}
-
-export function SampleNote({ children, className }: { children: React.ReactNode; className?: string }) {
-  return <p className={cn("text-[11px] tracking-wide text-muted-foreground/80", className)}>{children}</p>;
 }

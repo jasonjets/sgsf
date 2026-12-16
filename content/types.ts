@@ -1,0 +1,59 @@
+// Content shapes. Kept CMS-friendly: when SGSF picks a CMS, its documents map
+// onto these types and the pages don't change.
+
+export type Img = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+};
+
+export type NavItem = { href: string; label: string };
+
+export type Program = {
+  slug: string;
+  name: string;
+  audience: string;
+  summary: string;
+  image: Img;
+  intro: string[];
+  highlightsTitle: string;
+  highlights: string[];
+  benefits?: { title: string; items: string[] };
+  cta: { label: string; href: string };
+};
+
+export type Person = {
+  name: string;
+  role: string;
+  org?: string;
+  photo?: Img;
+  linkedin?: string;
+};
+
+export type Partner = { name: string; logo: Img; url?: string };
+
+export type SgsfEvent = {
+  slug: string;
+  name: string;
+  /** ISO date, YYYY-MM-DD */
+  date: string;
+  time?: string;
+  location: string;
+  summary: string;
+  image?: Img;
+  /** Zeffy ticketing or RSVP page. Leave undefined until one exists. */
+  registerUrl?: string;
+};
+
+export type NewsPost = {
+  slug: string;
+  title: string;
+  date: string;
+  cover: Img;
+  body: string[];
+};
+
+export type GalleryAlbum = { title: string; href: string; cover: Img };
+
+export type Stat = { value: string; label: string };

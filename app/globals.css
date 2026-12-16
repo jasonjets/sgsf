@@ -14,6 +14,9 @@
   --color-warning: var(--warning);
   --color-brand-petrol: var(--brand-petrol);
   --color-brand-teal: var(--brand-teal);
+  --color-brand-teal-bright: var(--brand-teal-bright);
+  --color-brand-teal-light: var(--brand-teal-light);
+  --color-brand-petrol-deep: var(--brand-petrol-deep);
   --color-brand-sun: var(--brand-sun);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -57,7 +60,11 @@
   /* SGSF brand, sampled from the SHINE sunburst logo */
   --brand-petrol: #0b4a63;
   --brand-petrol-deep: #073446;
-  --brand-teal: #1aa6a6;
+  /* --brand-teal is darkened for WCAG AA text and buttons; the logo's
+     original teal is --brand-teal-bright, for decoration only. */
+  --brand-teal: #0e7676;
+  --brand-teal-bright: #1aa6a6;
+  --brand-teal-light: #8ce4e0; /* teal text on petrol backgrounds */
   --brand-teal-soft: #d6f1f0;
   --brand-sun: #f5b841;
 
@@ -72,7 +79,7 @@
   --secondary: #e8f3f5;
   --secondary-foreground: var(--brand-petrol);
   --muted: #eef3f5;
-  --muted-foreground: #5b7380;
+  --muted-foreground: #526a76;
   --accent: var(--brand-teal-soft);
   --accent-foreground: var(--brand-petrol-deep);
   --destructive: #d14343;
@@ -80,7 +87,7 @@
   --warning: #d98a1c;
   --border: #dde7eb;
   --input: #d3e0e5;
-  --ring: var(--brand-teal);
+  --ring: var(--brand-teal-bright);
   --chart-1: #0b4a63;
   --chart-2: #1aa6a6;
   --chart-3: #f5b841;

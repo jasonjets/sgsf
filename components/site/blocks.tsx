@@ -1,0 +1,193 @@
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight, CalendarDays, Heart, MapPin } from "lucide-react";
+import type { GalleryAlbum, Img, NewsPost, Program, SgsfEvent, Stat } from "@/content/types";
+import { dateParts, fmtDate } from "@/lib/format";
+import { cn } from "@/lib/utils";
+import { Eyebrow, Section } from "./bits";
+
+export function Photo({ img, className, sizes, priority }: { img: Img; className?: string; sizes: string; priority?: boolean }) {
+  return (
+    <Image
+      src={img.src}
+      alt={img.alt}
+      width={img.width}
+      height={img.height}
+      sizes={sizes}
+      priority={priority}
+      className={cn("h-full w-full object-cover", className)}
+    />
+  );
+}
+
+export function StatBand({ stats, className }: { stats: Stat[]; className?: string }) {
+  return (
+    <section aria-label="Our impact" className={cn("border-y bg-card px-4 sm:px-6", className)}>
+      <dl className="mx-auto grid max-w-7xl grid-cols-2 lg:grid-cols-4">
+        {stats.map((s, i) => (
+          <div key={s.label} className={cn("px-2 py-8 sm:px-6", i % 2 === 0 && "border-r lg:border-r-0", i < 2 && "border-b lg:border-b-0", i > 0 && "lg:border-l")}>
+            <dt className="sr-only">{s.label}</dt>
+            <dd>
+              <p className="text-4xl font-semibold tracking-tight text-primary sm:text-5xl">{s.value}</p>
+              <p className="mt-2 text-sm leading-snug text-muted-foreground">{s.label}</p>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
+export function ProgramCard({ program }: { program: Program }) {
+  return (
+    <Link
+      href={`/programs/${program.slug}`}
+      className="group flex flex-col overflow-hidden rounded-2xl border bg-card transition-all hover:-translate-y-0.5 hover:border-brand-teal/50 hover:shadow-lg"
+    >
+      <div className="aspect-[4/3] overflow-hidden bg-muted">
+        <Photo img={program.image} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="transition-transform duration-500 group-hover:scale-[1.03]" />
+      </div>
+      <div className="flex flex-1 flex-col p-5">
+        <p className="text-xs font-semibold tracking-wider text-brand-teal uppercase">{program.audience}</p>
+        <h3 className="mt-1.5 text-lg leading-snug font-semibold">{program.name}</h3>
+        <p className="mt-2 line-clamp-4 text-sm leading-relaxed text-muted-foreground">{program.summary}</p>
+        <span className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-semibold text-primary group-hover:gap-2">
+          Learn more <ArrowRight className="size-4 transition-all" aria-hidden />
+        </span>
+      </div>
+    </Link>
+  );
+}
+
+export function EventCard({ event, past }: { event: SgsfEvent; past?: boolean }) {
+  const { month, day, year } = dateParts(event.date);
+  return (
+    <article className="flex gap-4 rounded-2xl border bg-card p-5">
+      <div className={cn("grid h-20 w-16 shrink-0 place-items-center rounded-xl text-center leading-none", past ? "bg-muted text-muted-foreground" : "bg-primary text-primary-foreground")}>
+        <div>
+          <p className="text-xs font-semibold tracking-wider uppercase">{month}</p>
+          <p className="mt-1 text-2xl font-semibold">{day}</p>
+          <p className="mt-1 text-[11px]">{year}</p>
+        </div>
+      </div>
+      <div className="min-w-0">
+        <h3 className="font-semibold">{event.name}</h3>
+        <p className="mt-1 flex items-center gap-1.5 text-sm text-muted-foreground">
+          <CalendarDays className="size-3.5 shrink-0" aria-hidden />
+          <time dateTime={event.date}>{fmtDate(event.date, "weekday")}</time>
+          {event.time && <span>· {event.time}</span>}
+        </p>
+        <p className="mt-0.5 flex items-center gap-1.5 text-sm text-muted-foreground">
+          <MapPin className="size-3.5 shrink-0" aria-hidden /> {event.location}
+        </p>
+        <p className="mt-2 text-sm leading-relaxed">{event.summary}</p>
+        {!past && event.registerUrl && (
+          <a href={event.registerUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline">
+            Register <ArrowUpRight className="size-4" aria-hidden />
+          </a>
+        )}
+      </div>
+    </article>
+  );
+}
+
+export function NewsCard({ post }: { post: NewsPost }) {
+  return (
+    <Link href={`/news/${post.slug}`} className="group block overflow-hidden rounded-2xl border bg-card transition-shadow hover:shadow-lg">
+      <div className="aspect-[3/2] overflow-hidden bg-muted">
+        <Photo img={post.cover} sizes="(min-width: 768px) 33vw, 100vw" className="transition-transform duration-500 group-hover:scale-[1.03]" />
+      </div>
+      <div className="p-5">
+        <time dateTime={post.date} className="text-xs font-medium text-muted-foreground">
+          {fmtDate(post.date, "long")}
+        </time>
+        <h3 className="mt-1 text-lg font-semibold group-hover:text-primary">{post.title}</h3>
+      </div>
+    </Link>
+  );
+}
+
+export function AlbumCard({ album }: { album: GalleryAlbum }) {
+  return (
+    <a href={album.href} target="_blank" rel="noopener noreferrer" className="group block overflow-hidden rounded-2xl border bg-card transition-shadow hover:shadow-lg">
+      <div className="aspect-[3/2] overflow-hidden bg-muted">
+        <Photo img={album.cover} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="transition-transform duration-500 group-hover:scale-[1.03]" />
+      </div>
+      <p className="flex items-start justify-between gap-2 p-4 text-sm font-semibold">
+        {album.title}
+        <ArrowUpRight className="size-4 shrink-0 text-muted-foreground" aria-label="(opens photo gallery in a new tab)" />
+      </p>
+    </a>
+  );
+}
+
+/** Image on one side, text on the other; `reverse` flips it for rhythm. */
+export function SplitFeature({
+  img,
+  eyebrow,
+  title,
+  children,
+  reverse,
+  tone = "light",
+}: {
+  img: Img;
+  eyebrow: string;
+  title: string;
+  children: React.ReactNode;
+  reverse?: boolean;
+  tone?: "light" | "muted";
+}) {
+  return (
+    <Section className={tone === "muted" ? "bg-secondary/60" : undefined}>
+      <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+        <div className={cn("overflow-hidden rounded-3xl shadow-sm", reverse && "lg:order-2")}>
+          <Photo img={img} sizes="(min-width: 1024px) 50vw, 100vw" className="aspect-[4/3]" />
+        </div>
+        <div>
+          <Eyebrow>{eyebrow}</Eyebrow>
+          <h2 className="mt-3 text-3xl leading-[1.1] font-semibold tracking-tight text-balance sm:text-4xl">{title}</h2>
+          <div className="mt-5 space-y-4 text-base leading-relaxed text-muted-foreground sm:text-lg">{children}</div>
+        </div>
+      </div>
+    </Section>
+  );
+}
+
+const PATHS = [
+  { href: "/get-involved#join", eyebrow: "For girls & families", title: "Join a program", body: "Mentorship, community and STEM experiences for girls ages 10–17.", cta: "Apply now" },
+  { href: "/get-involved#mentor", eyebrow: "For professionals", title: "Mentor or volunteer", body: "Share your career with a girl who needs to see it.", cta: "Get involved" },
+  { href: "/donate", eyebrow: "For supporters", title: "Give", body: "Fund certifications, mentorships, scholarships and internships.", cta: "Donate", primary: true },
+];
+
+/** The Join / Mentor / Donate trio that closes most pages. */
+export function CtaTrio({ title = "Ready to SHINE with us?" }: { title?: string }) {
+  return (
+    <Section className="bg-secondary/60">
+      <h2 className="text-center text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h2>
+      <div className="mt-10 grid gap-4 md:grid-cols-3">
+        {PATHS.map((p) => (
+          <Link
+            key={p.href}
+            href={p.href}
+            className={cn(
+              "group flex flex-col rounded-2xl border p-7 transition-all hover:-translate-y-0.5 hover:shadow-lg",
+              p.primary ? "border-transparent bg-brand-teal text-white" : "bg-card",
+            )}
+          >
+            <p className={cn("text-xs font-semibold tracking-wider uppercase", p.primary ? "text-white" : "text-brand-teal")}>{p.eyebrow}</p>
+            <h3 className="mt-2 text-2xl font-semibold">{p.title}</h3>
+            <p className={cn("mt-2 text-sm", p.primary ? "text-white/90" : "text-muted-foreground")}>{p.body}</p>
+            <span className={cn("mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold group-hover:gap-2.5", !p.primary && "text-primary")}>
+              {p.primary && <Heart className="size-4 fill-current" aria-hidden />}
+              {p.cta} <ArrowRight className="size-4 transition-all" aria-hidden />
+            </span>
+          </Link>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+export function Prose({ children, className }: { children: React.ReactNode; className?: string }) {
+  return <div className={cn("max-w-3xl space-y-4 text-base leading-relaxed text-foreground/85 sm:text-lg", className)}>{children}</div>;
+}

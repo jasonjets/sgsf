@@ -1,7 +1,206 @@
-import { About } from "@/components/site/about";
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, Quote } from "lucide-react";
+import { PageHero, Section, SectionHeading } from "@/components/site/bits";
+import { CtaTrio, Photo, Prose, StatBand } from "@/components/site/blocks";
+import {
+  advisors,
+  beliefs,
+  board,
+  boardRecruiting,
+  creed,
+  founder,
+  history,
+  impactStats,
+  mission,
+  partnerReasons,
+  partnersIntro,
+  schoolPartners,
+  sponsors,
+  vision,
+} from "@/content/about";
+import { photos } from "@/content/images";
+import { site } from "@/content/site";
 
-export const metadata = { title: "About" };
+export const metadata: Metadata = {
+  title: "About",
+  description: "SUPERGirls SHINE Foundation’s mission, story, founder, board and partners.",
+};
+
+const jump = [
+  { href: "#story", label: "Our story" },
+  { href: "#founder", label: "Founder" },
+  { href: "#board", label: "Board" },
+  { href: "#partners", label: "Partners" },
+];
 
 export default function AboutPage() {
-  return <About />;
+  return (
+    <>
+      <PageHero
+        eyebrow="Who we are"
+        title="A STEM workforce development partner for untapped talent."
+        lead="SUPERGirls SHINE Foundation equips girls and young women from underserved communities with STEM, innovation and leadHERship opportunities, building a stronger Houston through diversity of thought, creativity and innovation."
+      >
+        <nav aria-label="On this page" className="mt-8 flex flex-wrap gap-2">
+          {jump.map((j) => (
+            <a key={j.href} href={j.href} className="rounded-full border border-white/25 bg-white/5 px-4 py-2 text-sm font-medium text-white hover:bg-white/15">
+              {j.label}
+            </a>
+          ))}
+        </nav>
+      </PageHero>
+
+      <Section>
+        <div className="grid gap-6 md:grid-cols-2">
+          <div className="rounded-3xl bg-[var(--brand-petrol)] p-8 text-white">
+            <h2 className="text-sm font-semibold tracking-[0.2em] text-brand-teal-light uppercase">Our mission</h2>
+            <p className="mt-3 text-2xl leading-snug font-medium">{mission}</p>
+          </div>
+          <div className="rounded-3xl bg-secondary p-8">
+            <h2 className="text-sm font-semibold tracking-[0.2em] text-brand-teal uppercase">Our vision</h2>
+            <p className="mt-3 text-2xl leading-snug font-medium">{vision}</p>
+          </div>
+        </div>
+      </Section>
+
+      <StatBand stats={impactStats} />
+
+      <Section id="story">
+        <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr]">
+          <div>
+            <SectionHeading eyebrow="Our story" title="The history of SUPERGirls SHINE" />
+            <Prose className="mt-6">
+              {history.map((p, i) => (
+                <p key={i}>{p}</p>
+              ))}
+              <p>{beliefs}</p>
+            </Prose>
+          </div>
+          <div className="space-y-6">
+            <div className="overflow-hidden rounded-3xl">
+              <Photo img={photos.groupPinkShirts} sizes="(min-width: 1024px) 40vw, 100vw" className="aspect-[16/10]" />
+            </div>
+            <div className="rounded-3xl border bg-card p-7">
+              <h3 className="text-xl font-semibold">The SUPERGirls Creed</h3>
+              <ol className="mt-4 space-y-2.5">
+                {creed.map((c, i) => (
+                  <li key={c} className="flex gap-3 text-[15px]">
+                    <span className="grid size-6 shrink-0 place-items-center rounded-full bg-accent text-xs font-semibold text-accent-foreground">{i + 1}</span>
+                    {c}
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        </div>
+      </Section>
+
+      <Section id="founder" className="bg-secondary/60">
+        <div className="grid items-start gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+          <div className="lg:sticky lg:top-28">
+            <div className="overflow-hidden rounded-3xl">
+              <Photo img={founder.photo} sizes="(min-width: 1024px) 35vw, 100vw" className="aspect-[4/3]" />
+            </div>
+            <p className="mt-5 text-xl font-semibold">{founder.person.name}</p>
+            <p className="text-muted-foreground">{founder.person.role}</p>
+          </div>
+          <div>
+            <SectionHeading eyebrow="Meet our founder" title="“I love science and math!”" />
+            <figure className="mt-6 rounded-2xl bg-card p-6 shadow-sm">
+              <Quote className="size-6 text-brand-teal" aria-hidden />
+              <blockquote className="mt-2 text-lg leading-relaxed font-medium">{founder.quote}</blockquote>
+            </figure>
+            <Prose className="mt-6">
+              {founder.story.map((p, i) => (
+                <p key={i}>{p}</p>
+              ))}
+            </Prose>
+            <Link href="/donate" className="mt-6 inline-flex items-center gap-1 font-semibold text-primary hover:gap-2">
+              Support girls like Kelly <ArrowRight className="size-4" aria-hidden />
+            </Link>
+          </div>
+        </div>
+      </Section>
+
+      <Section id="board">
+        <SectionHeading eyebrow="Leadership" title="Our board" lead={boardRecruiting} />
+        <p className="mt-4">
+          <a href={`mailto:${site.boardEmail}`} className="font-semibold text-primary hover:underline">
+            {site.boardEmail}
+          </a>
+        </p>
+        <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
+          {board.map((p) => (
+            <li key={p.name} className="text-center">
+              {p.photo && (
+                <div className="mx-auto size-36 overflow-hidden rounded-full bg-muted ring-4 ring-accent">
+                  <Image src={p.photo.src} alt={p.photo.alt} width={p.photo.width} height={p.photo.height} sizes="144px" className="h-full w-full object-cover" />
+                </div>
+              )}
+              <p className="mt-4 font-semibold">{p.name}</p>
+              <p className="text-sm font-medium text-brand-teal">{p.role}</p>
+              {p.org && <p className="mt-1 text-sm text-muted-foreground">{p.org}</p>}
+              {p.linkedin && (
+                <a href={p.linkedin} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-sm font-medium text-primary hover:underline">
+                  LinkedIn<span className="sr-only"> profile of {p.name}</span>
+                </a>
+              )}
+            </li>
+          ))}
+        </ul>
+        <div className="mt-12 rounded-3xl bg-secondary/60 p-7">
+          <h3 className="text-lg font-semibold">Advisory board</h3>
+          <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+            {advisors.map((a) => (
+              <li key={a.name} className="text-[15px]">
+                <span className="font-medium">{a.name}</span>
+                <span className="text-muted-foreground"> · {a.role}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Section>
+
+      <Section id="partners" className="bg-secondary/60">
+        <div className="grid gap-12 lg:grid-cols-[1.2fr_0.8fr]">
+          <div>
+            <SectionHeading eyebrow="Our partners" title="Our partners power the future of STEM talent, and the future of Houston." />
+            <Prose className="mt-6">
+              {partnersIntro.map((p, i) => (
+                <p key={i}>{p}</p>
+              ))}
+            </Prose>
+            <div className="mt-8 grid gap-4 sm:grid-cols-2">
+              {partnerReasons.map((r) => (
+                <div key={r.title} className="rounded-2xl bg-card p-5">
+                  <h3 className="font-semibold">{r.title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{r.body}</p>
+                </div>
+              ))}
+            </div>
+            <Link href="/get-involved#sponsor" className="mt-8 inline-flex items-center gap-1 font-semibold text-primary hover:gap-2">
+              Become a partner <ArrowRight className="size-4" aria-hidden />
+            </Link>
+          </div>
+          <div className="rounded-3xl bg-card p-6">
+            <h3 className="text-center text-sm font-semibold tracking-wider text-muted-foreground uppercase">School & university partners</h3>
+            <Image src={schoolPartners.src} alt={schoolPartners.alt} width={schoolPartners.width} height={schoolPartners.height} sizes="400px" className="mx-auto mt-4 w-full max-w-xs" />
+          </div>
+        </div>
+
+        <h3 className="mt-16 text-center text-xl font-semibold">2024 sponsors</h3>
+        <ul className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+          {sponsors.map((s) => (
+            <li key={s.name} className="flex h-28 items-center justify-center rounded-2xl bg-white p-5">
+              <Image src={s.logo.src} alt={s.logo.alt} width={s.logo.width} height={s.logo.height} sizes="200px" className="max-h-16 w-auto object-contain" />
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <CtaTrio />
+    </>
+  );
 }

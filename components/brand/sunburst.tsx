@@ -10,7 +10,7 @@ const RAYS = 28;
 
 /**
  * Vector recreation of the SGSF "SHINE" sunburst mark. Swap for the official
- * file in /public/brand once supplied.
+ * high-resolution logo file once SGSF supplies it (see CONTENT-TODO.md).
  */
 export function Sunburst({
   className,
@@ -26,7 +26,11 @@ export function Sunburst({
   title?: string;
 }) {
   return (
-    <svg viewBox="-100 -100 200 200" className={cn("size-10", className)} role="img" aria-label={title}>
+    <svg
+      viewBox="-100 -100 200 200"
+      className={cn("size-10", className)}
+      {...(title ? { role: "img", "aria-label": title } : { "aria-hidden": true })}
+    >
       {rays &&
         Array.from({ length: RAYS }, (_, i) => {
           const a = (i / RAYS) * Math.PI * 2;
@@ -38,7 +42,7 @@ export function Sunburst({
             <polygon
               key={`ray-${i}`}
               points={`${p(inner, a - w)} ${p(outer, a)} ${p(inner, a + w)}`}
-              fill="var(--brand-teal)"
+              fill="var(--brand-teal-bright)"
             />
           );
         })}
@@ -79,7 +83,7 @@ export function Sunburst({
 export function Wordmark({ className, compact = false }: { className?: string; compact?: boolean }) {
   return (
     <span className={cn("flex items-center gap-2.5", className)}>
-      <Sunburst className="size-9 shrink-0" />
+      <Sunburst className="size-10 shrink-0" title="" />
       <span className="leading-none">
         <span className="block text-[15px] font-semibold tracking-tight">
           SUPER<span className="text-brand-teal">Girls</span> SHINE

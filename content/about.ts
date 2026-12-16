@@ -109,15 +109,15 @@ export const sponsors: Partner[] = [
   { name: "Halliburton Charitable Foundation", logo: logo("halliburton-foundation", 650, 158, "Halliburton Charitable Foundation") },
   { name: "ExxonMobil Foundation", logo: logo("exxonmobil-foundation", 225, 73, "ExxonMobil Foundation") },
   { name: "TC Energy", logo: logo("tc-energy", 734, 214, "TC Energy") },
-  { name: "New York Life Foundation", logo: logo("new-york-life-foundation", 559, 206, "New York Life Foundation") },
-  { name: "Houston Methodist", logo: logo("houston-methodist", 800, 504, "Houston Methodist") },
+  { name: "New York Life Foundation", logo: logo("new-york-life-foundation", 559, 206, "New York Life Foundation"), logoScale: 1.15 },
+  { name: "Houston Methodist", logo: logo("houston-methodist-navy", 1218, 448, "Houston Methodist") },
   { name: "Flowserve Cares", logo: logo("flowserve-cares", 415, 394, "Flowserve Cares") },
-  { name: "Air Liquide", logo: logo("air-liquide", 390, 152, "Air Liquide") },
+  { name: "Air Liquide", logo: logo("air-liquide", 390, 152, "Air Liquide"), logoScale: 1.12 },
   { name: "Civitas", logo: logo("civitas", 800, 242, "Civitas") },
   { name: "CI&T", logo: logo("ci-and-t", 626, 285, "CI&T") },
   { name: "ResMan", logo: logo("resman", 406, 116, "ResMan") },
   { name: "HomeBank", logo: logo("homebank", 223, 78, "HomeBank") },
-  { name: "Pearland Innovation Hub", logo: logo("pearland-innovation-hub", 800, 200, "Pearland Innovation Hub") },
+  { name: "Pearland Innovation Hub", logo: logo("pearland-innovation-hub-blue", 642, 282, "Pearland Innovation Hub"), logoScale: 1.15 },
 ];
 
 export const schoolPartners = {

@@ -197,7 +197,7 @@ export function Prose({ children, className }: { children: React.ReactNode; clas
 }
 
 // Size multipliers and vertical offsets (px) cycled across logos for a collage feel.
-const COLLAGE_SCALE = [1.05, 0.9, 1.15, 0.95, 1.1, 0.85, 1];
+const COLLAGE_SCALE = [1.03, 0.97, 1.05, 0.95, 1, 1.02, 0.98];
 const COLLAGE_OFFSET = [-10, 14, -4, 18, -14, 6, -8, 12];
 
 /**
@@ -215,7 +215,7 @@ export function SponsorCollage({ partners, className }: { partners: Partner[]; c
     >
       {partners.map((p, i) => {
         const ratio = p.logo.width / p.logo.height;
-        const scale = COLLAGE_SCALE[i % COLLAGE_SCALE.length] / Math.sqrt(ratio);
+        const scale = ((p.logoScale ?? 1) * COLLAGE_SCALE[i % COLLAGE_SCALE.length]) / Math.sqrt(ratio);
         return (
           <li key={p.name}>
             <Image

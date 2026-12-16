@@ -33,7 +33,13 @@ export type Person = {
   linkedin?: string;
 };
 
-export type Partner = { name: string; logo: Img; url?: string };
+export type Partner = {
+  name: string;
+  logo: Img;
+  url?: string;
+  /** Size tweak for logos whose artwork reads small (1 = normal). */
+  logoScale?: number;
+};
 
 export type SgsfEvent = {
   slug: string;

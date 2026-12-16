@@ -1,13 +1,17 @@
 import Link from "next/link";
 import { ArrowRight, Quote } from "lucide-react";
 import { Eyebrow, Section, SectionHeading } from "@/components/site/bits";
-import { CtaTrio, EventCard, NewsCard, Photo, ProgramCard, SplitFeature, SponsorGrid, StatBand } from "@/components/site/blocks";
+import { CtaTrio, EventCard, NewsCard, Photo, ProgramCard, SplitFeature, SponsorRow, StatBand } from "@/components/site/blocks";
 import { ButtonLink } from "@/components/site/button-link";
 import { founder, impactStatement, impactStats, sponsors, systemicGaps } from "@/content/about";
 import { news, pastEvents, upcomingEvents } from "@/content/events";
 import { photos } from "@/content/images";
 import { featuredPrograms } from "@/content/programs";
 import { site } from "@/content/site";
+
+// The home page shows one row of sponsors; /about#partners lists them all.
+const HOME_SPONSORS = ["Microsoft", "Halliburton Charitable Foundation", "ExxonMobil Foundation", "TC Energy", "New York Life Foundation", "Civitas", "CI&T"];
+const homeSponsors = HOME_SPONSORS.flatMap((n) => sponsors.filter((s) => s.name === n));
 
 export default function HomePage() {
   const upcoming = upcomingEvents();
@@ -161,7 +165,10 @@ export default function HomePage() {
               Become a sponsor <ArrowRight className="size-4" aria-hidden />
             </Link>
           </div>
-          <SponsorGrid partners={sponsors} className="mt-10" />
+          <SponsorRow partners={homeSponsors} className="mt-8" />
+          <Link href="/about#partners" className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-primary hover:gap-2">
+            See all sponsors <ArrowRight className="size-4" aria-hidden />
+          </Link>
         </div>
       </section>
 

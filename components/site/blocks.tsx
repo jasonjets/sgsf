@@ -218,3 +218,28 @@ export function SponsorGrid({ partners, className }: { partners: Partner[]; clas
     </ul>
   );
 }
+
+/** One row of sponsor logos: seven across on desktop, a swipeable row on small screens. */
+export function SponsorRow({ partners, className }: { partners: Partner[]; className?: string }) {
+  return (
+    <ul
+      className={cn(
+        "-mx-4 flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-7 lg:overflow-visible lg:px-0 lg:pb-0",
+        className,
+      )}
+    >
+      {partners.map((p) => (
+        <li key={p.name} className="flex h-24 w-40 shrink-0 snap-start items-center justify-center rounded-2xl border bg-white px-4 py-3 lg:w-auto">
+          <Image
+            src={p.logo.src}
+            alt={p.logo.alt}
+            width={p.logo.width}
+            height={p.logo.height}
+            sizes="180px"
+            className="max-h-16 w-auto max-w-full object-contain"
+          />
+        </li>
+      ))}
+    </ul>
+  );
+}

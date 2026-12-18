@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 
 const focusRing = "focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none";
 
-function GivingButton({ location, className, onClick }: { location: string; className?: string; onClick?: () => void }) {
+function GiveButton({ location, className, onClick }: { location: string; className?: string; onClick?: () => void }) {
   return (
     <Link
       href="/donate"
@@ -26,7 +26,7 @@ function GivingButton({ location, className, onClick }: { location: string; clas
         className,
       )}
     >
-      <Heart className="size-4 fill-current" aria-hidden /> Giving
+      <Heart className="size-4 fill-current" aria-hidden /> GIVE
     </Link>
   );
 }
@@ -172,10 +172,10 @@ export function SiteHeader() {
                 focusRing,
               )}
             />
-            <GivingButton location="header" />
+            <GiveButton location="header" />
           </div>
           <div className="ml-auto flex items-center gap-2 lg:hidden">
-            <GivingButton location="header_mobile" className="h-9 px-4" />
+            <GiveButton location="header_mobile" className="h-9 px-4" />
             <button
               type="button"
               className={cn("grid size-10 place-items-center rounded-full hover:bg-accent", focusRing)}

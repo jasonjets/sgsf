@@ -43,6 +43,8 @@ export type Partner = {
 
 export type SgsfEvent = {
   slug: string;
+  /** "board" dates are governance meetings, listed apart from the public calendar. */
+  kind?: "public" | "board";
   name: string;
   /** ISO date, YYYY-MM-DD */
   date: string;
@@ -50,8 +52,6 @@ export type SgsfEvent = {
   location: string;
   summary: string;
   image?: Img;
-  /** Zeffy ticketing or RSVP page. Leave undefined until one exists. */
-  registerUrl?: string;
 };
 
 export type NewsPost = {

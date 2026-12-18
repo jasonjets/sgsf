@@ -7,7 +7,7 @@ import { photos } from "@/content/images";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "Giving",
+  title: "GIVE",
   description: "Support SUPERGirls SHINE Foundation. Your gift funds STEM activities, certifications, mentorships, scholarships and internships for underserved girls.",
 };
 
@@ -27,7 +27,7 @@ export default function DonatePage() {
   return (
     <>
       <PageHero
-        eyebrow="Giving"
+        eyebrow="GIVE"
         title="Invest in a girl’s future in STEM."
         lead="With your donations and partnerships, girls like Kelly become leadHERs today, building a better family, business, economy and community for us all."
       />

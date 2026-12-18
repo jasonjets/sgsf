@@ -17,7 +17,7 @@ export function SiteFooter() {
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed">{site.description}</p>
             <div className="mt-6 max-w-sm rounded-2xl bg-white p-5 text-foreground">
-              <p className="font-semibold">Get SGSF news and events</p>
+              <p className="font-semibold">Get SGSF’s news, updates, and events</p>
               <div className="mt-3">
                 <NewsletterForm />
               </div>

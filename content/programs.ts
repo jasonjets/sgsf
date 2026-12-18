@@ -9,15 +9,13 @@ export const programs: Program[] = [
   {
     slug: "mentor-membership",
     featured: true,
-    name: "#SUPERGirls in STEM Mentorship Program",
-    audience: "Girls ages 10–17",
+    name: "#SUPERGirlsInSTEM Mentorship Program",
+    audience: "8th – 12th grade girls",
     summary:
-      "A 10-month journey, September through June, that matches each SUPERGirl with an industry leader mentor and a community of like-minded girls.",
+      "A 10-month journey, September to June, matching each SUPERGirl with an industry leader mentor and community of like-minded peers, where they are guided to level up in STEM skills and beyond!",
     image: photos.groupStartHere,
-    intro: [
-      "Participation in SGSF is a 10-month journey that begins with you. From September through June, SUPERGirls build skills, confidence and community alongside women leading in STEM.",
-    ],
-    highlightsTitle: "From September to June, SUPERGirls…",
+    intro: [],
+    highlightsTitle: "SUPERGirls…",
     highlights: [
       "Are matched with an industry leader mentor",
       "Take part in skill-building sessions with high-level leaders in the industry",
@@ -36,7 +34,7 @@ export const programs: Program[] = [
         "SUPERGirls gain an understanding of STEM college and career options.",
         "SUPERGirls gain a lifetime community and mentor(s), and learn to advocate for themselves and others.",
         "SUPERGirls receive discounts on year-long program events and complimentary tickets to major sponsored events.",
-        "Parents get connected to SGSF’s Parent Connection Team.",
+        "Parents get connected to SGSF’s Parent Connection Team (PCT), resources, and supportive community.",
       ],
     },
     cta: { label: "Apply to join", href: "/get-involved#join" },
@@ -74,10 +72,10 @@ export const programs: Program[] = [
   {
     slug: "internships",
     featured: true,
-    name: "Project-Based Internships",
+    name: "Project-Based Internship Program",
     audience: "College & graduate students",
     summary:
-      "Hands-on, project-based internships for college and graduate students building toward a leadership career. Applications are accepted year-round.",
+      "Hands-on, project-based internships for college and graduate students, building confidence towards connections, networks, and leadership career skills. Applications are accepted year-round.",
     image: photos.internPresenting,
     intro: [
       "Are you a current college or graduate-level student looking to gain valuable hands-on skills and experience that will position you as a leader in your chosen career track? See if SGSF is a great fit for reaching your goals.",
@@ -98,12 +96,12 @@ export const programs: Program[] = [
   {
     slug: "global-pen-pal",
     featured: true,
-    name: "Global Pen Pal Program",
+    name: "Global STEM Pen Pal Program",
     audience: "New program",
     summary: "SGSF’s newest program. Full details are coming soon.",
     image: photos.studentsListening,
     intro: [
-      "The Global Pen Pal Program is the newest addition to SGSF’s programs. Full program details are coming soon.",
+      "The Global STEM Pen Pal Program is the newest addition to SGSF’s programs. Full program details are coming soon.",
       "Interested in taking part, or in bringing the program to your school or organization? Connect with us and we’ll follow up as soon as details are available.",
     ],
     cta: { label: "Connect with us", href: site.connectUrl },

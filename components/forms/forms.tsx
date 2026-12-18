@@ -2,13 +2,27 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { GRADES, JOIN_PROGRAMS, SPONSOR_INTERESTS, STEM_FIELDS, VOLUNTEER_INTERESTS } from "@/lib/forms/schemas";
+import {
+  ANNUAL_INCOME,
+  EMPLOYMENT_STATUS,
+  GRADES,
+  HOUSEHOLD_SIZE,
+  JOIN_PROGRAMS,
+  MATCHING_EMPLOYER,
+  SPONSOR_INTERESTS,
+  STEM_FIELDS,
+  VOLUNTEER_DAYS,
+  VOLUNTEER_INTERESTS,
+  VOLUNTEER_TIMES,
+} from "@/lib/forms/schemas";
 import { CheckboxGroup, ConsentCheckbox, Row, SelectField, TextAreaField, TextField } from "./fields";
 import { FormShell } from "./form-shell";
 
 const thanks = (n?: string) => (n ? `Thank you, ${n}!` : "Thank you!");
 
-function NameEmailPhone({ phoneRequired = false }: { phoneRequired?: boolean }) {
+const MATCHING_LABEL = "Is your employer a matching organization?";
+
+function NameEmailPhone() {
   return (
     <>
       <Row>
@@ -17,7 +31,7 @@ function NameEmailPhone({ phoneRequired = false }: { phoneRequired?: boolean }) 
       </Row>
       <Row>
         <TextField name="email" label="Email" type="email" required autoComplete="email" />
-        <TextField name="phone" label="Phone" type="tel" required={phoneRequired} autoComplete="tel" inputMode="tel" />
+        <TextField name="phone" label="Direct cell number" type="tel" required autoComplete="tel" inputMode="tel" />
       </Row>
     </>
   );
@@ -36,9 +50,16 @@ export function VolunteerForm() {
   return (
     <FormShell formType="volunteer" submitLabel="Sign up to volunteer" successTitle={thanks} successBody="We’ll be in touch about upcoming volunteer opportunities.">
       <NameEmailPhone />
-      <CheckboxGroup name="interests" label="How would you like to get involved?" options={VOLUNTEER_INTERESTS} required />
-      <TextField name="availability" label="When are you usually available?" hint="For example: weekday evenings, Saturdays" />
-      <TextAreaField name="message" label="Anything else we should know?" rows={3} />
+      <Row>
+        <TextField name="employer" label="Employer" required autoComplete="organization" />
+        <TextField name="jobTitle" label="Job title / position" required autoComplete="organization-title" />
+      </Row>
+      <SelectField name="employerMatching" label={MATCHING_LABEL} options={MATCHING_EMPLOYER} required />
+      <CheckboxGroup name="interests" label="Where would you like to get involved?" options={VOLUNTEER_INTERESTS} required />
+      <CheckboxGroup name="days" label="What days reflect your availability to volunteer?" options={VOLUNTEER_DAYS} required />
+      <CheckboxGroup name="times" label="What time best reflects your availability to volunteer?" options={VOLUNTEER_TIMES} required />
+      <TextAreaField name="shined" label="In past volunteering experiences, where have you SHINED the most?" required rows={3} />
+      <TextAreaField name="message" label="What else would you like to share?" rows={3} />
     </FormShell>
   );
 }
@@ -52,17 +73,26 @@ export function MentorForm() {
       successBody="We’ve received your mentor application. Our team will contact you about next steps, including screening and training."
     >
       <NameEmailPhone />
+      <SelectField
+        name="employmentStatus"
+        label="Are you currently employed or retired?"
+        hint="If retired, please list your most recent employer and position/title below."
+        options={EMPLOYMENT_STATUS}
+        required
+      />
       <Row>
         <TextField name="employer" label="Employer" required autoComplete="organization" />
-        <TextField name="jobTitle" label="Job title" required autoComplete="organization-title" />
+        <TextField name="jobTitle" label="Job title / position" required autoComplete="organization-title" />
       </Row>
+      <SelectField name="employerMatching" label={MATCHING_LABEL} options={MATCHING_EMPLOYER} required />
       <Row>
         <SelectField name="field" label="Your field" options={STEM_FIELDS} required />
-        <TextField name="linkedin" label="LinkedIn profile" type="url" autoComplete="url" />
+        <TextField name="linkedin" label="LinkedIn profile" type="url" required autoComplete="url" />
       </Row>
-      <TextAreaField name="why" label="Why do you want to mentor a SUPERGirl?" required rows={4} />
+      <TextAreaField name="why" label="Why mentor with SGSF?" required rows={4} />
       <ConsentCheckbox name="agreeScreening">
-        I understand that mentors work with minors and agree to SGSF’s screening, including a background check, and to youth-safety training.
+        I understand that mentors work with minors, and I agree to SGSF’s screening, which includes a national background check and youth-safety risk
+        management training.
       </ConsentCheckbox>
     </FormShell>
   );
@@ -79,10 +109,10 @@ export function SponsorForm() {
       <NameEmailPhone />
       <Row>
         <TextField name="organization" label="Company or organization" required autoComplete="organization" />
-        <TextField name="role" label="Your role" autoComplete="organization-title" />
+        <TextField name="role" label="Your role" required autoComplete="organization-title" />
       </Row>
       <SelectField name="interest" label="I’m interested in" options={SPONSOR_INTERESTS} required />
-      <TextAreaField name="message" label="Tell us more" rows={4} />
+      <TextAreaField name="message" label="Is there anything else you’d like to share?" rows={4} />
     </FormShell>
   );
 }
@@ -96,9 +126,13 @@ export function JoinForm({ defaultProgram }: { defaultProgram?: JoinProgram }) {
   return (
     <FormShell
       formType="join"
-      submitLabel="Submit application"
+      submitLabel={isGirlsProgram ? "Join the waiting list" : "Submit application"}
       successTitle={thanks}
-      successBody="We’ve received the application. Our team will review it and contact you about next steps."
+      successBody={
+        isGirlsProgram
+          ? "You’re on the #SUPERGirlsInSTEM waiting list. We’ll review your answers, keep you in the loop and invite you to our next Community IMPACT Activation (CIA)."
+          : "We’ve received the application. Our team will review it and contact you about next steps."
+      }
     >
       <SelectField
         name="program"
@@ -112,28 +146,45 @@ export function JoinForm({ defaultProgram }: { defaultProgram?: JoinProgram }) {
       {isGirlsProgram && (
         <>
           <p className="rounded-xl bg-accent px-4 py-3 text-sm text-accent-foreground">
-            The mentorship program is for girls ages 10–17, so a <strong>parent or guardian</strong> completes this application. We
-            only ask for your daughter’s first name, age, grade and school.
+            Our #SUPERGirlsInSTEM Mentorship Program is designed for 8th – 12th grade girls desiring to explore STEM as a career path, so a{" "}
+            <strong>parent or guardian</strong> completes this form. <strong>Please note:</strong> this step allows us to view the applicant’s alignment
+            to SGSF’s mission, vision and core values. If selected, a full application will be used to assess program capability.
           </p>
           <fieldset className="space-y-4">
-            <legend className="text-sm font-semibold">Parent or guardian</legend>
-            <NameEmailPhone phoneRequired={false} />
+            <legend className="text-sm font-semibold">Parent / guardian</legend>
+            <NameEmailPhone />
+            <SelectField name="employerMatching" label={MATCHING_LABEL} options={MATCHING_EMPLOYER} required />
+            <Row>
+              <SelectField name="annualIncome" label="Annual average income" options={ANNUAL_INCOME} required />
+              <SelectField
+                name="householdSize"
+                label="How many, at least 6 months out of the year, are living in your home?"
+                options={HOUSEHOLD_SIZE}
+                required
+              />
+            </Row>
+            <TextField name="homeZip" label="Home ZIP code" inputMode="numeric" required autoComplete="postal-code" />
           </fieldset>
           <fieldset className="space-y-4">
-            <legend className="text-sm font-semibold">Your daughter</legend>
+            <legend className="text-sm font-semibold">Your daughter’s information</legend>
             <Row>
               <TextField name="girlFirstName" label="Her first name" required autoComplete="off" />
-              <TextField name="girlAge" label="Her age" type="number" inputMode="numeric" min={10} max={17} required />
+              <SelectField name="grade" label="Current grade" options={GRADES} required />
             </Row>
             <Row>
-              <SelectField name="grade" label="Grade" options={GRADES} required />
-              <TextField name="school" label="School" required autoComplete="off" />
+              <TextField name="school" label="Current school" required autoComplete="off" />
+              <TextField name="schoolZip" label="Current ZIP code of school" inputMode="numeric" required autoComplete="off" />
             </Row>
           </fieldset>
-          <TextAreaField name="message" label="What is she excited to explore?" rows={3} />
-          <ConsentCheckbox name="isGuardian">I am this girl’s parent or legal guardian.</ConsentCheckbox>
+          <TextAreaField
+            name="message"
+            label="What are some topics or opportunities your daughter is excited to explore?"
+            required
+            rows={3}
+          />
+          <ConsentCheckbox name="isGuardian">I am the applicant’s parent/guardian.</ConsentCheckbox>
           <ConsentCheckbox name="consentContact">
-            SGSF may contact me by email or phone about this application and the program. See our{" "}
+            SGSF may contact me by email or phone about this form and the program. See our{" "}
             <Link href="/privacy" className="font-medium underline underline-offset-2">
               privacy policy
             </Link>
@@ -155,7 +206,7 @@ export function JoinForm({ defaultProgram }: { defaultProgram?: JoinProgram }) {
         </>
       )}
 
-      {!program && <p className="text-sm text-muted-foreground">Choose a program to see the application.</p>}
+      {!program && <p className="text-sm text-muted-foreground">Choose a program to see the form.</p>}
     </FormShell>
   );
 }
@@ -167,7 +218,7 @@ export function NewsletterForm() {
       compact
       submitLabel="Subscribe"
       successTitle={() => "You’re on the list!"}
-      successBody="Watch your inbox for SGSF news and events."
+      successBody="Watch your inbox for SGSF news, updates and events."
     >
       <TextField name="email" label="Email address" type="email" required autoComplete="email" />
     </FormShell>

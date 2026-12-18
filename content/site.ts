@@ -8,7 +8,7 @@ export const site = {
   shortName: "SGSF",
   tagline: "Exposure + Access = Opportunity!",
   description:
-    "Houston nonprofit equipping girls ages 10–17 from underserved communities with STEM, innovation and leadHERship opportunities through mentorship, internships and community.",
+    "SGSF is the premiere workforce development pipeline advancing economics through STEM education, mentorships, internships, scholarships, and business entrepreneurships to leadHERship.",
   founded: "March 11, 2016",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://supergirlsshine.com",
 
@@ -16,7 +16,7 @@ export const site = {
   boardEmail: "NomGov@SUPERGirlsSHINE.com",
   phone: null as string | null,
   ein: "47-5124307" as string | null,
-  mailingAddress: ["2800 E Broadway Ste C PMB 318", "Pearland, TX 77581"],
+  mailingAddress: ["2800 E Broadway, Ste C PMB 318", "Pearland, TX 77581"],
 
   /** Zeffy donation form (Founders Legacy Fund). Embedded on /donate. */
   zeffyDonateUrl: (process.env.NEXT_PUBLIC_ZEFFY_DONATE_URL ||
@@ -26,6 +26,12 @@ export const site = {
    *  forms are connected to the database. */
   connectUrl:
     "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=q3A7nQ_4wkC-9bVZAvLEIYFQytoNhz9FkVeIK_xvZeBUMEpCVTAzUVJaMFdRUlJFTDIyQ1RWNkFIRy4u",
+
+  /** The one button under the events calendar, standing in for per-event
+   *  registration until SGSF has ticket pages. Same form as connectUrl, with
+   *  Microsoft's `origin=QRCode` tag, exactly as SGSF supplied it. */
+  connectEventsUrl:
+    "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=q3A7nQ_4wkC-9bVZAvLEIYFQytoNhz9FkVeIK_xvZeBUMEpCVTAzUVJaMFdRUlJFTDIyQ1RWNkFIRy4u&origin=QRCode",
 
   social: [
     { label: "Instagram", href: "https://www.instagram.com/supergirlsshine/" },
@@ -44,7 +50,7 @@ export const site = {
 };
 
 /** The one menu: header, mobile menu and footer all read from this.
- *  Giving and Connect with us are buttons in the header (see site-header.tsx). */
+ *  GIVE and Connect with us are buttons in the header (see site-header.tsx). */
 export const mainNav: NavItem[] = [
   {
     href: "/about",
@@ -61,9 +67,9 @@ export const mainNav: NavItem[] = [
     href: "/programs",
     label: "Programs",
     children: [
-      { href: "/programs/mentor-membership", label: "#SUPERGirls in STEM Mentorship Program" },
-      { href: "/programs/internships", label: "Project-Based Internships" },
-      { href: "/programs/global-pen-pal", label: "Global Pen Pal Program" },
+      { href: "/programs/mentor-membership", label: "#SUPERGirlsInSTEM Mentorship" },
+      { href: "/programs/internships", label: "Project-Based Internship Program" },
+      { href: "/programs/global-pen-pal", label: "Global STEM Pen Pal" },
       { href: "/programs", label: "All programs" },
     ],
   },
@@ -92,9 +98,9 @@ export const footerGroups: { title: string; links: NavItem[] }[] = [
   {
     title: "Programs",
     links: [
-      { href: "/programs/mentor-membership", label: "#SUPERGirls in STEM Mentorship" },
-      { href: "/programs/internships", label: "Project-Based Internships" },
-      { href: "/programs/global-pen-pal", label: "Global Pen Pal Program" },
+      { href: "/programs/mentor-membership", label: "#SUPERGirlsInSTEM Mentorship" },
+      { href: "/programs/internships", label: "Project-Based Internship Program" },
+      { href: "/programs/global-pen-pal", label: "Global STEM Pen Pal" },
       { href: "/programs", label: "All programs" },
     ],
   },
@@ -111,7 +117,7 @@ export const footerGroups: { title: string; links: NavItem[] }[] = [
   {
     title: "Get involved",
     links: [
-      { href: "/donate", label: "Giving" },
+      { href: "/donate", label: "GIVE" },
       { href: site.connectUrl, label: "Connect with us", external: true },
       { href: "/get-involved#mentor", label: "Become a mentor" },
       { href: "/get-involved#volunteer", label: "Volunteer" },

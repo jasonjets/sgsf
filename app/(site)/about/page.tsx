@@ -40,6 +40,16 @@ const jump = [
 
 const valueIcons = [Lightbulb, RefreshCw, Handshake, Users];
 
+/** Stands in for a board member whose headshot SGSF has not sent yet. */
+const initials = (name: string) =>
+  name
+    .replace(/[“”"]/g, "")
+    .split(/\s+/)
+    .filter((w) => /^[A-Za-z]/.test(w))
+    .slice(0, 2)
+    .map((w) => w[0].toUpperCase())
+    .join("");
+
 export default function AboutPage() {
   return (
     <>
@@ -70,7 +80,7 @@ export default function AboutPage() {
         </div>
 
         <div id="values" className="mt-16">
-          <SectionHeading center eyebrow="Core values" title={coreValues.values.join(". ") + "."} lead={coreValues.note} className="mx-auto max-w-3xl" />
+          <SectionHeading center eyebrow="Core values" title={coreValues.note} className="mx-auto max-w-3xl" />
           <ul className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
             {coreValues.values.map((v, i) => {
               const Icon = valueIcons[i % valueIcons.length];
@@ -105,15 +115,15 @@ export default function AboutPage() {
               <Photo img={photos.groupPinkShirts} sizes="(min-width: 1024px) 40vw, 100vw" className="aspect-[16/10]" />
             </div>
             <div className="rounded-3xl border bg-card p-7">
-              <h3 className="text-xl font-semibold">The SUPERGirls Creed</h3>
-              <ol className="mt-4 space-y-2.5">
-                {creed.map((c, i) => (
-                  <li key={c} className="flex gap-3 text-[15px]">
-                    <span className="grid size-6 shrink-0 place-items-center rounded-full bg-accent text-xs font-semibold text-accent-foreground">{i + 1}</span>
-                    {c}
-                  </li>
+              <h3 className="text-center text-xl font-semibold">{creed.title}</h3>
+              <ul className="mt-4 space-y-2 text-center text-[15px] leading-relaxed text-balance">
+                {creed.lines.map((c) => (
+                  <li key={c}>{c}</li>
                 ))}
-              </ol>
+              </ul>
+              <p className="mt-5 border-t pt-4 text-right text-[13px] text-muted-foreground">
+                © {creed.year} Written By: {creed.author}
+              </p>
             </div>
           </div>
         </div>
@@ -153,14 +163,18 @@ export default function AboutPage() {
             {site.boardEmail}
           </a>
         </p>
-        <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
+        <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {board.map((p) => (
             <li key={p.name} className="text-center">
-              {p.photo && (
-                <div className="mx-auto size-36 overflow-hidden rounded-full bg-muted ring-4 ring-accent">
+              <div className="mx-auto grid size-36 place-items-center overflow-hidden rounded-full bg-muted ring-4 ring-accent">
+                {p.photo ? (
                   <Image src={p.photo.src} alt={p.photo.alt} width={p.photo.width} height={p.photo.height} sizes="144px" className="h-full w-full object-cover" />
-                </div>
-              )}
+                ) : (
+                  <span aria-hidden className="text-3xl font-semibold text-muted-foreground">
+                    {initials(p.name)}
+                  </span>
+                )}
+              </div>
               <p className="mt-4 font-semibold">{p.name}</p>
               <p className="text-sm font-medium text-brand-teal">{p.role}</p>
               {p.org && <p className="mt-1 text-sm text-muted-foreground">{p.org}</p>}
@@ -186,34 +200,31 @@ export default function AboutPage() {
       </Section>
 
       <Section id="partners" className="bg-secondary/60">
-        <div className="grid gap-12 lg:grid-cols-[1.2fr_0.8fr]">
-          <div>
-            <SectionHeading eyebrow="Our partners" title="Our partners power the future of STEM talent, and the future of Houston." />
-            <Prose className="mt-6">
-              {partnersIntro.map((p, i) => (
-                <p key={i}>{p}</p>
-              ))}
-            </Prose>
-            <div className="mt-8 grid gap-4 sm:grid-cols-2">
-              {partnerReasons.map((r) => (
-                <div key={r.title} className="rounded-2xl bg-card p-5">
-                  <h3 className="font-semibold">{r.title}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{r.body}</p>
-                </div>
-              ))}
+        <SectionHeading eyebrow="Our partners" title="Our partners power the future of STEM talent, and the future of Houston’s economy." />
+        <Prose className="mt-6">
+          {partnersIntro.map((p, i) => (
+            <p key={i}>{p}</p>
+          ))}
+        </Prose>
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {partnerReasons.map((r) => (
+            <div key={r.title} className="rounded-2xl bg-card p-5">
+              <h3 className="font-semibold">{r.title}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{r.body}</p>
             </div>
-            <Link href="/get-involved#sponsor" className="mt-8 inline-flex items-center gap-1 font-semibold text-primary hover:gap-2">
-              Become a partner <ArrowRight className="size-4" aria-hidden />
-            </Link>
-          </div>
-          <div className="rounded-3xl bg-card p-6">
-            <h3 className="text-center text-sm font-semibold tracking-wider text-muted-foreground uppercase">School & university partners</h3>
-            <Image src={schoolPartners.src} alt={schoolPartners.alt} width={schoolPartners.width} height={schoolPartners.height} sizes="400px" className="mx-auto mt-4 w-full max-w-xs" />
-          </div>
+          ))}
         </div>
+        <Link href="/get-involved#sponsor" className="mt-8 inline-flex items-center gap-1 font-semibold text-primary hover:gap-2">
+          Become a partner <ArrowRight className="size-4" aria-hidden />
+        </Link>
 
-        <h3 className="mt-16 text-center text-xl font-semibold">2024 sponsors</h3>
+        <h3 className="mt-16 text-center text-xl font-semibold">Funding partners</h3>
         <SponsorCollage partners={sponsors} className="mt-10" />
+
+        <div className="mx-auto mt-16 max-w-md rounded-3xl bg-card p-6">
+          <h3 className="text-center text-sm font-semibold tracking-wider text-muted-foreground uppercase">School & university partners</h3>
+          <Image src={schoolPartners.src} alt={schoolPartners.alt} width={schoolPartners.width} height={schoolPartners.height} sizes="400px" className="mx-auto mt-4 w-full max-w-xs" />
+        </div>
       </Section>
 
       <CtaTrio />

@@ -45,7 +45,5 @@ export const galleryImages = {
 export const peopleImages = {
   loretta: img("people/loretta-williams-gurnell.jpg", 400, 400, "Portrait of Loretta Williams Gurnell"),
   re: img("people/re-kenebrew.jpg", 400, 400, "Portrait of Clintarista “Re” Kenebrew"),
-  ashley: img("people/ashley-moore.jpg", 400, 400, "Portrait of Ashley M. Moore"),
-  jill: img("people/jill-sweeney.jpg", 400, 400, "Portrait of Jill Sweeney"),
   srav: img("people/srav-gullapelli.jpg", 800, 800, "Portrait of Sravani “Srav” Gullapelli"),
 };

@@ -25,22 +25,33 @@ export const systemicGaps = {
 };
 
 export const beliefs =
-  "We believe that every single girl can triumph, conquer, SHINE and be the best version of herself. Being a SUPERGirl is a mindset that, when developed, IMPACTs others to believe it too! Our organization is here to prove that girls can become the professional, the leader and the woman who will change the world in her own special way through STEM, innovation and leadership.";
+  "Being a SUPERGirl is a mindset that, when developed, nurtured and encouraged, IMPACTs. SGSF exists to break barriers and build bridges to strengthen the STEM pipeline where untapped talent thrives, SHINES, and collaborates to advance her economics for generations to come.";
 
-export const creed = [
-  "I am worth it.",
-  "I can and I will try.",
-  "I will show up willing to do my best.",
-  "I am a gift to the Universe that’s precious and irreplaceable.",
-  "My name is powerful.",
-  "I am created to soar.",
-  "I am designed to love and be loved.",
-  "My body is my temple. I will protect and preserve it.",
-];
+// The complete CREED, supplied by SGSF in December 2026. Shown centered and
+// unnumbered, with the credit set smaller and to the right.
+export const creed = {
+  title: "SUPERGirls CREED!",
+  lines: [
+    "I am worth it.",
+    "I can and I will try.",
+    "I will show up willing to do my best.",
+    "I am a gift to the Universe that’s precious and irreplaceable.",
+    "My name is powerful.",
+    "I am created to soar.",
+    "I am designed to love and be loved.",
+    "My body is my temple. I will protect and preserve it.",
+    "I have the ability to be, do and achieve beyond my imagination.",
+    "I will make others feel safe and encourage them with my words and actions.",
+    "The best is yet to be revealed from my life.",
+    "I am SUPERGirl!",
+  ],
+  author: "Loretta Williams Gurnell",
+  year: 2014,
+};
 
 export const history = [
   "SUPERGirls SHINE Foundation (SGSF) was established on March 11, 2016, as a 501(c)(3) tax-exempt organization focused on STEM, innovation and leadHERship for girls ages 10–17 in underserved and underrepresented communities.",
-  "Since then, SGSF has served more than 3,100 students, from middle school to the collegiate level, and young professionals through its Workforce STEM career development programs.",
+  "Since then, SGSF has served more than 3,100 students, from 5th to middle school, to the collegiate level, and young professionals through its Workforce STEM career development programs.",
   "Studies show women make up half of the total U.S. college-educated workforce but only 28% of the science and engineering workforce (NSF, 2018), and women of color are even less represented. That is why we work to increase the number of our girls in STEM classes, degrees and careers, a goal we can achieve with community partners, sponsors and mentors like you.",
 ];
 
@@ -54,47 +65,51 @@ export const impactStats: Stat[] = [
 
 export const sponsorImpact = [
   "For every SUPERGirl mentored, 5 additional girls are impacted through influence, engagement and community.",
-  "On average, 200 to 235 girls each year experience industry-led, hands-on STEM experiences.",
-  "When reached in grades 5–8, more than 86% move into high school on a STEM-emphasized track.",
-  "School partners see fewer disciplinary infractions, better attendance, greater parent involvement and more interest in STEM courses and activities.",
-  "100% of SUPERGirls graduate from high school.",
+  "On average, 500 to 650 rising leadHERs each year experience industry-led, hands-on STEM and leadHERship experiences.",
+  "FACT: When reached in grades 5–8, more than 86% move into high school on a STEM-emphasized track.",
+  "FACT: School partners see fewer disciplinary infractions, an increase in attendance, greater parent involvement, reduced teen pregnancy and trafficking, along with an increase in STEM courses, camps, certifications and networks.",
+  "100% of SUPERGirls graduate from high school while 82% attend college debt free, 87% declare STEM as a college major, and 91% earn graduate degrees/certifications.",
 ];
 
 export const founder = {
   person: {
-    name: "Loretta Williams Gurnell",
-    role: "Founder & CEO, B.S., M.Ed.",
+    name: "Loretta Williams Gurnell, B.S., M.Ed., CBSP",
+    role: "Founder and Visionary CEO",
     photo: peopleImages.loretta,
     linkedin: "https://www.linkedin.com/in/loretta-williams-gurnell-b-s-m-ed-a6811535",
   } satisfies Person,
   photo: photos.founderSpeaking,
   quote:
-    "Simply put, when consistent Exposure plus Access with tangible Opportunity is shared, given and embraced by girls and women in underserved communities, families, businesses and communities are strengthened.",
+    "Simply put, when consistent Exposure plus Access with tangible Opportunity is shared, given and embraced by girls and women in underserved communities, families, businesses and communities are strengthened while economics are advanced.",
   story: [
     "It was in the wake of my middle school science teaching experience that I realized girls who look like me were not engaged in science and ran from math. Although I saw this in previous positions, as the first Black higher education director of development and as a resource development director in the nonprofit sector, I remember Kelly’s impact on me as a middle school science educator.",
     "Kelly was a 6th-grade girl who was shy with me at first, yet lit up one-on-one. She struggled with applying the content, terms and formulas, and if math was involved, she rarely raised her hand. She was not alone. After digging deeper, I found that many of her female peers shared the same lack of confidence and fear of being wrong, and frankly said science and math are for boys. I couldn’t believe it. I love science and math!",
-    "As a DEI and nonprofit strategist, STEM influencer and community builder, I’ve committed my career to making sure every girl in my reach, every rising leadHER, gains exposure and access to the tools, tips, strategies and networks that build her self-awareness and confidence now, like Kelly. Kelly graduated from high school with honors, earning A’s in math and science and leading on her debate team, and is now pursuing a college degree in veterinary and animal science.",
+    "As a research scientist building community, skills, and networks through workforce, nonprofit & business strategies, I’ve committed my career to making sure every girl in my reach, every rising leadHER, gains exposure and access to the tools, tips, strategies and networks that build her self-awareness and confidence now, like Kelly. Kelly graduated from high school with honors, earning A’s in math and science and leading on her debate team, and later pursued her college degree in veterinary and animal science.",
     "With your donations and partnerships, girls like Kelly become leadHERs today, building a better family, business, economy and community for us all.",
   ],
 };
 
+// Steve Raer, Ashley Steele and Sherilyn Williams-Stroud joined in December 2026.
+// Their titles, employers, headshots and LinkedIn URLs are still needed, as is a
+// current headshot for Loretta (see CONTENT-TODO.md); until then the cards show
+// name and role only.
 export const board: Person[] = [
   { name: "Clintarista “Re” Kenebrew", role: "Board Chair", org: "VP HR, Bureau Veritas", photo: peopleImages.re, linkedin: "https://www.linkedin.com/in/re-kenebrew-57528317" },
-  { name: "Ashley M. Moore", role: "Board Leader", org: "Advisor, Government & Public Affairs / CSR / Corporate Relations, CITGO", photo: peopleImages.ashley, linkedin: "https://www.linkedin.com/in/ashley-m-moore-mba-ccc-0a711554" },
-  { name: "Loretta Williams Gurnell", role: "Founder", org: "Workforce, Nonprofit & Innovation Strategist, Consultant and Community Builder", photo: peopleImages.loretta, linkedin: "https://www.linkedin.com/in/loretta-williams-gurnell-b-s-m-ed-a6811535" },
-  { name: "Jill Sweeney", role: "Interim Secretary", org: "Strategy Director, HPE", photo: peopleImages.jill, linkedin: "https://www.linkedin.com/in/jillsweeney" },
+  { name: "Loretta Williams Gurnell", role: "Founder", org: "Workforce, Nonprofit & Business Strategist, Consultant and Community Builder", photo: peopleImages.loretta, linkedin: "https://www.linkedin.com/in/loretta-williams-gurnell-b-s-m-ed-a6811535" },
   { name: "Sravani “Srav” Gullapelli, Ph.D.", role: "Board Leader", org: "Global Technology Manager, Shell", photo: peopleImages.srav, linkedin: "https://www.linkedin.com/in/sravanigullapalli" },
+  { name: "Steve Raer", role: "Board Leader" },
+  { name: "Ashley Steele", role: "Board Leader" },
+  { name: "Sherilyn Williams-Stroud, Ph.D.", role: "Board Leader" },
 ];
 
 export const advisors: Person[] = [
-  { name: "D’Juanna Hasberry", role: "Technical Manager, UBD Acquisitions & Divestments" },
   { name: "Marilyn S. Sims", role: "Shareholder, Weycer, Kaplan, Pulaski & Zuber, P.C." },
-  { name: "Alana M. Hill, PMP", role: "CEO, The Ms. Engineer Way" },
-  { name: "Diana Urelius", role: "Sr. Manager, Trade Compliance, Mitsubishi Logisnext Americas Inc." },
+  { name: "Diana Urelius", role: "Director, Trade & Customs, KPMG" },
+  { name: "Terry Stringer", role: "President, GBHER" },
 ];
 
 export const boardRecruiting =
-  "Our board is a team of diverse professionals serving as fiduciary leaders: raising capital to sustain SGSF’s mission and guiding strategic planning by sharing their circle of influence, time, talent, treasure and financial giving. Interested in serving? Email a cover letter and your latest résumé to the nominating committee.";
+  "Our board is a team of diverse professionals serving as governance and fiduciary leaders: raising capital to sustain SGSF’s mission and vision, and guiding strategic planning by sharing their circle of influence, time, talent, treasure and financial giving. Interested in serving? Email a cover letter and your latest résumé to the nominating committee.";
 
 const logo = (file: string, width: number, height: number, name: string) => ({
   src: `/images/partners/${file}.jpg`,
@@ -128,12 +143,12 @@ export const schoolPartners = {
 };
 
 export const partnersIntro = [
-  "At SUPERGirls SHINE Foundation, we believe the future of Houston’s STEM workforce depends on bold, collaborative partnerships that unlock opportunity for the next generation of rising leadHERs. Our partners are more than supporters: they are co-architects of a talent pipeline that expands access, accelerates economic mobility and strengthens the innovation capacity of our region.",
+  "At SUPERGirls SHINE Foundation (SGSF), we believe the future of the STEM workforce depends on bold, aligned, collaborative partnerships that unlock opportunity for the next generation of rising leadHERs. Our partners are more than supporters: they are co-architects of a talent pipeline that expands access, accelerates economic mobility and strengthens the innovation capacity of our region.",
 ];
 
 export const partnerReasons = [
   { title: "Develop workforce-ready STEM talent", body: "Through mentorships, internships, scholarships and entrepreneurship labs, partners join us in equipping underserved girls and young women with the real-world skills industry demands." },
-  { title: "Strengthen Houston’s future workforce", body: "Partners enable SGSF to align programming with the rapidly changing needs of the energy, technology, healthcare, aviation and sustainability sectors." },
+  { title: "Strengthen future workforce", body: "Partners enable SGSF to align programming with the rapidly changing needs of the energy, technology, healthcare, aviation and sustainability sectors." },
   { title: "Advance economic mobility", body: "Their support gives our rising leadHERs access to paid career experiences, certifications, scholarships and pathways that elevate earning potential." },
   { title: "Fuel innovation and competitiveness", body: "Partners build a diverse, prepared and ambitious STEM talent pool, improving retention, broadening perspectives and expanding the leadership pipeline." },
 ];

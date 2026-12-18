@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 const jump = [
-  { href: "#join", label: "Join a program" },
+  { href: "#join", label: "Join a Program" },
   { href: "#mentor", label: "Mentor" },
   { href: "#volunteer", label: "Volunteer" },
   { href: "#sponsor", label: "Sponsor" },
@@ -47,14 +47,14 @@ export default function GetInvolvedPage() {
         <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
             <SectionHeading
-              eyebrow="Join a program"
-              title="Apply to an SGSF program."
-              lead="Parents and guardians apply for the #SUPERGirls in STEM Mentorship Program for girls 10–17. College and graduate students apply for Collegiate Ambassadors or Project-Based Internships."
+              eyebrow="Join a Program"
+              title="Apply to SGSF Programming."
+              lead="“Membership has its perks!” Parents and guardians join the waiting list for the #SUPERGirlsInSTEM Mentorship Program. College and graduate students apply for Collegiate Ambassadors or the Project-Based Internship Program."
             />
             <ul className="mt-6 space-y-2 text-sm">
               <li>
                 <Link href="/programs/mentor-membership" className="inline-flex items-center gap-1 font-semibold text-primary hover:gap-2">
-                  About the #SUPERGirls in STEM Mentorship Program <ArrowRight className="size-4" aria-hidden />
+                  About the #SUPERGirlsInSTEM Mentorship Program <ArrowRight className="size-4" aria-hidden />
                 </Link>
               </li>
               <li>
@@ -64,7 +64,7 @@ export default function GetInvolvedPage() {
               </li>
               <li>
                 <Link href="/programs/internships" className="inline-flex items-center gap-1 font-semibold text-primary hover:gap-2">
-                  About internships <ArrowRight className="size-4" aria-hidden />
+                  About the Project-Based Internship Program <ArrowRight className="size-4" aria-hidden />
                 </Link>
               </li>
             </ul>
@@ -82,14 +82,17 @@ export default function GetInvolvedPage() {
         <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
             <SectionHeading
-              eyebrow="Become a mentor"
-              title="Share your career with a girl who needs to see it."
-              lead="SGSF mentors are industry leaders who meet with SUPERGirls through the September–June program year, lead skill-building sessions and open doors to their networks."
+              eyebrow="Become a Mentor"
+              title="Share your career with future talent, SHINING in STEM."
+              lead="SGSF Mentors are leader champions who guide our #SUPERGirlsInSTEM with monthly engagement, career exploration, and skill-building networks to reach their goals."
             />
             <ol className="mt-8 space-y-4">
               {[
-                ["Apply", "Tell us about your work and why you want to mentor."],
-                ["Screening & training", "Mentors working with minors complete a background check and youth-safety training."],
+                ["Apply", "Tell us about your work and why SGSF."],
+                [
+                  "Screening & training",
+                  "Mentors working with minors complete a national background check at one’s own expense and will complete a youth-safety risk management training.",
+                ],
                 ["Get matched", "We match you with a SUPERGirl by interests and field."],
               ].map(([t, d], i) => (
                 <li key={t} className="flex gap-4">
@@ -113,8 +116,8 @@ export default function GetInvolvedPage() {
           <div>
             <SectionHeading
               eyebrow="Volunteer"
-              title="Lend a hand at events and workshops."
-              lead="If you would like to enrich SGSF events, you can do so through volunteering and monetary gifts. Tell us how you’d like to get involved."
+              title="Inspire future workforce with STEM, workshops, and skill-building."
+              lead="Partner with SGSF through volunteering and monetary gifts. Tell us how you’d like to get involved!"
             />
             <div className="mt-8 hidden overflow-hidden rounded-3xl lg:block">
               <Photo img={photos.internEventTeam} sizes="40vw" className="aspect-[4/3]" />
@@ -130,9 +133,9 @@ export default function GetInvolvedPage() {
         <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
             <SectionHeading
-              eyebrow="Sponsor & partner"
-              title="Invest in Houston’s future STEM workforce."
-              lead="Whether you sponsor the #SUPERGirls in STEM Mentorship Program, a school-based program or an event like the SUPERLady Soirée, the outcome is the same: more underserved girls and women gain exposure and access to STEM, innovation, leadHERship and entrepreneurship pathways."
+              eyebrow="Sponsor & Partner"
+              title="Invest in the future STEM workforce."
+              lead="Whether you sponsor a Program, Program Management, a Scholarship or Community IMPACT Activation, the IMPACT is transformational. More future STEM workforce SHINE while building skills to advance their economics through STEM."
             />
             <ul className="mt-6 space-y-3">
               {sponsorImpact.map((s) => (
@@ -172,7 +175,12 @@ export default function GetInvolvedPage() {
                 <address className="not-italic">
                   Mailing address:
                   <br />
-                  {site.mailingAddress.join(", ")}
+                  <span className="block font-medium">{site.name}</span>
+                  {site.mailingAddress.map((l) => (
+                    <span key={l} className="block">
+                      {l}
+                    </span>
+                  ))}
                 </address>
               </li>
             </ul>

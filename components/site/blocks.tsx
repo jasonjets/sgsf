@@ -5,6 +5,7 @@ import type { GalleryAlbum, Img, NewsPost, Partner, Program, SgsfEvent, Stat } f
 import { dateParts, fmtDate } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { Eyebrow, Section } from "./bits";
+import { CountUp } from "./count-up";
 
 export function Photo({ img, className, sizes, priority }: { img: Img; className?: string; sizes: string; priority?: boolean }) {
   return (
@@ -32,7 +33,9 @@ export function StatBand({ stats, className }: { stats: Stat[]; className?: stri
           >
             <dt className="sr-only">{s.label}</dt>
             <dd>
-              <p className="text-4xl font-semibold tracking-tight text-primary sm:text-5xl">{s.value}</p>
+              <p className="text-4xl font-semibold tracking-tight text-primary sm:text-5xl">
+                <CountUp value={s.value} />
+              </p>
               <p className="mt-2 text-sm leading-snug text-muted-foreground">{s.label}</p>
             </dd>
           </div>
@@ -85,11 +88,6 @@ export function EventCard({ event, past }: { event: SgsfEvent; past?: boolean })
           <MapPin className="size-3.5 shrink-0" aria-hidden /> {event.location}
         </p>
         <p className="mt-2 text-sm leading-relaxed">{event.summary}</p>
-        {!past && event.registerUrl && (
-          <a href={event.registerUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline">
-            Register <ArrowUpRight className="size-4" aria-hidden />
-          </a>
-        )}
       </div>
     </article>
   );
@@ -158,12 +156,19 @@ export function SplitFeature({
 }
 
 const PATHS = [
-  { href: "/get-involved#join", eyebrow: "For girls & families", title: "Join a program", body: "Mentorship, community and STEM experiences for girls ages 10–17.", cta: "Apply now" },
-  { href: "/get-involved#mentor", eyebrow: "For professionals", title: "Mentor or volunteer", body: "Share your career with a girl who needs to see it.", cta: "Get involved" },
-  { href: "/donate", eyebrow: "For supporters", title: "Give", body: "Fund certifications, mentorships, scholarships and internships.", cta: "Donate", primary: true },
+  { href: "/get-involved#join", eyebrow: "For girls & families", title: "Join a Program", body: "Apply to SGSF programming. “Membership has its perks!”", cta: "Apply now" },
+  { href: "/get-involved#mentor", eyebrow: "For professionals", title: "Mentor or Volunteer", body: "Share your career with future talent, SHINING in STEM.", cta: "Get involved" },
+  {
+    href: "/donate",
+    eyebrow: "For supporters",
+    title: "GIVE",
+    body: "Fund certifications, mentorships, scholarships, internships, and management to advance economics for girls in STEM.",
+    cta: "Give now",
+    primary: true,
+  },
 ];
 
-/** The Join / Mentor / Donate trio that closes most pages. */
+/** The Join / Mentor / GIVE trio that closes most pages. */
 export function CtaTrio({ title = "Ready to SHINE with us?" }: { title?: string }) {
   return (
     <Section className="bg-secondary/60">

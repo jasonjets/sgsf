@@ -19,13 +19,16 @@ export default function PrivacyPage() {
       <p>We only collect information you choose to give us through the forms on this site:</p>
       <ul>
         <li>
-          <strong>Contact, volunteer, mentor and sponsor forms:</strong> your name, email, optional phone number, and the details you
-          enter (for example, your employer or how you’d like to get involved).
+          <strong>Contact, volunteer, mentor and sponsor forms:</strong> your name, email, direct cell number, and the details you
+          enter (for example, your employer, job title, whether your employer matches gifts, and how and when you’d like to get
+          involved).
         </li>
         <li>
-          <strong>Program applications for girls ages 10–17:</strong> completed by a parent or guardian. We collect the parent or
-          guardian’s name, email and optional phone, plus the girl’s first name, age, grade and school. We do not ask for a child’s
-          email address or phone number.
+          <strong>Waiting-list forms for girls in 8th–12th grade:</strong> completed by a parent or guardian. We collect the parent or
+          guardian’s name, email and direct cell number, whether their employer matches gifts, an annual average income range, how
+          many people live in the home and the home ZIP code, plus the girl’s first name, grade, school and the school’s ZIP code.
+          We ask for the household answers so we can assess alignment with SGSF’s mission before inviting a full application. We do
+          not ask for a child’s email address, phone number or date of birth.
         </li>
         <li>
           <strong>College program applications:</strong> applicants confirm they are 18 or older and share their name, contact
@@ -39,13 +42,17 @@ export default function PrivacyPage() {
       <h2>Children’s privacy</h2>
       <p>
         This website is not directed to children under 13, and we do not knowingly collect personal information directly from
-        children under 13. Applications for our programs for girls are completed by a parent or legal guardian. If you believe a
+        children under 13. Waiting-list forms and applications for our programs for girls are completed by a parent or legal guardian. If you believe a
         child has sent us personal information, please contact us and we will delete it.
       </p>
 
       <h2>How we use it</h2>
       <ul>
-        <li>To respond to your message, review your application and contact you about SGSF programs, events and volunteering.</li>
+        <li>To respond to your message, review your form and contact you about SGSF programs, events and volunteering.</li>
+        <li>
+          To keep waiting-list families in the loop, including invitations to Community IMPACT Activations (CIA) and news about when
+          applications open.
+        </li>
         <li>To send SGSF news if you subscribed. You can unsubscribe at any time.</li>
       </ul>
       <p>We do not sell or rent your personal information.</p>

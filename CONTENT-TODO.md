@@ -11,6 +11,23 @@ Everything on the site came from the old Wix site (supergirlsshine.wixsite.com/m
 - [ ] **High-resolution logo.** The only file on Wix was 225 px. The site currently uses a vector recreation of the sunburst (`components/brand/sunburst.tsx`).
 - [ ] **Privacy policy and terms:** legal review. Also set how long to keep form data about minors.
 
+## From the owner's December 2026 copy edits
+
+- [x] **The full SUPERGirls CREED.** All 12 lines are on the site, centered and unnumbered, credited "© 2014 Written By: Loretta Williams Gurnell". → `content/about.ts`
+- [ ] **One CREED line to confirm.** The site reads "I am **a** gift to the Universe that's precious and irreplaceable", matching the old Wix wording. The December 2026 text read "I am gift to the Universe". Confirm which is the author's intent. → `content/about.ts`
+- [ ] **New board members — SGSF is sending these.** Steve Raer, Ashley Steele and Sherilyn Williams-Stroud, Ph.D. show the role "Board Leader" with initials in place of a headshot until the titles, employers, photos and LinkedIn URLs arrive. → `content/about.ts`, `public/images/people/`
+- [ ] **Loretta's headshot.** The site still uses the old one. → `public/images/people/loretta-williams-gurnell.jpg`
+- [x] **2027 event dates.** The nine public events and five board dates supplied in December 2026 are on the site. → `content/events.ts`
+- [ ] **Six 2027 venues still to be announced.** Skill Building: ACCESS, Skill Building: CHALLENGE, leadHERship Series (April, June and October) and the End of the Year Wrap-Up show "Location to be announced". The board dates are set to Virtual. → `content/events.ts`
+- [x] **Registration.** Per-event Register links were removed at SGSF's request. One "Connect with SGSF" button sits under the calendar instead, pointing at the Microsoft Form. → `connectEventsUrl` in `content/site.ts`
+- [ ] **Per-event ticketing, later.** When Zeffy pages exist, decide whether to bring back a Register link on each event card in place of the single button.
+- [ ] **`origin=QRCode` on the Connect link.** The URL SGSF supplied carries Microsoft's QR-code origin tag, so website responses will be labelled as QR scans in the Forms results. Drop `&origin=QRCode` if the tally matters. → `content/site.ts`
+- [x] **Board dates are public and virtual.** The five Board of Directors dates sit in a compact list below the public calendar on /events, each marked "Virtual". → `content/events.ts`
+- [ ] **Mentor form: employment status options.** The dropdown offers "Employed" and "Retired" only. Add any others SGSF wants.
+- [ ] **Waiting-list follow-up.** Mentorship-program forms now land in the database as a waiting-list entry (contact + submission). Decide who sends the CIA invitations and news, and from which list, so the promise in the confirmation email is kept.
+- [ ] **One sentence to confirm:** "SGSF is the premiere workforce development pipeline advancing economics through STEM education, mentorships, internships, scholarships, and business entrepreneurships to leadHERship." The supplied wording read "pipeline advances economics"; the site uses "advancing". → `content/site.ts`
+- [ ] **Mentorship highlight wording.** The first bullet reads "Are matched with an industry leader mentor". The edit sheet wrote "Are matched industry leader mentor"; confirm which you want. → `content/programs.ts`
+
 ## From the owner's December 2026 update
 
 - [x] Mission, vision, core values, impact figures, menu structure, Zeffy form, Tax ID: all on the site now.
@@ -23,7 +40,6 @@ Everything on the site came from the old Wix site (supergirlsshine.wixsite.com/m
 
 ## Nice to have
 
-- [ ] **Upcoming events (2026–27).** All events on Wix were from 2025. → `content/events.ts`. Add a Zeffy ticket link for each.
 - [ ] **Success stories.** The Wix page had three titles (Joanna Carter, Echa Manander, Riley) but no stories. Stories need permission from the girls and their parents.
 - [ ] **News posts.** The three Wix posts (Apr 14, 2025) were photo-only. Is there text to add, or newer news?
 - [ ] **Which programs are active:**
@@ -33,7 +49,6 @@ Everything on the site came from the old Wix site (supergirlsshine.wixsite.com/m
 - [ ] **Sponsorship packet PDF.** The old "Download sponsorship packet" link had no file.
 - [ ] **SUPERLady Soirée.** Next date, and the nomination process. The old page asked for 2025 nominations.
 - [ ] **Board recruiting.** The old deadline (March 15, 2025) was removed. Is there a new one?
-- [ ] **Board titles.** Old copy said "Board ChairLady"; the site says "Board Chair". Confirm the preferred title.
 - [ ] **"Skylines Picnic" (New York, Sep 2025).** It looked like leftover template content and wasn't carried over. Confirm.
 - [ ] **Photo consent.** Confirm SGSF has media releases for the girls who appear in photos.
 - [ ] **YMCA screenshots.** The owner likes ymca.org. 2–3 screenshots of what she likes would let us borrow those patterns.

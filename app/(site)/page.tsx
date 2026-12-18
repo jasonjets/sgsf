@@ -22,11 +22,11 @@ export default function HomePage() {
           <div>
             <Eyebrow light>{site.tagline}</Eyebrow>
             <h1 className="mt-4 text-[2.6rem] leading-[1.04] font-semibold tracking-tight text-balance sm:text-6xl">
-              Equipping Houston girls to <span className="text-brand-sun">SHINE</span> in STEM.
+              Equipping future workforce talent to <span className="text-brand-sun">SHINE</span> in STEM.
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/85">
-              Since 2016, SUPERGirls SHINE Foundation has connected girls ages 10–17 from underserved communities with industry
-              mentors, hands-on STEM experiences, certifications and internships.
+              Since 2016, SUPERGirls SHINE Foundation (SGSF) has closed gaps and broken barriers for equitable opportunities in STEM through
+              mentorships, internships, scholarships and business entrepreneurships to leadHERship.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <ButtonLink href="/get-involved#join" className="h-12 rounded-full bg-white px-6 text-base text-[var(--brand-petrol)] hover:bg-white/90">
@@ -57,9 +57,27 @@ export default function HomePage() {
       <Section className="pb-0 sm:pb-0">
         <div className="grid gap-4 md:grid-cols-3">
           {[
-            { href: "/get-involved#join", img: photos.eventHandsRaised, title: "Be a SUPERGirl", body: "A 10-month mentorship journey for girls 10–17.", cta: "Join a program" },
-            { href: "/get-involved#mentor", img: photos.internPanel, title: "Mentor & volunteer", body: "Open doors for the next generation of leadHERs.", cta: "Get involved" },
-            { href: "/donate", img: photos.demoDay2021, title: "Support SGSF", body: "Every gift funds STEM experiences and opportunity.", cta: "Donate" },
+            {
+              href: "/get-involved#join",
+              img: photos.eventHandsRaised,
+              title: "Join a Program",
+              body: "Apply to SGSF programming. “Membership has its perks!”",
+              cta: "Apply now",
+            },
+            {
+              href: "/get-involved#mentor",
+              img: photos.internPanel,
+              title: "Mentor or Volunteer",
+              body: "Share your career with future talent, SHINING in STEM.",
+              cta: "Get involved",
+            },
+            {
+              href: "/donate",
+              img: photos.demoDay2021,
+              title: "GIVE",
+              body: "Fund certifications, mentorships, scholarships, internships, and management to advance economics for girls in STEM.",
+              cta: "Give now",
+            },
           ].map((c) => (
             <Link key={c.href} href={c.href} className="group overflow-hidden rounded-2xl border bg-card transition-shadow hover:shadow-lg">
               <div className="aspect-[16/10] overflow-hidden bg-muted">
@@ -89,7 +107,7 @@ export default function HomePage() {
           <SectionHeading
             eyebrow="Programs"
             title="A path from first spark to first career."
-            lead="From middle school mentorship to project-based internships and global pen pals, SGSF stays with girls and young women at every step."
+            lead="From #SUPERGirlsInSTEM mentorship to project-based internships and the Global STEM Pen Pal Program, SGSF stays with girls and young women at every step."
           />
           <ButtonLink href="/programs" variant="outline" size="lg" className="h-11 rounded-full px-5">
             All programs <ArrowRight />

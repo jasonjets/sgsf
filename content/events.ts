@@ -1,10 +1,132 @@
 import { galleryImages, newsImages, photos } from "./images";
 import type { GalleryAlbum, NewsPost, SgsfEvent } from "./types";
 
-// Events from the Wix site. All are in the past; new dates come from SGSF.
-// The "Skylines Picnic" (New York) listing looked like leftover template
-// content and was not carried over (see CONTENT-TODO.md).
+// The 2027 calendar was supplied by SGSF in December 2026. Venues marked "to be
+// announced" and Zeffy registration links are still to come (see CONTENT-TODO.md).
+// The "Skylines Picnic" (New York) listing on the old Wix site looked like
+// leftover template content and was not carried over.
+
+const TBD = "Location to be announced";
+const VIRTUAL = "Virtual";
+
 export const events: SgsfEvent[] = [
+  {
+    slug: "citywide-leadhership-retreat-2027",
+    name: "Citywide leadHERship Retreat",
+    date: "2027-01-23",
+    time: "9:00 a.m. – 3:00 p.m.",
+    location: "Third Ward Multi-Service Center, 3611 Ennis St, Houston, TX 77004",
+    summary: "A full day of leadHERship skill-building with SUPERGirls from across the city.",
+  },
+  {
+    slug: "leadhership-series-january-2027",
+    name: "leadHERship Series",
+    date: "2027-01-26",
+    time: "6:30 – 8:15 p.m.",
+    location: "The Ion, 4201 Main St, Houston, TX 77002",
+    summary: "An evening in SGSF’s leadHERship Series, where rising leadHERs learn from industry leaders.",
+  },
+  {
+    slug: "board-retreat-2027",
+    kind: "board",
+    name: "Board Retreat",
+    date: "2027-01-30",
+    time: "6:30 – 8:30 p.m.",
+    location: VIRTUAL,
+    summary: "The annual retreat of the SGSF Board of Directors.",
+  },
+  {
+    slug: "skill-building-access-2027",
+    name: "Skill Building Session: ACCESS (Members Only)",
+    date: "2027-02-13",
+    time: "9:00 – 11:30 a.m.",
+    location: TBD,
+    summary: "Membership has its perks: a skill-building session just for SUPERGirl members.",
+  },
+  {
+    slug: "board-meeting-march-2027",
+    kind: "board",
+    name: "Board Meeting",
+    date: "2027-03-08",
+    time: "6:30 – 8:30 p.m.",
+    location: VIRTUAL,
+    summary: "A regular meeting of the SGSF Board of Directors.",
+  },
+  {
+    slug: "family-stem-economic-summit-2027",
+    name: "Family STEM & Economic Summit",
+    date: "2027-04-10",
+    time: "9:00 a.m. – 2:00 p.m.",
+    location: "BakerRipley Pasadena Campus, 720 Fairmont Pkwy, Pasadena, TX 77504",
+    summary: "A day of STEM and economics for SUPERGirls and their families.",
+  },
+  {
+    slug: "skill-building-challenge-2027",
+    name: "Skill Building Session: CHALLENGE (Members Only)",
+    date: "2027-04-24",
+    time: "9:00 a.m. – 1:00 p.m.",
+    location: TBD,
+    summary: "Membership has its perks: a skill-building session just for SUPERGirl members.",
+  },
+  {
+    slug: "leadhership-series-april-2027",
+    name: "leadHERship Series",
+    date: "2027-04-27",
+    time: "6:30 – 8:15 p.m.",
+    location: TBD,
+    summary: "An evening in SGSF’s leadHERship Series, where rising leadHERs learn from industry leaders.",
+  },
+  {
+    slug: "end-of-year-wrap-up-2027",
+    name: "End of the Year Wrap-Up: Donor Celebration & Student Accomplishments",
+    date: "2027-05-11",
+    time: "6:00 – 8:00 p.m.",
+    location: TBD,
+    summary: "A celebration of SGSF donors and of everything SUPERGirls accomplished this program year.",
+  },
+  {
+    slug: "board-meeting-june-2027",
+    kind: "board",
+    name: "Board Meeting",
+    date: "2027-06-24",
+    time: "6:30 – 8:30 p.m.",
+    location: VIRTUAL,
+    summary: "A regular meeting of the SGSF Board of Directors.",
+  },
+  {
+    slug: "leadhership-series-june-2027",
+    name: "leadHERship Series",
+    date: "2027-06-29",
+    time: "6:30 – 8:15 p.m.",
+    location: TBD,
+    summary: "An evening in SGSF’s leadHERship Series, where rising leadHERs learn from industry leaders.",
+  },
+  {
+    slug: "board-meeting-august-2027",
+    kind: "board",
+    name: "Board Meeting",
+    date: "2027-08-24",
+    time: "6:30 – 8:30 p.m.",
+    location: VIRTUAL,
+    summary: "A regular meeting of the SGSF Board of Directors.",
+  },
+  {
+    slug: "leadhership-series-october-2027",
+    name: "leadHERship Series",
+    date: "2027-10-26",
+    time: "6:30 – 8:15 p.m.",
+    location: TBD,
+    summary: "An evening in SGSF’s leadHERship Series, where rising leadHERs learn from industry leaders.",
+  },
+  {
+    slug: "board-meeting-november-2027",
+    kind: "board",
+    name: "Board Meeting",
+    date: "2027-11-08",
+    time: "6:30 – 8:30 p.m.",
+    location: VIRTUAL,
+    summary: "A regular meeting of the SGSF Board of Directors.",
+  },
   {
     slug: "supergirls-annual-gathering-2025",
     name: "SUPERGirls Annual Gathering",
@@ -24,8 +146,13 @@ export const events: SgsfEvent[] = [
 ];
 
 const today = () => new Date().toISOString().slice(0, 10);
-export const upcomingEvents = () => events.filter((e) => e.date >= today()).sort((a, b) => a.date.localeCompare(b.date));
-export const pastEvents = () => events.filter((e) => e.date < today()).sort((a, b) => b.date.localeCompare(a.date));
+const byDate = (a: SgsfEvent, b: SgsfEvent) => a.date.localeCompare(b.date);
+const isBoard = (e: SgsfEvent) => e.kind === "board";
+
+/** Public events only: board dates are listed separately. */
+export const upcomingEvents = () => events.filter((e) => e.date >= today() && !isBoard(e)).sort(byDate);
+export const pastEvents = () => events.filter((e) => e.date < today() && !isBoard(e)).sort((a, b) => byDate(b, a));
+export const upcomingBoardDates = () => events.filter((e) => e.date >= today() && isBoard(e)).sort(byDate);
 
 // The three Wix posts were photo-only (title and cover image, no text).
 export const news: NewsPost[] = [

@@ -62,6 +62,17 @@ export const programs: Program[] = [
       "Economics",
     ],
     cta: { label: "Apply for an internship", href: "/get-involved#join" },
+    videos: {
+      eyebrow: "Intern stories",
+      title: "Hear from our interns",
+      lead: "Past SGSF interns share their experience: the projects they led, the skills they built, and where it took them.",
+      // TODO: add each YouTube video ID (the part after watch?v= or youtu.be/)
+      // and a title when SGSF sends the links.
+      items: [
+        { title: "Intern video 1", poster: photos.internEventTeam },
+        { title: "Intern video 2", poster: photos.internPanel },
+      ],
+    },
   },
   {
     slug: "global-pen-pal",

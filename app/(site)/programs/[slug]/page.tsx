@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ArrowRight, Check } from "lucide-react";
-import { Eyebrow, Section } from "@/components/site/bits";
+import { ArrowRight, Check, Play } from "lucide-react";
+import { Eyebrow, Section, SectionHeading } from "@/components/site/bits";
 import { CtaTrio, Photo, ProgramCard } from "@/components/site/blocks";
 import { ButtonLink } from "@/components/site/button-link";
 import { featuredPrograms, getProgram, programs } from "@/content/programs";
@@ -38,6 +38,41 @@ export default async function ProgramPage({ params }: { params: Promise<{ slug: 
           </div>
         </div>
       </section>
+
+      {program.videos && (
+        <Section className="pb-0 sm:pb-0">
+          <SectionHeading eyebrow={program.videos.eyebrow} title={program.videos.title} lead={program.videos.lead} center className="mx-auto" />
+          <div className="mx-auto mt-10 grid max-w-4xl gap-6 md:grid-cols-2">
+            {program.videos.items.map((v) => (
+              <div key={v.title} className="aspect-video overflow-hidden rounded-2xl bg-[var(--brand-petrol)] shadow-lg">
+                {v.youtubeId ? (
+                  <iframe
+                    src={`https://www.youtube-nocookie.com/embed/${v.youtubeId}?rel=0`}
+                    title={v.title}
+                    loading="lazy"
+                    allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allowFullScreen
+                    className="h-full w-full border-0"
+                  />
+                ) : (
+                  <div className="relative h-full w-full">
+                    <Photo img={v.poster} sizes="(min-width: 768px) 448px, 100vw" className="opacity-40" />
+                    <div className="absolute inset-0 grid place-items-center text-center text-white">
+                      <div>
+                        <span className="mx-auto grid size-14 place-items-center rounded-full bg-white/90 text-[var(--brand-petrol)] shadow-lg">
+                          <Play className="ml-0.5 size-6 fill-current" aria-hidden />
+                        </span>
+                        <p className="mt-3 font-semibold">Video coming soon</p>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </Section>
+      )}
 
       <Section>
         <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr]">

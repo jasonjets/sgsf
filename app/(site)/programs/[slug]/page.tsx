@@ -20,6 +20,8 @@ export default async function ProgramPage({ params }: { params: Promise<{ slug: 
   const program = getProgram((await params).slug);
   if (!program) notFound();
   const others = featuredPrograms.filter((p) => p.slug !== program.slug);
+  // Programs without a benefits list have a short intro, so their section is laid out tighter.
+  const compact = !program.benefits;
 
   return (
     <>
@@ -44,7 +46,8 @@ export default async function ProgramPage({ params }: { params: Promise<{ slug: 
           <SectionHeading eyebrow={program.videos.eyebrow} title={program.videos.title} lead={program.videos.lead} center className="mx-auto" />
           <div className="mx-auto mt-10 grid max-w-4xl gap-6 md:grid-cols-2">
             {program.videos.items.map((v) => (
-              <div key={v.title} className="aspect-video overflow-hidden rounded-2xl bg-[var(--brand-petrol)] shadow-lg">
+              <figure key={v.title}>
+              <div className="aspect-video overflow-hidden rounded-2xl bg-[var(--brand-petrol)] shadow-lg">
                 {v.youtubeId ? (
                   <iframe
                     src={`https://www.youtube-nocookie.com/embed/${v.youtubeId}?rel=0`}
@@ -69,13 +72,15 @@ export default async function ProgramPage({ params }: { params: Promise<{ slug: 
                   </div>
                 )}
               </div>
+              {v.caption && <figcaption className="mt-3 text-center text-sm font-medium text-muted-foreground">{v.caption}</figcaption>}
+              </figure>
             ))}
           </div>
         </Section>
       )}
 
       <Section>
-        <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr]">
+        <div className={compact ? "grid items-center gap-10 lg:grid-cols-2" : "grid gap-12 lg:grid-cols-[1.1fr_0.9fr]"}>
           <div className="space-y-5 text-lg leading-relaxed text-foreground/85">
             {program.intro.map((p, i) => (
               <p key={i}>{p}</p>
@@ -97,6 +102,16 @@ export default async function ProgramPage({ params }: { params: Promise<{ slug: 
           {program.highlights && program.highlights.length > 0 && (
           <aside className="h-fit rounded-3xl bg-secondary/70 p-7">
             <h2 className="text-xl font-semibold">{program.highlightsTitle}</h2>
+            {compact ? (
+              // Short items (e.g. degrees) as tags, so the box stays about as tall as the intro beside it.
+              <ul className="mt-5 flex flex-wrap gap-2">
+                {program.highlights.map((h) => (
+                  <li key={h} className="rounded-full border border-brand-teal/30 bg-card px-3.5 py-1.5 text-sm font-medium">
+                    {h}
+                  </li>
+                ))}
+              </ul>
+            ) : (
             <ul className="mt-5 space-y-3">
               {program.highlights.map((h) => (
                 <li key={h} className="flex gap-3 text-[15px] leading-snug">
@@ -105,6 +120,7 @@ export default async function ProgramPage({ params }: { params: Promise<{ slug: 
                 </li>
               ))}
             </ul>
+            )}
             <ButtonLink href={program.cta.href} className="mt-7 h-11 w-full rounded-full text-base">
               {program.cta.label}
             </ButtonLink>

@@ -66,11 +66,10 @@ export const programs: Program[] = [
       eyebrow: "Intern stories",
       title: "Hear from our interns",
       lead: "Past SGSF interns share their experience: the projects they led, the skills they built, and where it took them.",
-      // TODO: add each YouTube video ID (the part after watch?v= or youtu.be/)
-      // and a title when SGSF sends the links.
+      // youtubeId is the part after youtu.be/ or watch?v= in the YouTube link.
       items: [
-        { title: "Intern video 1", poster: photos.internEventTeam },
-        { title: "Intern video 2", poster: photos.internPanel },
+        { title: "The IMPACT of SGSF’s Project-Based Internship Programming with Hailey Nguyen", caption: "Hailey Nguyen", youtubeId: "6KV9HhARG64", poster: photos.internEventTeam },
+        { title: "The IMPACT of SGSF’s Project-Based Internship Programming with Mariah Castillo", caption: "Mariah Castillo", youtubeId: "BDSCSFlphG8", poster: photos.internPanel },
       ],
     },
   },

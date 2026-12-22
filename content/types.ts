@@ -25,7 +25,7 @@ export type Program = {
   cta: { label: string; href: string };
   /** YouTube videos shown under the hero. A video without youtubeId shows a
    *  "coming soon" placeholder over its poster photo. */
-  videos?: { eyebrow: string; title: string; lead?: string; items: { title: string; youtubeId?: string; poster: Img }[] };
+  videos?: { eyebrow: string; title: string; lead?: string; items: { title: string; caption?: string; youtubeId?: string; poster: Img }[] };
 };
 
 export type Person = {

@@ -131,6 +131,7 @@ export function SplitFeature({
   children,
   reverse,
   tone = "light",
+  id,
 }: {
   img: Img;
   eyebrow: string;
@@ -138,9 +139,10 @@ export function SplitFeature({
   children: React.ReactNode;
   reverse?: boolean;
   tone?: "light" | "muted";
+  id?: string;
 }) {
   return (
-    <Section className={tone === "muted" ? "bg-secondary/60" : undefined}>
+    <Section id={id} className={tone === "muted" ? "bg-secondary/60" : undefined}>
       <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
         <div className={cn("overflow-hidden rounded-3xl shadow-sm", reverse && "lg:order-2")}>
           <Photo img={img} sizes="(min-width: 1024px) 50vw, 100vw" className="aspect-[4/3]" />

@@ -166,6 +166,7 @@ export const schoolAffiliates: Partner[] = [
   school("nrjhs-longhorns", 131, 78, "NRJHS Longhorns"),
   school("mcnair", 122, 78, "McNair"),
   school("north-houston-early-college-high-school", 78, 78, "North Houston Early College High School"),
+  school("olle-middle-school", 280, 194, "Olle Middle School"),
   school("school-green-m", 78, 79, "School affiliate (green M)"),
   school("school-sh-spartans", 77, 79, "School affiliate (SH Spartans)"),
   school("school-chief", 67, 79, "School affiliate"),

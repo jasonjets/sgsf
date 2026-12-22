@@ -93,7 +93,7 @@ export const founder = {
 // until it arrives her card shows initials.
 export const leadershipTeam: Person[] = [
   { name: "Stacy Canady", role: "Project-Based Internship Specialist" },
-  { name: "Loretta Williams Gurnell", role: "Founder and Visionary CEO", photo: peopleImages.loretta },
+  { name: "Loretta Williams Gurnell", role: "Visionary CEO", photo: peopleImages.loretta },
   { name: "Eden Betts", role: "Program IMPACT Specialist", photo: peopleImages.eden },
 ];
 

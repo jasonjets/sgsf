@@ -58,7 +58,6 @@ export const SPONSOR_INTERESTS = [
 
 export const JOIN_PROGRAMS = {
   "mentor-membership": "#SUPERGirlsInSTEM Mentorship",
-  "collegiate-ambassadors": "Collegiate Ambassador Program (CAPs)",
   internships: "Project-Based Internship Program",
 } as const;
 
@@ -150,7 +149,7 @@ const parentApplication = z.object({
 });
 
 const adultApplication = z.object({
-  program: z.enum(["collegiate-ambassadors", "internships"]),
+  program: z.enum(["internships"]),
   firstName: name,
   lastName: name,
   email,
@@ -158,7 +157,7 @@ const adultApplication = z.object({
   school: z.string().trim().min(1, "Required").max(150),
   major: z.string().trim().min(1, "Required").max(150),
   gradYear: z.coerce.number({ message: "Enter a year" }).int().min(2000).max(2040),
-  message: optionalText(2000),
+  message: message(10),
   isAdult: checked("You must be 18 or older to apply for this program"),
 });
 

@@ -26,6 +26,9 @@ export const photos = {
   internPresenting: img("photos/intern-presenting.jpg", 1365, 2048, "An SGSF intern presenting beside an SGSF banner"),
   internPanel: img("photos/intern-panel.jpg", 2000, 1333, "Two young women speaking on a panel at an SGSF event"),
   internEventTeam: img("photos/intern-event-team.jpg", 2000, 1333, "SGSF interns and volunteers working together at an event check-in"),
+  volunteerPhotographing: img("photos/volunteer-photographing-experiment.jpg", 2000, 1333, "An SGSF volunteer photographing SUPERGirls’ colorful science experiments with her phone"),
+  penPalEffectiveCommunication: img("photos/pen-pal-effective-communication.jpg", 2000, 1333, "SUPERGirls writing at tables beneath a screen that reads “Effective Communication”"),
+  ichhaTeaching: img("photos/ichha-teaching-ion-stairs.jpg", 2000, 1333, "Ichha raising her hand as she teaches SUPERGirls with laptops on the stairs of the Ion"),
   internEventSetup: img("photos/intern-event-setup.jpg", 2000, 1334, "An SGSF volunteer setting up materials before an event"),
 };
 
@@ -43,7 +46,11 @@ export const galleryImages = {
 };
 
 export const peopleImages = {
-  loretta: img("people/loretta-williams-gurnell.jpg", 400, 400, "Portrait of Loretta Williams Gurnell"),
+  loretta: img("people/loretta-williams-gurnell.jpg", 800, 800, "Portrait of Loretta Williams Gurnell"),
   re: img("people/re-kenebrew.jpg", 400, 400, "Portrait of Clintarista “Re” Kenebrew"),
   srav: img("people/srav-gullapelli.jpg", 800, 800, "Portrait of Sravani “Srav” Gullapelli"),
+  eden: img("people/eden-betts.jpg", 800, 800, "Portrait of Eden Betts"),
+  steve: img("people/steve-rader.jpg", 800, 800, "Portrait of Steve Rader"),
+  ashleySteele: img("people/ashley-steele.jpg", 800, 800, "Portrait of Ashley Steele"),
+  sherilyn: img("people/sherilyn-williams-stroud.jpg", 800, 800, "Portrait of Sherilyn Williams-Stroud"),
 };

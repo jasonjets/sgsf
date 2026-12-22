@@ -156,8 +156,8 @@ export function SplitFeature({
 }
 
 const PATHS = [
-  { href: "/get-involved#join", eyebrow: "For girls & families", title: "Join a Program", body: "Apply to SGSF programming. “Membership has its perks!”", cta: "Apply now" },
-  { href: "/get-involved#mentor", eyebrow: "For professionals", title: "Mentor or Volunteer", body: "Share your career with future talent, SHINING in STEM.", cta: "Get involved" },
+  { href: "/get-involved#join", eyebrow: "For girls & parents", title: "Join a Program", body: "Apply to SGSF programming, where “Membership has its perks!”", cta: "Apply now" },
+  { href: "/get-involved#mentor", eyebrow: "For professionals", title: "Mentor or Volunteer", body: "Share your career with future talent, SHINING in STEM, leadership and community IMPACT.", cta: "Get involved" },
   {
     href: "/donate",
     eyebrow: "For supporters",

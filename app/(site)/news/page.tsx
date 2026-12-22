@@ -12,7 +12,7 @@ export default function NewsPage() {
   const posts = [...news].sort((a, b) => b.date.localeCompare(a.date));
   return (
     <>
-      <PageHero eyebrow="News" title="SUPERGirl news" lead="Highlights from SGSF programs, events and our community." />
+      <PageHero eyebrow="News" title="Dose of SHINE" lead="Highlights from SGSF programs, events and our community." />
       <Section>
         <div className="grid gap-5 md:grid-cols-3">
           {posts.map((p) => (

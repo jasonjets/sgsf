@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Quote } from "lucide-react";
 import { Eyebrow, Section, SectionHeading } from "@/components/site/bits";
+import { CountUp } from "@/components/site/count-up";
 import { CtaTrio, EventCard, NewsCard, Photo, ProgramCard, SplitFeature, SponsorCollage, StatBand } from "@/components/site/blocks";
 import { ButtonLink } from "@/components/site/button-link";
 import { founder, impactStatement, impactStats, sponsors, systemicGaps } from "@/content/about";
@@ -26,7 +27,7 @@ export default function HomePage() {
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/85">
               Since 2016, SUPERGirls SHINE Foundation (SGSF) has closed gaps and broken barriers for equitable opportunities in STEM through
-              mentorships, internships, scholarships and business entrepreneurships to leadHERship.
+              mentorships, internships, scholarships, and business entrepreneurships to leadHERship.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <ButtonLink href="/get-involved#join" className="h-12 rounded-full bg-white px-6 text-base text-[var(--brand-petrol)] hover:bg-white/90">
@@ -46,7 +47,9 @@ export default function HomePage() {
               <Photo img={photos.groupBannerSteps} priority sizes="(min-width: 1024px) 50vw, 100vw" className="aspect-[4/3]" />
             </div>
             <div className="absolute -bottom-5 left-4 hidden rounded-2xl bg-white px-4 py-3 text-[var(--brand-petrol)] shadow-xl sm:block">
-              <p className="text-2xl leading-none font-semibold">{impactStats[0].value}</p>
+              <p className="text-2xl leading-none font-semibold">
+                <CountUp value={impactStats[0].value} />
+              </p>
               <p className="mt-1 text-xs font-medium text-slate-600">students served since 2016</p>
             </div>
           </div>
@@ -61,14 +64,14 @@ export default function HomePage() {
               href: "/get-involved#join",
               img: photos.eventHandsRaised,
               title: "Join a Program",
-              body: "Apply to SGSF programming. “Membership has its perks!”",
+              body: "Apply to SGSF programming, where “Membership has its perks!”",
               cta: "Apply now",
             },
             {
               href: "/get-involved#mentor",
               img: photos.internPanel,
               title: "Mentor or Volunteer",
-              body: "Share your career with future talent, SHINING in STEM.",
+              body: "Share your career with future talent, SHINING in STEM, leadership and community IMPACT.",
               cta: "Get involved",
             },
             {
@@ -170,7 +173,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl">
           <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
             <div>
-              <Eyebrow>Partners who make it possible</Eyebrow>
+              <Eyebrow>Sponsors who make it possible</Eyebrow>
               <h2 id="partners-heading" className="mt-2 text-2xl font-semibold tracking-tight">
                 Thank you to our sponsors
               </h2>
@@ -186,7 +189,7 @@ export default function HomePage() {
       {/* News */}
       <Section>
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <SectionHeading eyebrow="News" title="SUPERGirl news" />
+          <SectionHeading eyebrow="News" title="Dose of SHINE" />
           <ButtonLink href="/news" variant="outline" size="lg" className="h-11 rounded-full px-5">
             All news <ArrowRight />
           </ButtonLink>

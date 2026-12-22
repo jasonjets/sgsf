@@ -9,6 +9,7 @@ import {
   beliefs,
   board,
   boardRecruiting,
+  leadershipTeam,
   coreValues,
   creed,
   founder,
@@ -17,11 +18,13 @@ import {
   mission,
   partnerReasons,
   partnersIntro,
-  schoolPartners,
+  affiliatesQuote,
+  schoolAffiliates,
   sponsors,
   vision,
 } from "@/content/about";
 import { photos } from "@/content/images";
+import type { Person } from "@/content/types";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -34,8 +37,11 @@ const jump = [
   { href: "#vision", label: "Vision" },
   { href: "#values", label: "Core Values" },
   { href: "#herstory", label: "Our HERstory" },
-  { href: "#team", label: "Team" },
+  { href: "#leadership", label: "Leadership Team" },
+  { href: "#board", label: "Board" },
   { href: "#partners", label: "Partners" },
+  { href: "#sponsors", label: "Sponsors" },
+  { href: "#affiliates", label: "School Affiliates" },
 ];
 
 const valueIcons = [Lightbulb, RefreshCw, Handshake, Users];
@@ -49,6 +55,31 @@ const initials = (name: string) =>
     .slice(0, 2)
     .map((w) => w[0].toUpperCase())
     .join("");
+
+/** Headshot, name, role and optional employer and LinkedIn link. */
+function PersonCard({ person: p }: { person: Person }) {
+  return (
+    <li className="text-center">
+      <div className="mx-auto grid size-36 place-items-center overflow-hidden rounded-full bg-muted ring-4 ring-accent">
+        {p.photo ? (
+          <Image src={p.photo.src} alt={p.photo.alt} width={p.photo.width} height={p.photo.height} sizes="144px" className="h-full w-full object-cover" />
+        ) : (
+          <span aria-hidden className="text-3xl font-semibold text-muted-foreground">
+            {initials(p.name)}
+          </span>
+        )}
+      </div>
+      <p className="mt-4 font-semibold">{p.name}</p>
+      <p className="text-sm font-medium text-brand-teal">{p.role}</p>
+      {p.org && <p className="mt-1 text-sm text-muted-foreground">{p.org}</p>}
+      {p.linkedin && (
+        <a href={p.linkedin} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-sm font-medium text-primary hover:underline">
+          LinkedIn<span className="sr-only"> profile of {p.name}</span>
+        </a>
+      )}
+    </li>
+  );
+}
 
 export default function AboutPage() {
   return (
@@ -80,7 +111,7 @@ export default function AboutPage() {
         </div>
 
         <div id="values" className="mt-16">
-          <SectionHeading center eyebrow="Core values" title={coreValues.note} className="mx-auto max-w-3xl" />
+          <SectionHeading center eyebrow="Core values" title={coreValues.note} className="max-w-none" />
           <ul className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
             {coreValues.values.map((v, i) => {
               const Icon = valueIcons[i % valueIcons.length];
@@ -156,8 +187,17 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      <Section id="board">
-        <SectionHeading eyebrow="Our team" title="Our board" lead={boardRecruiting} />
+      <Section id="leadership">
+        <SectionHeading eyebrow="Our team" title="Our Leadership Team" />
+        <ul className="mt-10 grid gap-6 sm:grid-cols-3">
+          {leadershipTeam.map((p) => (
+            <PersonCard key={p.name} person={p} />
+          ))}
+        </ul>
+      </Section>
+
+      <Section id="board" className="pt-0 sm:pt-0">
+        <SectionHeading eyebrow="Our team" title="Our board" lead={boardRecruiting} className="max-w-none" />
         <p className="mt-4">
           <a href={`mailto:${site.boardEmail}`} className="font-semibold text-primary hover:underline">
             {site.boardEmail}
@@ -165,25 +205,7 @@ export default function AboutPage() {
         </p>
         <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {board.map((p) => (
-            <li key={p.name} className="text-center">
-              <div className="mx-auto grid size-36 place-items-center overflow-hidden rounded-full bg-muted ring-4 ring-accent">
-                {p.photo ? (
-                  <Image src={p.photo.src} alt={p.photo.alt} width={p.photo.width} height={p.photo.height} sizes="144px" className="h-full w-full object-cover" />
-                ) : (
-                  <span aria-hidden className="text-3xl font-semibold text-muted-foreground">
-                    {initials(p.name)}
-                  </span>
-                )}
-              </div>
-              <p className="mt-4 font-semibold">{p.name}</p>
-              <p className="text-sm font-medium text-brand-teal">{p.role}</p>
-              {p.org && <p className="mt-1 text-sm text-muted-foreground">{p.org}</p>}
-              {p.linkedin && (
-                <a href={p.linkedin} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-sm font-medium text-primary hover:underline">
-                  LinkedIn<span className="sr-only"> profile of {p.name}</span>
-                </a>
-              )}
-            </li>
+            <PersonCard key={p.name} person={p} />
           ))}
         </ul>
         <div className="mt-12 rounded-3xl bg-secondary/60 p-7">
@@ -200,8 +222,12 @@ export default function AboutPage() {
       </Section>
 
       <Section id="partners" className="bg-secondary/60">
-        <SectionHeading eyebrow="Our partners" title="Our partners power the future of STEM talent, and the future of Houston’s economy." />
-        <Prose className="mt-6">
+        <SectionHeading
+          eyebrow="Our partners"
+          title="Our partners power the future of STEM talent, and the future of Houston’s economy."
+          className="max-w-none"
+        />
+        <Prose className="mt-6 max-w-none">
           {partnersIntro.map((p, i) => (
             <p key={i}>{p}</p>
           ))}
@@ -217,13 +243,26 @@ export default function AboutPage() {
         <Link href="/get-involved#sponsor" className="mt-8 inline-flex items-center gap-1 font-semibold text-primary hover:gap-2">
           Become a partner <ArrowRight className="size-4" aria-hidden />
         </Link>
+      </Section>
 
-        <h3 className="mt-16 text-center text-xl font-semibold">Funding partners</h3>
+      <Section id="sponsors">
+        <SectionHeading title="Our Sponsors" className="mx-auto text-center" />
         <SponsorCollage partners={sponsors} className="mt-10" />
+        <p className="mt-12 text-center">
+          <Link href="/get-involved#sponsor" className="inline-flex items-center gap-1 font-semibold text-primary hover:gap-2">
+            Become a sponsor <ArrowRight className="size-4" aria-hidden />
+          </Link>
+        </p>
+      </Section>
 
-        <div className="mx-auto mt-16 max-w-md rounded-3xl bg-card p-6">
-          <h3 className="text-center text-sm font-semibold tracking-wider text-muted-foreground uppercase">School & university partners</h3>
-          <Image src={schoolPartners.src} alt={schoolPartners.alt} width={schoolPartners.width} height={schoolPartners.height} sizes="400px" className="mx-auto mt-4 w-full max-w-xs" />
+      <Section id="affiliates" className="pt-0 sm:pt-0">
+        <div className="rounded-3xl bg-secondary/60 px-6 py-10 sm:px-10">
+          <h2 className="text-center text-2xl font-semibold tracking-tight sm:text-3xl">School & University Affiliates</h2>
+          <SponsorCollage partners={schoolAffiliates} className="mt-10" />
+          <figure className="mt-12 text-center">
+            <blockquote className="text-lg text-foreground/80 italic">“{affiliatesQuote.text}”</blockquote>
+            <figcaption className="mt-1 text-sm text-muted-foreground">— {affiliatesQuote.author}</figcaption>
+          </figure>
         </div>
       </Section>
 

@@ -8,15 +8,16 @@ import type { GalleryAlbum, NewsPost, SgsfEvent } from "./types";
 
 const TBD = "Location to be announced";
 const VIRTUAL = "Virtual";
+const PRIVATE = "Private location";
 
 export const events: SgsfEvent[] = [
   {
     slug: "citywide-leadhership-retreat-2027",
-    name: "Citywide leadHERship Retreat",
+    name: "Citywide leadHERship Retreat (Invitation Only)",
     date: "2027-01-23",
     time: "9:00 a.m. – 3:00 p.m.",
     location: "Third Ward Multi-Service Center, 3611 Ennis St, Houston, TX 77004",
-    summary: "A full day of leadHERship skill-building with SUPERGirls from across the city.",
+    summary: "A full day of leadHERship skill-building with SUPERGirls from across the city and surrounding areas. Pre-registration required to attend.",
   },
   {
     slug: "leadhership-series-january-2027",
@@ -31,8 +32,8 @@ export const events: SgsfEvent[] = [
     kind: "board",
     name: "Board Retreat",
     date: "2027-01-30",
-    time: "6:30 – 8:30 p.m.",
-    location: VIRTUAL,
+    time: "9:00 a.m. – 5:00 p.m.",
+    location: "In person",
     summary: "The annual retreat of the SGSF Board of Directors.",
   },
   {
@@ -40,7 +41,7 @@ export const events: SgsfEvent[] = [
     name: "Skill Building Session: ACCESS (Members Only)",
     date: "2027-02-13",
     time: "9:00 – 11:30 a.m.",
-    location: TBD,
+    location: PRIVATE,
     summary: "Membership has its perks: a skill-building session just for SUPERGirl members.",
   },
   {
@@ -65,7 +66,7 @@ export const events: SgsfEvent[] = [
     name: "Skill Building Session: CHALLENGE (Members Only)",
     date: "2027-04-24",
     time: "9:00 a.m. – 1:00 p.m.",
-    location: TBD,
+    location: PRIVATE,
     summary: "Membership has its perks: a skill-building session just for SUPERGirl members.",
   },
   {
@@ -73,7 +74,7 @@ export const events: SgsfEvent[] = [
     name: "leadHERship Series",
     date: "2027-04-27",
     time: "6:30 – 8:15 p.m.",
-    location: TBD,
+    location: "Houston Methodist",
     summary: "An evening in SGSF’s leadHERship Series, where rising leadHERs learn from industry leaders.",
   },
   {
@@ -81,7 +82,7 @@ export const events: SgsfEvent[] = [
     name: "End of the Year Wrap-Up: Donor Celebration & Student Accomplishments",
     date: "2027-05-11",
     time: "6:00 – 8:00 p.m.",
-    location: TBD,
+    location: "Ion Houston, 4201 Main Street, Houston, TX 77002",
     summary: "A celebration of SGSF donors and of everything SUPERGirls accomplished this program year.",
   },
   {
@@ -127,21 +128,21 @@ export const events: SgsfEvent[] = [
     location: VIRTUAL,
     summary: "A regular meeting of the SGSF Board of Directors.",
   },
+  // Recent highlights. Dates are from SGSF's 2026–27 member calendar.
   {
-    slug: "supergirls-annual-gathering-2025",
-    name: "SUPERGirls Annual Gathering",
-    date: "2025-09-25",
+    slug: "ignite-possibilities-2026",
+    name: "IGNITE Possibilities",
+    date: "2026-10-13",
     location: "Houston, TX",
-    summary: "We meet for the future: SUPERGirls, families, mentors and partners kick off the program year together.",
-    image: photos.studentsListening,
+    summary: "A day of career exploration and professional development for high school, early college and invited 8th-grade SUPERGirls.",
   },
   {
-    slug: "ladies-girls-leadhers-tea-2025",
-    name: "Ladies & Girls leadHERs Tea",
-    date: "2025-04-19",
+    slug: "ai-bootcamp-microsoft-2026",
+    name: "AI Bootcamp with Microsoft",
+    date: "2026-09-12",
     location: "Houston, TX",
-    summary: "It’s back! An afternoon connecting SUPERGirls with women leading across Houston.",
-    image: photos.leadhersTea,
+    summary: "SUPERGirl members built AI skills in a hands-on bootcamp with Microsoft.",
+    image: photos.microsoftThankYou,
   },
 ];
 

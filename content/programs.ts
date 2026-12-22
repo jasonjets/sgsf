@@ -2,8 +2,8 @@ import { photos } from "./images";
 import { site } from "./site";
 import type { Program } from "./types";
 
-// Copy migrated from the Wix site (mentor-membership-program, internships,
-// superlady-network), lightly edited for typos.
+// Copy migrated from the Wix site (mentor-membership-program, internships),
+// lightly edited for typos.
 
 export const programs: Program[] = [
   {
@@ -40,36 +40,6 @@ export const programs: Program[] = [
     cta: { label: "Apply to join", href: "/get-involved#join" },
   },
   {
-    slug: "collegiate-ambassadors",
-    name: "Collegiate Ambassador Program (CAPs)",
-    audience: "College & post-bacc students",
-    summary:
-      "A network for college and post-bacc rising professionals seeking community, careers and access to industry mentors and C-suite networks.",
-    image: photos.internPanel,
-    intro: [
-      "A network for college and post-bacc rising professionals seeking community, careers, and access to industry experts, mentors and C-suite networks in STEM, innovation and leadership.",
-    ],
-    highlightsTitle: "Collegiate Ambassadors…",
-    highlights: [
-      "Connect through meetups to build community",
-      "Gain access to industry C-suite leaders and allies",
-      "Mentor future leadHERs in STEM",
-      "Co-lead Fireside Chats with SUPERGirls, sharing their college culture and experiences",
-      "Can host a SUPERGirl campus visit, such as a STEM symposium, a classroom or lab visit, or a community service project",
-      "Volunteer at program events, and so much more",
-    ],
-    benefits: {
-      title: "Advantages of SGSF",
-      items: [
-        "Qualify to apply for a continuation scholarship",
-        "Qualify to apply for an exclusive industry internship",
-        "Qualify to be matched with an industry mentor",
-        "Gain a network and community that will support you as you advance personally and professionally",
-      ],
-    },
-    cta: { label: "Apply as an ambassador", href: "/get-involved#join" },
-  },
-  {
     slug: "internships",
     featured: true,
     name: "Project-Based Internship Program",
@@ -99,34 +69,12 @@ export const programs: Program[] = [
     name: "Global STEM Pen Pal Program",
     audience: "New program",
     summary: "SGSF’s newest program. Full details are coming soon.",
-    image: photos.studentsListening,
+    image: photos.penPalEffectiveCommunication,
     intro: [
       "The Global STEM Pen Pal Program is the newest addition to SGSF’s programs. Full program details are coming soon.",
       "Interested in taking part, or in bringing the program to your school or organization? Connect with us and we’ll follow up as soon as details are available.",
     ],
     cta: { label: "Connect with us", href: site.connectUrl },
-  },
-  {
-    slug: "superlady-network",
-    name: "SUPERLady NetWORK",
-    audience: "Women leaders & male champions",
-    summary:
-      "A community of leaders, thinkers, doers and allies who support SGSF through sponsorships, mentorships and internships, and gather each year for the SUPERLady Soirée.",
-    image: photos.awardRecipients,
-    intro: [
-      "The SUPERLady NetWORK, formerly SUPERLady LIVE MOVEMENT, is a community of leaders, thinkers, doers and allies committed to creating change, leading spaces and transforming community through #breakingbarriers and #closinggaps while building bridges, benefiting SUPERGirls SHINE Foundation.",
-      "Since 2013, women and male champions have gathered for trainings, support and resources to build businesses and programs, author books and form collaborations. To date, more than 106 women and 23 male champions have made a great impact on the work of SGSF.",
-      "Our signature program event and fundraiser, the SUPERLady Soirée, celebrates area and national leadHERs for how they lead and serve others well. Proceeds provide operational and programming support for STEM activities, certifications, mentorships, scholarships and internships for underserved SUPERGirls and rising leadHERs in STEM.",
-    ],
-    highlightsTitle: "A SUPERLady is a…",
-    highlights: [
-      "Executive leadHER",
-      "Mentor",
-      "Sponsor",
-      "Internship sponsor",
-      "Creator of opportunities for business, program expansion, certifications and investment",
-    ],
-    cta: { label: "Nominate or sponsor", href: "/get-involved#sponsor" },
   },
 ];
 

@@ -22,7 +22,7 @@ export default function EventsPage() {
     <>
       <PageHero
         eyebrow="Events"
-        title="Gatherings that connect SUPERGirls, families, mentors and partners."
+        title="Gatherings that connect SUPERGirls, families, mentors, and partners."
         lead="Community IMPACT Activation Days are open-to-the-public events that teach students and young professionals skills they can immediately apply."
       />
 
@@ -61,25 +61,27 @@ export default function EventsPage() {
 
       {boardDates.length > 0 && (
         <Section id="board-dates" className="pt-0 sm:pt-0">
-          <h2 className="text-xl font-semibold">Board of Directors</h2>
-          <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
-            Governance dates for SGSF’s board. Interested in serving?{" "}
-            <Link href="/about#board" className="font-medium text-primary hover:underline">
-              Read about our board
-            </Link>
-            .
-          </p>
-          <ul className="mt-6 max-w-3xl divide-y border-y">
-            {boardDates.map((e) => (
-              <li key={e.slug} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3 text-sm">
-                <span className="font-medium">{e.name}</span>
-                <span className="text-muted-foreground">
-                  <time dateTime={e.date}>{fmtDate(e.date, "long")}</time>
-                  {e.time && ` · ${e.time}`} · {e.location}
-                </span>
-              </li>
-            ))}
-          </ul>
+          <div className="mx-auto max-w-3xl">
+            <h2 className="text-xl font-semibold">Board of Directors</h2>
+            <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
+              Governance dates for SGSF’s board. Interested in serving?{" "}
+              <Link href="/about#board" className="font-medium text-primary hover:underline">
+                Read about our board
+              </Link>
+              .
+            </p>
+            <ul className="mt-6 divide-y border-y">
+              {boardDates.map((e) => (
+                <li key={e.slug} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3 text-sm">
+                  <span className="font-medium">{e.name}</span>
+                  <span className="text-muted-foreground">
+                    <time dateTime={e.date}>{fmtDate(e.date, "long")}</time>
+                    {e.time && ` · ${e.time}`} · {e.location}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </Section>
       )}
 

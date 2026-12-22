@@ -16,7 +16,9 @@ export const site = {
   boardEmail: "NomGov@SUPERGirlsSHINE.com",
   phone: null as string | null,
   ein: "47-5124307" as string | null,
-  mailingAddress: ["2800 E Broadway, Ste C PMB 318", "Pearland, TX 77581"],
+  mailingAddress: ["2800 E. Broadway Ste C PMB 318", "Pearland, TX 77581"],
+  /** Office at the Ion, Houston. */
+  officeAddress: ["Ion Houston", "4201 Main Street, Ste LL018", "Houston, TX 77002"],
 
   /** Zeffy donation form (Founders Legacy Fund). Embedded on /donate. */
   zeffyDonateUrl: (process.env.NEXT_PUBLIC_ZEFFY_DONATE_URL ||
@@ -33,11 +35,12 @@ export const site = {
   connectEventsUrl:
     "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=q3A7nQ_4wkC-9bVZAvLEIYFQytoNhz9FkVeIK_xvZeBUMEpCVTAzUVJaMFdRUlJFTDIyQ1RWNkFIRy4u&origin=QRCode",
 
+  /** Icons are white SVGs in public/images/social/. */
   social: [
-    { label: "Instagram", href: "https://www.instagram.com/supergirlsshine/" },
-    { label: "Facebook", href: "https://www.facebook.com/SUPERGirlsSHINE/" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/company/supergirlsshine" },
-    { label: "YouTube", href: "https://www.youtube.com/@supergirlsshinefoundation399" },
+    { label: "Instagram", href: "https://www.instagram.com/supergirlsshine/", icon: "/images/social/instagram.svg" },
+    { label: "Facebook", href: "https://www.facebook.com/SUPERGirlsSHINE/", icon: "/images/social/facebook.svg" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/company/supergirlsshine", icon: "/images/social/linkedin.svg" },
+    { label: "YouTube", href: "https://www.youtube.com/@supergirlsshinefoundation399", icon: "/images/social/youtube.svg" },
   ],
   hashtags: ["#SUPERGirlsSHINE", "#SUPERGirlsInSTEM", "#SUPERGirlsLEAD"],
 
@@ -60,7 +63,8 @@ export const mainNav: NavItem[] = [
       { href: "/about#vision", label: "Vision" },
       { href: "/about#values", label: "Core Values" },
       { href: "/about#herstory", label: "Our HERstory" },
-      { href: "/about#team", label: "Team" },
+      { href: "/about#leadership", label: "Leadership Team" },
+      { href: "/about#board", label: "Board" },
     ],
   },
   {
@@ -86,13 +90,14 @@ export const mainNav: NavItem[] = [
 
 export const footerGroups: { title: string; links: NavItem[] }[] = [
   {
-    title: "Who we are",
+    title: "Who We Are",
     links: [
-      { href: "/about#mission", label: "Mission & vision" },
-      { href: "/about#values", label: "Core values" },
+      { href: "/about#mission", label: "Mission & Vision" },
+      { href: "/about#values", label: "Core Values" },
       { href: "/about#herstory", label: "Our HERstory" },
-      { href: "/about#team", label: "Team" },
+      { href: "/about#leadership", label: "Leadership Team" },
       { href: "/about#partners", label: "Partners" },
+      { href: "/about#sponsors", label: "Sponsors" },
     ],
   },
   {
@@ -101,25 +106,25 @@ export const footerGroups: { title: string; links: NavItem[] }[] = [
       { href: "/programs/mentor-membership", label: "#SUPERGirlsInSTEM Mentorship" },
       { href: "/programs/internships", label: "Project-Based Internship Program" },
       { href: "/programs/global-pen-pal", label: "Global STEM Pen Pal" },
-      { href: "/programs", label: "All programs" },
+      { href: "/programs", label: "All Programs" },
     ],
   },
   {
     title: "Events & IMPACT",
     links: [
       { href: "/events#calendar", label: "Calendar" },
-      { href: "/events#gallery", label: "Photo galleries" },
+      { href: "/events#gallery", label: "Photo Galleries" },
       { href: "/impact#report", label: "IMPACT Report" },
       { href: "/impact#newsletters", label: "Newsletters" },
       { href: "/news", label: "News" },
     ],
   },
   {
-    title: "Get involved",
+    title: "Get Involved",
     links: [
       { href: "/donate", label: "GIVE" },
-      { href: site.connectUrl, label: "Connect with us", external: true },
-      { href: "/get-involved#mentor", label: "Become a mentor" },
+      { href: site.connectUrl, label: "Connect With Us", external: true },
+      { href: "/get-involved#mentor", label: "Become a Mentor" },
       { href: "/get-involved#volunteer", label: "Volunteer" },
       { href: "/get-involved#sponsor", label: "Sponsor SGSF" },
     ],

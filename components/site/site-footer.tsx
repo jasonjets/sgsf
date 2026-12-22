@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Sunburst, Wordmark } from "@/components/brand/sunburst";
 import { NewsletterForm } from "@/components/forms/forms";
@@ -48,36 +49,57 @@ export function SiteFooter() {
             ))}
             <div className="col-span-2 sm:col-span-4">
               <p className="text-xs font-semibold tracking-[0.16em] text-white uppercase">Contact</p>
-              <div className="mt-4 grid gap-4 text-sm sm:grid-cols-3">
+              <div className="mt-4 grid gap-6 text-sm sm:grid-cols-3">
                 <address className="not-italic">
+                  <span className="block font-semibold text-white">Mailing Address</span>
+                  <span className="block">{site.name}</span>
                   {site.mailingAddress.map((l) => (
                     <span key={l} className="block">
                       {l}
                     </span>
                   ))}
                 </address>
-                <p>
-                  <a href={`mailto:${site.email}`} className="hover:text-white hover:underline">
-                    {site.email}
-                  </a>
-                  {site.phone && (
-                    <>
-                      <br />
-                      <a href={`tel:${site.phone}`} className="hover:text-white hover:underline">
-                        {site.phone}
-                      </a>
-                    </>
-                  )}
-                </p>
-                <ul className="flex flex-wrap gap-x-4 gap-y-2">
-                  {site.social.map((s) => (
-                    <li key={s.href}>
-                      <a href={s.href} target="_blank" rel="noopener noreferrer" className="hover:text-white hover:underline">
-                        {s.label}
-                      </a>
-                    </li>
+                <address className="not-italic">
+                  <span className="block font-semibold text-white">Office Location</span>
+                  <span className="block">{site.name}</span>
+                  {site.officeAddress.map((l) => (
+                    <span key={l} className="block">
+                      {l}
+                    </span>
                   ))}
-                </ul>
+                </address>
+                <div>
+                  <p>
+                    <a href={`mailto:${site.email}`} className="hover:text-white hover:underline">
+                      {site.email}
+                    </a>
+                    {site.phone && (
+                      <>
+                        <br />
+                        <a href={`tel:${site.phone}`} className="hover:text-white hover:underline">
+                          {site.phone}
+                        </a>
+                      </>
+                    )}
+                  </p>
+                  <ul className="mt-4 flex gap-3" aria-label="SGSF on social media">
+                    {site.social.map((s) => (
+                      <li key={s.href}>
+                        <a
+                          href={s.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="grid size-10 place-items-center rounded-full bg-white/10 transition-colors hover:bg-white/25"
+                        >
+                          <Image src={s.icon} alt="" width={20} height={20} unoptimized className="size-5 object-contain" />
+                          <span className="sr-only">
+                            {s.label} (opens in a new tab)
+                          </span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             </div>
           </div>

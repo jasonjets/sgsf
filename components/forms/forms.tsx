@@ -147,7 +147,7 @@ export function JoinForm({ defaultProgram }: { defaultProgram?: JoinProgram }) {
         <>
           <p className="rounded-xl bg-accent px-4 py-3 text-sm text-accent-foreground">
             Our #SUPERGirlsInSTEM Mentorship Program is designed for 8th – 12th grade girls desiring to explore STEM as a career path, so a{" "}
-            <strong>parent or guardian</strong> completes this form. <strong>Please note:</strong> this step allows us to view the applicant’s alignment
+            <strong>parent or guardian</strong> completes this form. <strong>Please Note:</strong> This step allows us to view the applicant’s alignment
             to SGSF’s mission, vision and core values. If selected, a full application will be used to assess program capability.
           </p>
           <fieldset className="space-y-4">
@@ -201,7 +201,7 @@ export function JoinForm({ defaultProgram }: { defaultProgram?: JoinProgram }) {
             <TextField name="major" label="Major or degree" required />
           </Row>
           <TextField name="gradYear" label="Expected graduation year" type="number" inputMode="numeric" min={2000} max={2040} required />
-          <TextAreaField name="message" label="What are you hoping to gain?" rows={3} />
+          <TextAreaField name="message" label="What do you hope to gain?" required rows={3} />
           <ConsentCheckbox name="isAdult">I am 18 or older.</ConsentCheckbox>
         </>
       )}

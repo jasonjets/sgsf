@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Check, Mail, MapPin } from "lucide-react";
+import { ArrowRight, Building2, Check, Mail, MapPin } from "lucide-react";
 import { ContactForm, JoinForm, MentorForm, SponsorForm, VolunteerForm } from "@/components/forms/forms";
 import { PageHero, Section, SectionHeading } from "@/components/site/bits";
 import { Photo } from "@/components/site/blocks";
@@ -49,17 +49,12 @@ export default function GetInvolvedPage() {
             <SectionHeading
               eyebrow="Join a Program"
               title="Apply to SGSF Programming."
-              lead="“Membership has its perks!” Parents and guardians join the waiting list for the #SUPERGirlsInSTEM Mentorship Program. College and graduate students apply for Collegiate Ambassadors or the Project-Based Internship Program."
+              lead="“Membership has its perks!” Parents and guardians join the waiting list for the #SUPERGirlsInSTEM Mentorship Program. College and graduate students apply for the Project-Based Internship Program."
             />
             <ul className="mt-6 space-y-2 text-sm">
               <li>
                 <Link href="/programs/mentor-membership" className="inline-flex items-center gap-1 font-semibold text-primary hover:gap-2">
                   About the #SUPERGirlsInSTEM Mentorship Program <ArrowRight className="size-4" aria-hidden />
-                </Link>
-              </li>
-              <li>
-                <Link href="/programs/collegiate-ambassadors" className="inline-flex items-center gap-1 font-semibold text-primary hover:gap-2">
-                  About Collegiate Ambassadors <ArrowRight className="size-4" aria-hidden />
                 </Link>
               </li>
               <li>
@@ -83,7 +78,7 @@ export default function GetInvolvedPage() {
           <div>
             <SectionHeading
               eyebrow="Become a Mentor"
-              title="Share your career with future talent, SHINING in STEM."
+              title="Share your career with future talent, SHINING in STEM, leadership and community IMPACT."
               lead="SGSF Mentors are leader champions who guide our #SUPERGirlsInSTEM with monthly engagement, career exploration, and skill-building networks to reach their goals."
             />
             <ol className="mt-8 space-y-4">
@@ -120,7 +115,7 @@ export default function GetInvolvedPage() {
               lead="Partner with SGSF through volunteering and monetary gifts. Tell us how you’d like to get involved!"
             />
             <div className="mt-8 hidden overflow-hidden rounded-3xl lg:block">
-              <Photo img={photos.internEventTeam} sizes="40vw" className="aspect-[4/3]" />
+              <Photo img={photos.volunteerPhotographing} sizes="40vw" className="aspect-[4/3]" />
             </div>
           </div>
           <FormCard>
@@ -145,9 +140,9 @@ export default function GetInvolvedPage() {
                 </li>
               ))}
             </ul>
-            <p className="mt-6 text-sm text-muted-foreground">
-              School partners, SUPERLady nominations and in-kind donations are welcome too. Choose the closest option in the form.
-            </p>
+            <div className="mt-8 hidden overflow-hidden rounded-3xl lg:block">
+              <Photo img={photos.ichhaTeaching} sizes="40vw" className="aspect-[4/3]" />
+            </div>
           </div>
           <FormCard>
             <SponsorForm />
@@ -177,6 +172,19 @@ export default function GetInvolvedPage() {
                   <br />
                   <span className="block font-medium">{site.name}</span>
                   {site.mailingAddress.map((l) => (
+                    <span key={l} className="block">
+                      {l}
+                    </span>
+                  ))}
+                </address>
+              </li>
+              <li className="flex gap-3">
+                <Building2 className="mt-0.5 size-5 shrink-0 text-brand-teal" aria-hidden />
+                <address className="not-italic">
+                  Office location:
+                  <br />
+                  <span className="block font-medium">{site.name}</span>
+                  {site.officeAddress.map((l) => (
                     <span key={l} className="block">
                       {l}
                     </span>

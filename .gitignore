@@ -7,3 +7,6 @@ out
 *.tsbuildinfo
 next-env.d.ts
 .DS_Store
+
+# Original photos from SGSF (resized copies live in public/images)
+/Photos for website/

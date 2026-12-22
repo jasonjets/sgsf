@@ -15,10 +15,10 @@ Everything on the site came from the old Wix site (supergirlsshine.wixsite.com/m
 
 - [x] **The full SUPERGirls CREED.** All 12 lines are on the site, centered and unnumbered, credited "© 2014 Written By: Loretta Williams Gurnell". → `content/about.ts`
 - [ ] **One CREED line to confirm.** The site reads "I am **a** gift to the Universe that's precious and irreplaceable", matching the old Wix wording. The December 2026 text read "I am gift to the Universe". Confirm which is the author's intent. → `content/about.ts`
-- [ ] **New board members — SGSF is sending these.** Steve Raer, Ashley Steele and Sherilyn Williams-Stroud, Ph.D. show the role "Board Leader" with initials in place of a headshot until the titles, employers, photos and LinkedIn URLs arrive. → `content/about.ts`, `public/images/people/`
-- [ ] **Loretta's headshot.** The site still uses the old one. → `public/images/people/loretta-williams-gurnell.jpg`
+- [x] **New board members:** titles, headshots and LinkedIn links are on the site.
+- [x] **Loretta's headshot** updated (December 2026).
 - [x] **2027 event dates.** The nine public events and five board dates supplied in December 2026 are on the site. → `content/events.ts`
-- [ ] **Six 2027 venues still to be announced.** Skill Building: ACCESS, Skill Building: CHALLENGE, leadHERship Series (April, June and October) and the End of the Year Wrap-Up show "Location to be announced". The board dates are set to Virtual. → `content/events.ts`
+- [ ] **2027 venues still to be announced:** leadHERship Series (June and October). **Confirm with Andrea** that the Ion is available for the End of the Year Wrap-Up (May 11). The Board Retreat shows only "In person": add the venue if it should be public. → `content/events.ts`
 - [x] **Registration.** Per-event Register links were removed at SGSF's request. One "Connect with SGSF" button sits under the calendar instead, pointing at the Microsoft Form. → `connectEventsUrl` in `content/site.ts`
 - [ ] **Per-event ticketing, later.** When Zeffy pages exist, decide whether to bring back a Register link on each event card in place of the single button.
 - [ ] **`origin=QRCode` on the Connect link.** The URL SGSF supplied carries Microsoft's QR-code origin tag, so website responses will be labelled as QR scans in the Forms results. Drop `&origin=QRCode` if the tally matters. → `content/site.ts`
@@ -32,11 +32,19 @@ Everything on the site came from the old Wix site (supergirlsshine.wixsite.com/m
 
 - [x] Mission, vision, core values, impact figures, menu structure, Zeffy form, Tax ID: all on the site now.
 - [ ] **Global Pen Pal Program:** who it's for, how it works, how to sign up. The page currently says details are coming soon. → `content/programs.ts`
-- [ ] **IMPACT Report:** a PDF or the report content, for /impact#report.
+- [x] **IMPACT Report:** the #SUPERGirlsInSTEM Day 2024 report is on /impact#report. To post a newer one, replace `latestImpactReport` in `content/about.ts` and add its PDF to `public/reports/`.
 - [ ] **Newsletters:** past issues (PDFs or links), for /impact#newsletters.
 - [ ] **Mission wording:** confirm "to advance their economics" is the intended phrasing.
 - [ ] **Connect with us** goes to her Microsoft Form for now. Once the database is connected, decide whether to switch it to the site's own contact form, so everything lands in one place.
-- [ ] **Collegiate Ambassadors and SUPERLady NetWORK** are kept, but only listed lower on /programs. Confirm whether that's right.
+- [x] **Collegiate Ambassadors** removed from the site (December 2026); old URLs redirect to /programs. SUPERLady NetWORK was removed too (December 2026) and its URLs redirect to /programs.
+
+## From the CEO's December 22, 2026 notes
+
+- [ ] **Stacy Canady's headshot** for the Leadership Team. Her card shows initials until it arrives; add it to the "Photos for website" folder. → `content/about.ts`
+- [ ] **School & University Affiliates logos.** They were cut from one small logo sheet, so they're low resolution; sharper files would look better. Three logos show no school name (green M, SH Spartans, and the chief mascot): confirm which schools they are, for their alt text. → `content/about.ts`, `public/images/schools/`
+- [ ] **ExxonMobil photo** for Become a Mentor (under the text on the left) is still needed. The Pen Pal, Volunteer and Ichha photos are in.
+- [ ] **Recent highlight dates.** AI Bootcamp with Microsoft is dated Sept 12, 2026 (the BOOTCAMP on the member calendar), and IGNITE Possibilities is Oct 13, 2026. Confirm both.
+- [ ] **Mission wording.** Now "To equip underserved girls with STEM+ opportunities…". The note wrote "STEM +" with a space.
 
 ## Nice to have
 
@@ -47,7 +55,6 @@ Everything on the site came from the old Wix site (supergirlsshine.wixsite.com/m
   - Is the 2026–27 40/40 application open?
   - Are Wix Groups (Parent Connection Team) still used?
 - [ ] **Sponsorship packet PDF.** The old "Download sponsorship packet" link had no file.
-- [ ] **SUPERLady Soirée.** Next date, and the nomination process. The old page asked for 2025 nominations.
 - [ ] **Board recruiting.** The old deadline (March 15, 2025) was removed. Is there a new one?
 - [ ] **"Skylines Picnic" (New York, Sep 2025).** It looked like leftover template content and wasn't carried over. Confirm.
 - [ ] **Photo consent.** Confirm SGSF has media releases for the girls who appear in photos.

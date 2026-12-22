@@ -6,7 +6,7 @@ import type { Partner, Person, Stat } from "./types";
 
 // Mission, vision, core values and impact figures: supplied by SGSF, December 2026.
 
-export const mission = "To equip untapped talent with STEM+ workforce opportunities through early exposure to advance their economics.";
+export const mission = "To equip underserved girls with STEM+ opportunities through early exposure to advance their economics.";
 
 export const vision =
   "To bridge economic & sustainable gaps in family, business, & community by creating a STEM pipeline of skilled talent, enabling underserved girls to thrive in leadership, workforce & careers that have traditionally been dominated by men.";
@@ -21,7 +21,7 @@ export const impactStatement =
 
 export const systemicGaps = {
   title: "We stand where systemic gaps meet untapped potential.",
-  body: "SGSF has served girls in communities hit hardest by poverty, underfunded schools, and digital exclusion across Houston and surrounding areas. We don’t just open doors to STEM. We walk girls through them, with the mentorship, resources, and opportunity to go all the way.",
+  body: "SGSF has served girls in communities hit hardest by poverty, underfunded schools, and digital exclusion across Houston and surrounding areas. We don’t just open doors to STEM. We walk girls through them, with the mentorship, resources, and opportunity to reach their goals.",
 };
 
 export const beliefs =
@@ -89,17 +89,28 @@ export const founder = {
   ],
 };
 
-// Steve Raer, Ashley Steele and Sherilyn Williams-Stroud joined in December 2026.
-// Their titles, employers, headshots and LinkedIn URLs are still needed, as is a
-// current headshot for Loretta (see CONTENT-TODO.md); until then the cards show
-// name and role only.
+// Shown left to right, as SGSF listed them. Stacy's headshot is still needed:
+// until it arrives her card shows initials.
+export const leadershipTeam: Person[] = [
+  { name: "Stacy Canady", role: "Project-Based Internship Specialist" },
+  { name: "Loretta Williams Gurnell", role: "Founder and Visionary CEO", photo: peopleImages.loretta },
+  { name: "Eden Betts", role: "Program IMPACT Specialist", photo: peopleImages.eden },
+];
+
+// Steve Rader, Ashley Steele and Sherilyn Williams-Stroud joined in December 2026.
 export const board: Person[] = [
   { name: "Clintarista “Re” Kenebrew", role: "Board Chair", org: "VP HR, Bureau Veritas", photo: peopleImages.re, linkedin: "https://www.linkedin.com/in/re-kenebrew-57528317" },
   { name: "Loretta Williams Gurnell", role: "Founder", org: "Workforce, Nonprofit & Business Strategist, Consultant and Community Builder", photo: peopleImages.loretta, linkedin: "https://www.linkedin.com/in/loretta-williams-gurnell-b-s-m-ed-a6811535" },
   { name: "Sravani “Srav” Gullapelli, Ph.D.", role: "Board Leader", org: "Global Technology Manager, Shell", photo: peopleImages.srav, linkedin: "https://www.linkedin.com/in/sravanigullapalli" },
-  { name: "Steve Raer", role: "Board Leader" },
-  { name: "Ashley Steele", role: "Board Leader" },
-  { name: "Sherilyn Williams-Stroud, Ph.D.", role: "Board Leader" },
+  { name: "Steve Rader", role: "Board Leader", org: "Former NASA Leader of Open Innovation", photo: peopleImages.steve, linkedin: "https://www.linkedin.com/in/steverader" },
+  { name: "Ashley Steele", role: "Board Leader", org: "Strategic Partnerships & Operations Executive", photo: peopleImages.ashleySteele, linkedin: "https://www.linkedin.com/in/ashleythomas221" },
+  {
+    name: "Sherilyn Williams-Stroud, Ph.D., PG",
+    role: "Board Leader",
+    org: "Director, Berg-Hughes Center, Texas A&M, and Professor and holder of the Dan A. Hughes ’51 Chair in Geosciences",
+    photo: peopleImages.sherilyn,
+    linkedin: "https://www.linkedin.com/in/sherilynwilliamsstroud",
+  },
 ];
 
 export const advisors: Person[] = [
@@ -120,7 +131,6 @@ const logo = (file: string, width: number, height: number, name: string) => ({
 
 /** "2024 Sponsors" from the old Sponsor page. */
 export const sponsors: Partner[] = [
-  { name: "Microsoft", logo: logo("microsoft", 617, 177, "Microsoft") },
   { name: "Halliburton Charitable Foundation", logo: logo("halliburton-foundation", 650, 158, "Halliburton Charitable Foundation") },
   { name: "ExxonMobil Foundation", logo: logo("exxonmobil-foundation", 225, 73, "ExxonMobil Foundation") },
   { name: "TC Energy", logo: logo("tc-energy", 734, 214, "TC Energy") },
@@ -133,14 +143,39 @@ export const sponsors: Partner[] = [
   { name: "ResMan", logo: logo("resman", 406, 116, "ResMan") },
   { name: "HomeBank", logo: logo("homebank", 223, 78, "HomeBank") },
   { name: "Pearland Innovation Hub", logo: logo("pearland-innovation-hub-blue", 642, 282, "Pearland Innovation Hub"), logoScale: 1.15 },
+  { name: "Microsoft", logo: logo("microsoft", 617, 177, "Microsoft") },
 ];
 
-export const schoolPartners = {
-  src: "/images/partners/school-partners.jpg",
-  width: 413,
-  height: 636,
-  alt: "Logos of SGSF school and university partners, including KIPP Mosaic, Harmony Public Schools, the University of Houston and the University of Houston–Downtown",
-};
+const school = (file: string, width: number, height: number, name: string): Partner => ({
+  name,
+  logo: { src: `/images/schools/${file}.jpg`, width, height, alt: `${name} logo` },
+});
+
+/** School & university affiliates, cut from SGSF's single logo sheet. Three
+ *  logos carry no readable school name; SGSF to confirm which schools they are. */
+export const schoolAffiliates: Partner[] = [
+  school("abeka-academy", 121, 82, "Abeka Academy"),
+  school("bondy-intermediate", 81, 82, "Elmer G. Bondy Intermediate"),
+  school("cobb-cougars", 84, 82, "Cobb Cougars"),
+  school("frank-black-middle-school", 118, 52, "Frank Black Middle School"),
+  school("harmony-public-schools", 116, 52, "Harmony Public Schools"),
+  school("kipp-east-end-high-school", 116, 52, "KIPP East End High School"),
+  school("kipp-texas-houston", 79, 80, "KIPP Texas Public Schools – Houston"),
+  school("kipp-mosaic", 116, 80, "KIPP Mosaic"),
+  school("lamar-texans", 79, 80, "Lamar Texans"),
+  school("nrjhs-longhorns", 131, 78, "NRJHS Longhorns"),
+  school("mcnair", 122, 78, "McNair"),
+  school("north-houston-early-college-high-school", 78, 78, "North Houston Early College High School"),
+  school("school-green-m", 78, 79, "School affiliate (green M)"),
+  school("school-sh-spartans", 77, 79, "School affiliate (SH Spartans)"),
+  school("school-chief", 67, 79, "School affiliate"),
+  school("texas-southern-university", 73, 72, "Texas Southern University"),
+  school("tomball-memorial-high-school", 73, 72, "Tomball Memorial High School"),
+  school("university-of-houston-downtown", 124, 72, "University of Houston–Downtown"),
+  school("university-of-houston", 81, 70, "University of Houston"),
+];
+
+export const affiliatesQuote = { text: "Alone we can do so little; together we can do so much.", author: "Helen Keller" };
 
 export const partnersIntro = [
   "At SUPERGirls SHINE Foundation (SGSF), we believe the future of the STEM workforce depends on bold, aligned, collaborative partnerships that unlock opportunity for the next generation of rising leadHERs. Our partners are more than supporters: they are co-architects of a talent pipeline that expands access, accelerates economic mobility and strengthens the innovation capacity of our region.",
@@ -152,3 +187,17 @@ export const partnerReasons = [
   { title: "Advance economic mobility", body: "Their support gives our rising leadHERs access to paid career experiences, certifications, scholarships and pathways that elevate earning potential." },
   { title: "Fuel innovation and competitiveness", body: "Partners build a diverse, prepared and ambitious STEM talent pool, improving retention, broadening perspectives and expanding the leadership pipeline." },
 ];
+
+/** The latest IMPACT Report, shown on /impact#report. To publish a newer one,
+ *  put the PDF in public/reports/ and a page-1 image in public/images/photos/. */
+export const latestImpactReport = {
+  title: "#SUPERGirlsInSTEM Day 2024 IMPACT Report",
+  pdf: "/reports/sgsf-impact-report-2024.pdf",
+  pdfSize: "7 MB",
+  cover: {
+    src: "/images/photos/impact-report-2024-cover.jpg",
+    width: 900,
+    height: 1200,
+    alt: "Cover page of the #SUPERGirlsInSTEM Day 2024 IMPACT Report, with event photos and charts of participant information",
+  },
+};

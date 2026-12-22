@@ -29,6 +29,7 @@ export const photos = {
   volunteerPhotographing: img("photos/volunteer-photographing-experiment.jpg", 2000, 1333, "An SGSF volunteer photographing SUPERGirls’ colorful science experiments with her phone"),
   penPalEffectiveCommunication: img("photos/pen-pal-effective-communication.jpg", 2000, 1333, "SUPERGirls writing at tables beneath a screen that reads “Effective Communication”"),
   ichhaTeaching: img("photos/ichha-teaching-ion-stairs.jpg", 2000, 1333, "Ichha raising her hand as she teaches SUPERGirls with laptops on the stairs of the Ion"),
+  scholarshipCheck: img("photos/scholarship-check.jpg", 2000, 1125, "SGSF presenting a SUPERGirl Scholarship check to a smiling scholarship recipient"),
   internEventSetup: img("photos/intern-event-setup.jpg", 2000, 1334, "An SGSF volunteer setting up materials before an event"),
 };
 

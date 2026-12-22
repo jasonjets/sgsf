@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, CalendarDays, Heart, MapPin } from "lucide-react";
-import type { GalleryAlbum, Img, NewsPost, Partner, Program, SgsfEvent, Stat } from "@/content/types";
+import type { GalleryAlbum, Img, NewsPost, Newsletter, Partner, Program, SgsfEvent, Stat } from "@/content/types";
 import { dateParts, fmtDate } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { Eyebrow, Section } from "./bits";
@@ -104,6 +104,26 @@ export function NewsCard({ post }: { post: NewsPost }) {
           {fmtDate(post.date, "long")}
         </time>
         <h3 className="mt-1 text-lg font-semibold group-hover:text-primary">{post.title}</h3>
+      </div>
+    </Link>
+  );
+}
+
+export function NewsletterCard({ issue }: { issue: Newsletter }) {
+  return (
+    <Link href={`/newsletters/${issue.slug}`} className="group flex flex-col overflow-hidden rounded-2xl border bg-card transition-shadow hover:shadow-lg">
+      <div className="aspect-[3/2] overflow-hidden bg-muted">
+        <Photo img={issue.cover} sizes="(min-width: 768px) 33vw, 100vw" className="object-top transition-transform duration-500 group-hover:scale-[1.03]" />
+      </div>
+      <div className="flex flex-1 flex-col p-5">
+        <time dateTime={issue.date} className="text-xs font-medium text-muted-foreground">
+          {fmtDate(issue.date, "long")}
+        </time>
+        <h3 className="mt-1 text-lg font-semibold group-hover:text-primary">{issue.title}</h3>
+        <p className="mt-1.5 text-sm text-muted-foreground">{issue.summary}</p>
+        <span className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-semibold text-primary group-hover:gap-2">
+          Read the newsletter <ArrowRight className="size-4 transition-all" aria-hidden />
+        </span>
       </div>
     </Link>
   );

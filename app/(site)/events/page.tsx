@@ -54,7 +54,7 @@ export default function EventsPage() {
           </>
         ) : (
           <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
-            We’re planning our next events now. Sign up for SGSF news at the bottom of this page to hear about them first.
+            We’re planning our next events now. <Link href="/impact#newsletters" className="font-medium text-primary underline underline-offset-2">Sign up for our newsletter</Link> to hear about them first.
           </p>
         )}
       </Section>

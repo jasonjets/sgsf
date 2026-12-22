@@ -1,14 +1,16 @@
 import Link from "next/link";
-import { ArrowRight, Quote } from "lucide-react";
+import { ArrowRight, Heart, Mail, Quote } from "lucide-react";
 import { Eyebrow, Section, SectionHeading } from "@/components/site/bits";
 import { CountUp } from "@/components/site/count-up";
-import { CtaTrio, EventCard, NewsCard, Photo, ProgramCard, SplitFeature, SponsorCollage, StatBand } from "@/components/site/blocks";
+import { EventCard, NewsletterCard, Photo, ProgramCard, SplitFeature, SponsorCollage, StatBand } from "@/components/site/blocks";
 import { ButtonLink } from "@/components/site/button-link";
 import { founder, impactStatement, impactStats, sponsors, systemicGaps } from "@/content/about";
-import { news, pastEvents, upcomingEvents } from "@/content/events";
+import { pastEvents, upcomingEvents } from "@/content/events";
 import { photos } from "@/content/images";
+import { newsletters } from "@/content/newsletters";
 import { featuredPrograms } from "@/content/programs";
 import { site } from "@/content/site";
+import { cn } from "@/lib/utils";
 
 export default function HomePage() {
   const upcoming = upcomingEvents();
@@ -56,51 +58,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Three paths */}
       <Section className="pb-0 sm:pb-0">
-        <div className="grid gap-4 md:grid-cols-3">
-          {[
-            {
-              href: "/get-involved#join",
-              img: photos.eventHandsRaised,
-              title: "Join a Program",
-              body: "Apply to SGSF programming, where “Membership has its perks!”",
-              cta: "Apply now",
-            },
-            {
-              href: "/get-involved#mentor",
-              img: photos.internPanel,
-              title: "Mentor or Volunteer",
-              body: "Share your career with future talent, SHINING in STEM, leadership and community IMPACT.",
-              cta: "Get involved",
-            },
-            {
-              href: "/donate",
-              img: photos.demoDay2021,
-              title: "GIVE",
-              body: "Fund certifications, mentorships, scholarships, internships, and management to advance economics for girls in STEM.",
-              cta: "Give now",
-            },
-          ].map((c) => (
-            <Link key={c.href} href={c.href} className="group overflow-hidden rounded-2xl border bg-card transition-shadow hover:shadow-lg">
-              <div className="aspect-[16/10] overflow-hidden bg-muted">
-                <Photo img={c.img} sizes="(min-width: 768px) 33vw, 100vw" className="transition-transform duration-500 group-hover:scale-[1.03]" />
-              </div>
-              <div className="p-6">
-                <h2 className="text-xl font-semibold">{c.title}</h2>
-                <p className="mt-1.5 text-sm text-muted-foreground">{c.body}</p>
-                <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary group-hover:gap-2">
-                  {c.cta} <ArrowRight className="size-4 transition-all" aria-hidden />
-                </span>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </Section>
-
-      <Section className="pb-0 sm:pb-0">
-        <SectionHeading center eyebrow="Our IMPACT" title={systemicGaps.title} lead={systemicGaps.body} className="mx-auto max-w-3xl" />
-        <p className="mx-auto mt-4 max-w-3xl text-center text-muted-foreground">{impactStatement}</p>
+        <SectionHeading center eyebrow="Our IMPACT" title={systemicGaps.title} lead={systemicGaps.body} className="mx-auto max-w-none" />
+        <p className="mt-4 text-center text-muted-foreground">{impactStatement}</p>
       </Section>
       <StatBand stats={impactStats} className="mt-10" />
 
@@ -158,7 +118,7 @@ export default function HomePage() {
             <div className="rounded-2xl border border-dashed border-brand-teal/50 bg-accent/40 p-6">
               <p className="font-semibold">Be the first to know</p>
               <p className="mt-2 text-sm text-muted-foreground">
-                Sign up for SGSF news at the bottom of this page and we’ll share upcoming events as soon as they’re scheduled.
+                <Link href="/impact#newsletters" className="font-medium text-primary underline underline-offset-2">Sign up for our newsletter</Link> and we’ll share upcoming events as soon as they’re scheduled.
               </p>
             </div>
             {recent.map((e) => (
@@ -186,22 +146,87 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* News */}
+      {/* Newsletters */}
       <Section>
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <SectionHeading eyebrow="News" title="Dose of SHINE" />
-          <ButtonLink href="/news" variant="outline" size="lg" className="h-11 rounded-full px-5">
-            All news <ArrowRight />
+          <SectionHeading eyebrow="Newsletter" title="Dose of SHINE" lead="Our monthly newsletter shares SHINE stories, IMPACT, and ways to connect." />
+          <ButtonLink href="/impact#newsletters" variant="outline" size="lg" className="h-11 rounded-full px-5">
+            All newsletters <ArrowRight />
           </ButtonLink>
         </div>
         <div className="mt-10 grid gap-5 md:grid-cols-3">
-          {news.slice(0, 3).map((p) => (
-            <NewsCard key={p.slug} post={p} />
+          {newsletters.slice(0, 2).map((n) => (
+            <NewsletterCard key={n.slug} issue={n} />
           ))}
+          <Link
+            href="/impact#newsletters"
+            className="group flex flex-col justify-center rounded-2xl border border-transparent bg-brand-teal p-7 text-white transition-all hover:-translate-y-0.5 hover:shadow-lg"
+          >
+            <Mail className="size-8" aria-hidden />
+            <h3 className="mt-4 text-2xl font-semibold">Get your monthly Dose of SHINE</h3>
+            <p className="mt-2 text-sm text-white/90">Sign up and each new issue comes straight to your inbox.</p>
+            <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold group-hover:gap-2.5">
+              Subscribe <ArrowRight className="size-4 transition-all" aria-hidden />
+            </span>
+          </Link>
         </div>
       </Section>
 
-      <CtaTrio />
+      {/* Ready to SHINE: Join / Mentor / GIVE */}
+      <Section className="bg-secondary/60">
+        <h2 className="text-center text-3xl font-semibold tracking-tight sm:text-4xl">Ready to SHINE with us?</h2>
+        <div className="mt-10 grid gap-4 md:grid-cols-3">
+          {[
+            {
+              href: "/get-involved#join",
+              img: photos.eventHandsRaised,
+              eyebrow: "For girls & parents",
+              title: "Join a Program",
+              body: "Apply to SGSF programming, where “Membership has its perks!”",
+              cta: "Apply now",
+            },
+            {
+              href: "/get-involved#mentor",
+              img: photos.internPanel,
+              eyebrow: "For professionals",
+              title: "Mentor or Volunteer",
+              body: "Share your career with future talent, SHINING in STEM, leadership and community IMPACT.",
+              cta: "Get involved",
+            },
+            {
+              href: "/donate",
+              img: photos.scholarshipCheck,
+              eyebrow: "For supporters",
+              title: "GIVE",
+              body: "Fund certifications, mentorships, scholarships, internships, and management to advance economics for girls in STEM.",
+              cta: "Give now",
+              primary: true,
+            },
+          ].map((c) => (
+            <Link
+              key={c.href}
+              href={c.href}
+              className={cn(
+                "group flex flex-col overflow-hidden rounded-2xl border transition-all hover:-translate-y-0.5 hover:shadow-lg",
+                c.primary ? "border-transparent bg-brand-teal text-white" : "bg-card",
+              )}
+            >
+              <div className="aspect-[16/10] overflow-hidden bg-muted">
+                <Photo img={c.img} sizes="(min-width: 768px) 33vw, 100vw" className="transition-transform duration-500 group-hover:scale-[1.03]" />
+              </div>
+              <div className="flex flex-1 flex-col p-6">
+                <p className={cn("text-xs font-semibold tracking-wider uppercase", c.primary ? "text-white" : "text-brand-teal")}>{c.eyebrow}</p>
+                <h3 className="mt-2 text-2xl font-semibold">{c.title}</h3>
+                <p className={cn("mt-2 text-sm", c.primary ? "text-white/90" : "text-muted-foreground")}>{c.body}</p>
+                <span className={cn("mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold group-hover:gap-2.5", !c.primary && "text-primary")}>
+                  {c.primary && <Heart className="size-4 fill-current" aria-hidden />}
+                  {c.cta} <ArrowRight className="size-4 transition-all" aria-hidden />
+                </span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </Section>
     </>
   );
 }

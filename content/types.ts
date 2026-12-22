@@ -62,6 +62,20 @@ export type NewsPost = {
   body: string[];
 };
 
+/** A monthly "Dose of SHINE" newsletter, designed in Canva and shown on the
+ *  site through Canva's embed viewer. */
+export type Newsletter = {
+  slug: string;
+  title: string;
+  /** ISO date the issue went out. */
+  date: string;
+  summary: string;
+  cover: Img;
+  /** Canva public view link ending in /view; the page embeds it with ?embed. */
+  canvaUrl: string;
+  pages: number;
+};
+
 export type GalleryAlbum = { title: string; href: string; cover: Img };
 
 export type Stat = { value: string; label: string };

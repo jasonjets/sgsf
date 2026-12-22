@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowUpRight, Download } from "lucide-react";
+import { ArrowUpRight, Download, Mail } from "lucide-react";
 import { NewsletterForm } from "@/components/forms/forms";
 import { PageHero, Section, SectionHeading } from "@/components/site/bits";
 import { ButtonLink } from "@/components/site/button-link";
-import { CtaTrio, StatBand } from "@/components/site/blocks";
+import { CtaTrio, NewsletterCard, StatBand } from "@/components/site/blocks";
 import { impactStatement, impactStats, latestImpactReport as report, systemicGaps } from "@/content/about";
+import { newsletters } from "@/content/newsletters";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -64,17 +65,21 @@ export default function ImpactPage() {
       </Section>
 
       <Section id="newsletters">
-        <div className="grid items-start gap-10 lg:grid-cols-2">
-          <div>
-            <SectionHeading
-              eyebrow="Newsletters"
-              title="SGSF Newsletter"
-              lead="Our newsletters share our SHINE stories, IMPACT, and ways to connect. Sign up to receive your monthly “Dose of SHINE.”"
-            />
-          </div>
-          <div className="rounded-3xl border bg-card p-7">
-            <p className="text-lg font-semibold">Get the SGSF newsletter</p>
-            <div className="mt-4">
+        <SectionHeading
+          eyebrow="Newsletters"
+          title="SGSF Newsletter"
+          lead="Our newsletters share our SHINE stories, IMPACT, and ways to connect. Sign up to receive your monthly “Dose of SHINE.”"
+          className="max-w-none"
+        />
+        <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {newsletters.map((n) => (
+            <NewsletterCard key={n.slug} issue={n} />
+          ))}
+          <div className="flex flex-col justify-center rounded-2xl border bg-card p-7">
+            <Mail className="size-8 text-brand-teal" aria-hidden />
+            <p className="mt-4 text-2xl font-semibold">Get your monthly Dose of SHINE</p>
+            <p className="mt-2 text-sm text-muted-foreground">Sign up and each new issue comes straight to your inbox.</p>
+            <div className="mt-6">
               <NewsletterForm />
             </div>
           </div>

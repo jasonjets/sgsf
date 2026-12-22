@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Sunburst, Wordmark } from "@/components/brand/sunburst";
-import { NewsletterForm } from "@/components/forms/forms";
 import { footerGroups, legalNav, site } from "@/content/site";
 
 export function SiteFooter() {
@@ -17,12 +16,6 @@ export function SiteFooter() {
               <Wordmark className="h-16" />
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed">{site.description}</p>
-            <div className="mt-6 max-w-sm rounded-2xl bg-white p-5 text-foreground">
-              <p className="font-semibold">Get SGSF’s news, updates, and events</p>
-              <div className="mt-3">
-                <NewsletterForm />
-              </div>
-            </div>
           </div>
 
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">

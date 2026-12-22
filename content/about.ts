@@ -89,10 +89,9 @@ export const founder = {
   ],
 };
 
-// Shown left to right, as SGSF listed them. Stacy's headshot is still needed:
-// until it arrives her card shows initials.
+// Shown left to right, as SGSF listed them.
 export const leadershipTeam: Person[] = [
-  { name: "Stacy Canady", role: "Project-Based Internship Specialist" },
+  { name: "Stacy Canady", role: "Project-Based Internship Specialist", photo: peopleImages.stacy },
   { name: "Loretta Williams Gurnell", role: "Visionary CEO", photo: peopleImages.loretta },
   { name: "Eden Betts", role: "Program IMPACT Specialist", photo: peopleImages.eden },
 ];

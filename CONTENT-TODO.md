@@ -40,7 +40,7 @@ Everything on the site came from the old Wix site (supergirlsshine.wixsite.com/m
 
 ## From the CEO's December 22, 2026 notes
 
-- [ ] **Stacy Canady's headshot** for the Leadership Team. Her card shows initials until it arrives; add it to the "Photos for website" folder. → `content/about.ts`
+- [x] **Stacy Canady's headshot** added to the Leadership Team (December 2026).
 - [ ] **School & University Affiliates logos.** They were cut from one small logo sheet, so they're low resolution; sharper files would look better. Three logos show no school name (green M, SH Spartans, and the chief mascot): confirm which schools they are, for their alt text. → `content/about.ts`, `public/images/schools/`
 - [ ] **ExxonMobil photo** for Become a Mentor (under the text on the left) is still needed. The Pen Pal, Volunteer and Ichha photos are in.
 - [ ] **Recent highlight dates.** AI Bootcamp with Microsoft is dated Sept 12, 2026 (the BOOTCAMP on the member calendar), and IGNITE Possibilities is Oct 13, 2026. Confirm both.

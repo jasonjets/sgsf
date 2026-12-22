@@ -50,6 +50,7 @@ export const peopleImages = {
   loretta: img("people/loretta-williams-gurnell.jpg", 800, 800, "Portrait of Loretta Williams Gurnell"),
   re: img("people/re-kenebrew.jpg", 400, 400, "Portrait of Clintarista “Re” Kenebrew"),
   srav: img("people/srav-gullapelli.jpg", 800, 800, "Portrait of Sravani “Srav” Gullapelli"),
+  stacy: img("people/stacy-canady.jpg", 614, 614, "Portrait of Stacy Canady"),
   eden: img("people/eden-betts.jpg", 800, 800, "Portrait of Eden Betts"),
   steve: img("people/steve-rader.jpg", 800, 800, "Portrait of Steve Rader"),
   ashleySteele: img("people/ashley-steele.jpg", 800, 800, "Portrait of Ashley Steele"),

@@ -9,6 +9,8 @@ import type { GalleryAlbum, NewsPost, SgsfEvent } from "./types";
 const TBD = "Location to be announced";
 const VIRTUAL = "Virtual";
 const PRIVATE = "Private location";
+/** One Microsoft Form for every leadHERship Series evening. */
+const LEADHERSHIP_SERIES_REGISTER = "https://forms.cloud.microsoft/r/yF8T3u1Mk9";
 
 export const events: SgsfEvent[] = [
   {
@@ -17,7 +19,8 @@ export const events: SgsfEvent[] = [
     date: "2027-01-23",
     time: "9:00 a.m. – 3:00 p.m.",
     location: "Third Ward Multi-Service Center, 3611 Ennis St, Houston, TX 77004",
-    summary: "A full day of leadHERship skill-building with SUPERGirls from across the city and surrounding areas. Pre-registration required to attend.",
+    summary: "A full day of leadHERship skill-building with SUPERGirls from across the city and surrounding areas.",
+    note: "Pre-registration required to attend.",
   },
   {
     slug: "leadhership-series-january-2027",
@@ -26,6 +29,8 @@ export const events: SgsfEvent[] = [
     time: "6:30 – 8:15 p.m.",
     location: "The Ion, 4201 Main St, Houston, TX 77002",
     summary: "An evening in SGSF’s leadHERship Series, where rising leadHERs learn from industry leaders.",
+    note: "Open to the Public.",
+    registerUrl: LEADHERSHIP_SERIES_REGISTER,
   },
   {
     slug: "board-retreat-2027",
@@ -76,6 +81,8 @@ export const events: SgsfEvent[] = [
     time: "6:30 – 8:15 p.m.",
     location: "Houston Methodist",
     summary: "An evening in SGSF’s leadHERship Series, where rising leadHERs learn from industry leaders.",
+    note: "Open to the Public.",
+    registerUrl: LEADHERSHIP_SERIES_REGISTER,
   },
   {
     slug: "end-of-year-wrap-up-2027",
@@ -101,6 +108,8 @@ export const events: SgsfEvent[] = [
     time: "6:30 – 8:15 p.m.",
     location: TBD,
     summary: "An evening in SGSF’s leadHERship Series, where rising leadHERs learn from industry leaders.",
+    note: "Open to the Public.",
+    registerUrl: LEADHERSHIP_SERIES_REGISTER,
   },
   {
     slug: "board-meeting-august-2027",
@@ -118,6 +127,8 @@ export const events: SgsfEvent[] = [
     time: "6:30 – 8:15 p.m.",
     location: TBD,
     summary: "An evening in SGSF’s leadHERship Series, where rising leadHERs learn from industry leaders.",
+    note: "Open to the Public.",
+    registerUrl: LEADHERSHIP_SERIES_REGISTER,
   },
   {
     slug: "board-meeting-november-2027",

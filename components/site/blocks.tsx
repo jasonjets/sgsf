@@ -87,7 +87,21 @@ export function EventCard({ event, past }: { event: SgsfEvent; past?: boolean })
         <p className="mt-0.5 flex items-center gap-1.5 text-sm text-muted-foreground">
           <MapPin className="size-3.5 shrink-0" aria-hidden /> {event.location}
         </p>
-        <p className="mt-2 text-sm leading-relaxed">{event.summary}</p>
+        <p className="mt-2 text-sm leading-relaxed">
+          {event.summary}
+          {event.note && <strong className="font-semibold"> {event.note}</strong>}
+        </p>
+        {event.registerUrl && !past && (
+          <a
+            href={event.registerUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-primary hover:gap-1.5 hover:underline"
+          >
+            Register <ArrowUpRight className="size-4" aria-hidden />
+            <span className="sr-only"> for {event.name} on {fmtDate(event.date, "long")} (opens in a new tab)</span>
+          </a>
+        )}
       </div>
     </article>
   );

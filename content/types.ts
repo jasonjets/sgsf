@@ -54,6 +54,10 @@ export type SgsfEvent = {
   time?: string;
   location: string;
   summary: string;
+  /** Shown in bold after the summary, e.g. "Pre-registration required to attend." */
+  note?: string;
+  /** Registration form; shows a Register link on upcoming events. */
+  registerUrl?: string;
   image?: Img;
 };
 

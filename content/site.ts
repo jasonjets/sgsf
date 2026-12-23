@@ -95,7 +95,7 @@ export const footerGroups: { title: string; links: NavItem[] }[] = [
       { href: "/about#mission", label: "Mission & Vision" },
       { href: "/about#values", label: "Core Values" },
       { href: "/about#herstory", label: "Our HERstory" },
-      { href: "/about#leadership", label: "leadHERship" },
+      { href: "/about#leadership", label: "Our Team" },
       { href: "/about#partners", label: "Partners" },
       { href: "/about#sponsors", label: "Sponsors" },
     ],

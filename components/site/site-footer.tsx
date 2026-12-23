@@ -47,6 +47,7 @@ export function SiteFooter() {
           <div className="flex flex-wrap gap-x-10 gap-y-6 text-sm">
             <address className="not-italic">
               <span className="block font-semibold text-white">Mailing Address</span>
+              <span className="block">{site.name}</span>
               {site.mailingAddress.map((l) => (
                 <span key={l} className="block">
                   {l}

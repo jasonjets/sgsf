@@ -48,7 +48,7 @@ export const programs: Program[] = [
       "Hands-on, project-based internships for college and graduate students, building confidence towards connections, networks, and leadership career skills. Applications are accepted year-round.",
     image: photos.internPresenting,
     intro: [
-      "Are you a current college or graduate-level student looking to gain valuable hands-on skills and experience that will position you as a leader in your chosen career track? See if SGSF is a great fit for reaching your goals.",
+      "Are you a current college or graduate-level student looking to gain valuable hands-on skills and experience that will position you as a leader in your chosen career track? See if SGSF is a great fit for reaching your goals, and you are a good fit to build skills with SGSF.",
       "Applications are accepted year-round.",
     ],
     highlightsTitle: "Example degrees",
@@ -65,7 +65,7 @@ export const programs: Program[] = [
     videos: {
       eyebrow: "Intern stories",
       title: "Hear from our interns",
-      lead: "Past SGSF interns share their experience: the projects they led, the skills they built, and where it took them.",
+      lead: "SGSF interns share their experience: the projects they led, the skills they built, and where it took them.",
       // youtubeId is the part after youtu.be/ or watch?v= in the YouTube link.
       items: [
         { title: "The IMPACT of SGSF’s Project-Based Internship Programming with Hailey Nguyen", caption: "Hailey Nguyen", youtubeId: "6KV9HhARG64", poster: photos.internEventTeam },

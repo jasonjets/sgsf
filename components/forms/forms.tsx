@@ -121,7 +121,9 @@ type JoinProgram = keyof typeof JOIN_PROGRAMS;
 
 export function JoinForm({ defaultProgram }: { defaultProgram?: JoinProgram }) {
   const [program, setProgram] = useState<JoinProgram | "">(defaultProgram ?? "");
-  const isGirlsProgram = program === "mentor-membership";
+  // Programs for girls: a parent or guardian completes the form (no child contact details).
+  const isGirlsProgram = program === "mentor-membership" || program === "global-pen-pal";
+  const isPenPal = program === "global-pen-pal";
 
   return (
     <FormShell
@@ -129,9 +131,11 @@ export function JoinForm({ defaultProgram }: { defaultProgram?: JoinProgram }) {
       submitLabel={isGirlsProgram ? "Join the waiting list" : "Submit application"}
       successTitle={thanks}
       successBody={
-        isGirlsProgram
-          ? "You’re on the #SUPERGirlsInSTEM waiting list. We’ll review your answers, keep you in the loop and invite you to our next Community IMPACT Activation (CIA)."
-          : "We’ve received the application. Our team will review it and contact you about next steps."
+        isPenPal
+          ? "You’re on the SGSF Global STEM Pen Pal Program waiting list. We’ll review your answers and share program details as soon as they’re ready."
+          : isGirlsProgram
+            ? "You’re on the #SUPERGirlsInSTEM waiting list. We’ll review your answers, keep you in the loop and invite you to our next Community IMPACT Activation (CIA)."
+            : "We’ve received the application. Our team will review it and contact you about next steps."
       }
     >
       <SelectField
@@ -146,7 +150,9 @@ export function JoinForm({ defaultProgram }: { defaultProgram?: JoinProgram }) {
       {isGirlsProgram && (
         <>
           <p className="rounded-xl bg-accent px-4 py-3 text-sm text-accent-foreground">
-            Our #SUPERGirlsInSTEM Mentorship Program is designed for 8th – 12th grade girls desiring to explore STEM as a career path, so a{" "}
+            {isPenPal
+              ? "Our SGSF Global STEM Pen Pal Program is SGSF’s newest program for girls, so a "
+              : "Our #SUPERGirlsInSTEM Mentorship Program is designed for 8th – 12th grade girls desiring to explore STEM as a career path, so a "}
             <strong>parent or guardian</strong> completes this form. <strong>Please Note:</strong> This step allows us to view the applicant’s alignment
             to SGSF’s mission, vision and core values. If selected, a full application will be used to assess program capability.
           </p>

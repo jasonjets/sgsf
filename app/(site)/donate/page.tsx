@@ -15,7 +15,8 @@ const funds = [
   "STEM activities and hands-on industry experiences",
   "Certifications for SUPERGirls",
   "Mentorships with industry leaders",
-  "Scholarships and continuation scholarships",
+  "Scholarships and continual education",
+  "Professional development and training",
   "Internships for rising leadHERs in STEM",
 ];
 
@@ -29,7 +30,7 @@ export default function DonatePage() {
       <PageHero
         eyebrow="GIVE"
         title="Invest in a girl’s future in STEM."
-        lead="With your donations and partnerships, girls like Kelly become leadHERs today, building a better family, business, economy and community for us all."
+        lead="With your donations and partnerships, girls like Kelly become leadHERs today, building a stronger family, business, economy, and community for us all."
       />
 
       <Section>

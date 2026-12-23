@@ -59,6 +59,7 @@ export const SPONSOR_INTERESTS = [
 export const JOIN_PROGRAMS = {
   "mentor-membership": "#SUPERGirlsInSTEM Mentorship",
   internships: "Project-Based Internship Program",
+  "global-pen-pal": "SGSF Global STEM Pen Pal Program",
 } as const;
 
 export const GRADES = ["8th", "9th", "10th", "11th", "12th"] as const;
@@ -130,7 +131,7 @@ export const sponsorSchema = z.object({
  * answers let SGSF assess alignment before inviting her to apply in full.
  */
 const parentApplication = z.object({
-  program: z.literal("mentor-membership"),
+  program: z.enum(["mentor-membership", "global-pen-pal"]),
   firstName: name,
   lastName: name,
   email,

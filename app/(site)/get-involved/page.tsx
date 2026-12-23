@@ -49,7 +49,7 @@ export default function GetInvolvedPage() {
             <SectionHeading
               eyebrow="Join a Program"
               title="Apply to SGSF Programming."
-              lead="“Membership has its perks!” Parents and guardians join the waiting list for the #SUPERGirlsInSTEM Mentorship Program. College and graduate students apply for the Project-Based Internship Program."
+              lead="“Membership has its perks!” Parents and guardians join the waiting list for the #SUPERGirlsInSTEM Mentorship Program or the SGSF Global STEM Pen Pal Program. College and graduate students apply for the Project-Based Internship Program."
             />
             <ul className="mt-6 space-y-2 text-sm">
               <li>
@@ -60,6 +60,11 @@ export default function GetInvolvedPage() {
               <li>
                 <Link href="/programs/internships" className="inline-flex items-center gap-1 font-semibold text-primary hover:gap-2">
                   About the Project-Based Internship Program <ArrowRight className="size-4" aria-hidden />
+                </Link>
+              </li>
+              <li>
+                <Link href="/programs/global-pen-pal" className="inline-flex items-center gap-1 font-semibold text-primary hover:gap-2">
+                  About the SGSF Global STEM Pen Pal Program <ArrowRight className="size-4" aria-hidden />
                 </Link>
               </li>
             </ul>

@@ -25,7 +25,7 @@ export const systemicGaps = {
 };
 
 export const beliefs =
-  "Being a SUPERGirl is a mindset that, when developed, nurtured and encouraged, IMPACTs. SGSF exists to break barriers and build bridges to strengthen the STEM pipeline where untapped talent thrives, SHINES, and collaborates to advance her economics for generations to come.";
+  "Being a SUPERGirl is a mindset that, when developed, nurtured, and encouraged, IMPACT is revealed. SGSF exists to break barriers and build bridges to strengthen the STEM pipeline where untapped talent thrives, SHINES, and collaborates to advance her economics for generations to come. Get connected. There’s a place for you to SHINE with us.";
 
 // The complete CREED, supplied by SGSF in December 2026. Shown centered and
 // unnumbered, with the credit set smaller and to the right.
@@ -50,8 +50,8 @@ export const creed = {
 };
 
 export const history = [
-  "SUPERGirls SHINE Foundation (SGSF) was established on March 11, 2016, as a 501(c)(3) tax-exempt organization focused on STEM, innovation and leadHERship for girls ages 10–17 in underserved and underrepresented communities.",
-  "Since then, SGSF has served more than 3,100 students, from 5th to middle school, to the collegiate level, and young professionals through its Workforce STEM career development programs.",
+  "SUPERGirls SHINE Foundation (SGSF) was established on March 11, 2016, as a 501(c)(3) tax-exempt organization focused on STEM, innovation and leadHERship for girls ages 10–17 in underserved and underrepresented communities, under the leadHERship of research scientist and STEM educator, Loretta Williams Gurnell.",
+  "Through intentional collaborations, strategic partnerships, and a commitment to our mission, our leadership team, mentors, and volunteers have supported more than 3,100 students, from 5th to middle school, to the collegiate level, and young professionals through our Workforce STEM career development programs.",
   "Studies show women make up half of the total U.S. college-educated workforce but only 28% of the science and engineering workforce (NSF, 2018), and women of color are even less represented. That is why we work to increase the number of our girls in STEM classes, degrees and careers, a goal we can achieve with community partners, sponsors and mentors like you.",
 ];
 
@@ -82,10 +82,10 @@ export const founder = {
   quote:
     "Simply put, when consistent Exposure plus Access with tangible Opportunity is shared, given and embraced by girls and women in underserved communities, families, businesses and communities are strengthened while economics are advanced.",
   story: [
-    "It was in the wake of my middle school science teaching experience that I realized girls who look like me were not engaged in science and ran from math. Although I saw this in previous positions, as the first Black higher education director of development and as a resource development director in the nonprofit sector, I remember Kelly’s impact on me as a middle school science educator.",
-    "Kelly was a 6th-grade girl who was shy with me at first, yet lit up one-on-one. She struggled with applying the content, terms and formulas, and if math was involved, she rarely raised her hand. She was not alone. After digging deeper, I found that many of her female peers shared the same lack of confidence and fear of being wrong, and frankly said science and math are for boys. I couldn’t believe it. I love science and math!",
+    "It was in the wake of my middle school science teaching experience that I realized girls who looked like me or from other marginalized communities were not engaged in science, and ran from math. Although I saw this in previous positions, as the first Black higher education director of development and as a resource development director in the nonprofit sector, I remember Kelly’s impact on me as a middle school science educator.",
+    "Kelly was a 6th-grade girl who was shy, with me at first, yet lit up one-on-one. She struggled with applying the content, terms, and formulas, and if math was involved, she rarely raised her hand. She was not alone. After digging deeper, I found that many of her female peers shared the same lack of confidence and fear of being wrong, and frankly said, “Science and math are for boys.” I couldn’t believe it. “I love science and math!”",
     "As a research scientist building community, skills, and networks through workforce, nonprofit & business strategies, I’ve committed my career to making sure every girl in my reach, every rising leadHER, gains exposure and access to the tools, tips, strategies and networks that build her self-awareness and confidence now, like Kelly. Kelly graduated from high school with honors, earning A’s in math and science and leading on her debate team, and later pursued her college degree in veterinary and animal science.",
-    "With your donations and partnerships, girls like Kelly become leadHERs today, building a better family, business, economy and community for us all.",
+    "With your donations and partnerships, girls like Kelly become leadHERs today, building a stronger family, business, economy, and community for us all.",
   ],
 };
 

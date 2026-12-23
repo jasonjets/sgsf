@@ -91,7 +91,7 @@ export default function DonatePage() {
 
           <aside className="space-y-6">
             <div className="overflow-hidden rounded-3xl">
-              <Photo img={photos.demoDay2021} sizes="(min-width: 1024px) 35vw, 100vw" className="aspect-[4/3]" />
+              <Photo img={photos.scholarshipCheck} sizes="(min-width: 1024px) 35vw, 100vw" className="aspect-[4/3]" />
             </div>
             <div className="rounded-3xl bg-secondary/70 p-7">
               <SectionHeading title="Where your gift goes" className="[&_h2]:text-2xl" />

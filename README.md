@@ -42,6 +42,17 @@ npm run db:migrate    # apply to the database in DATABASE_URL
 
 Run `db:migrate` against each Neon branch (production and preview) before forms are used there.
 
+## Constant Contact
+
+Every form also adds the person to a Constant Contact list (`lib/constant-contact.ts`). The newsletter and IMPACT Report sign-ups are added as explicit opt-ins; other forms are added with implicit permission. It stays off until these are set, and a Constant Contact error never blocks a form.
+
+1. Someone who can sign in to SGSF's Constant Contact account creates an app at https://app.constantcontact.com/pages/dma/portal/ ("Authorization Code Flow and Implicit Flow"), adds the Redirect URI `http://localhost:3999/callback`, and copies the API Key and Client Secret.
+2. Put them in `.env.local` as `CTCT_CLIENT_ID` and `CTCT_CLIENT_SECRET`.
+3. Run `node --env-file=.env.local scripts/constant-contact-connect.mjs` and approve access in the browser. The script saves `CTCT_REFRESH_TOKEN` to `.env.local` and lists your Constant Contact lists with their IDs.
+4. In Vercel (Production), set `CTCT_CLIENT_ID`, `CTCT_CLIENT_SECRET`, `CTCT_REFRESH_TOKEN` and one `CTCT_LIST_*` ID per form (see `.env.example`), run `db:migrate` (it adds the `integration_tokens` table), and redeploy.
+
+Constant Contact issues a new refresh token on every refresh; the site saves the latest in `integration_tokens`. If the connection ever stops (logged as `[constant-contact] token refresh failed`), run step 3 again and update `CTCT_REFRESH_TOKEN`.
+
 ## Checks
 
 ```bash

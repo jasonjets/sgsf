@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowUpRight, Download, Mail } from "lucide-react";
-import { NewsletterForm } from "@/components/forms/forms";
+import { Download, Mail } from "lucide-react";
+import { ImpactReportForm, NewsletterForm } from "@/components/forms/forms";
 import { PageHero, Section, SectionHeading } from "@/components/site/bits";
 import { ButtonLink } from "@/components/site/button-link";
 import { CtaTrio, NewsletterCard, StatBand } from "@/components/site/blocks";
 import { impactStatement, impactStats, latestImpactReport as report, systemicGaps } from "@/content/about";
 import { newsletters } from "@/content/newsletters";
-import { site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "IMPACT",
@@ -30,7 +29,7 @@ export default function ImpactPage() {
             <SectionHeading
               eyebrow="IMPACT Report"
               title="Our IMPACT Report"
-              lead="Our IMPACT Reports provide transformational metrics and stories of rising leadHERs. Request a copy and stay connected."
+              lead="Our IMPACT Reports provide transformational metrics and stories of rising leadHERs."
             />
             <p className="mt-6 text-sm font-semibold tracking-wider text-brand-teal uppercase">Latest report</p>
             <p className="mt-1 text-lg font-semibold">{report.title}</p>
@@ -39,18 +38,17 @@ export default function ImpactPage() {
                 <Download /> View the IMPACT Report
                 <span className="sr-only"> (PDF, {report.pdfSize}, opens in a new tab)</span>
               </ButtonLink>
-              <ButtonLink
-                href={site.connectUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="outline"
-                className="h-12 rounded-full px-6 text-base"
-              >
-                Request a copy <ArrowUpRight />
-                <span className="sr-only"> (opens in a new tab)</span>
-              </ButtonLink>
             </div>
             <p className="mt-3 text-xs text-muted-foreground">PDF · {report.pdfSize}</p>
+            <div className="mt-8 rounded-2xl border bg-card p-6">
+              <p className="text-lg font-semibold">Be the first to see our next IMPACT Report</p>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Get each new IMPACT Report delivered straight to your inbox.
+              </p>
+              <div className="mt-4">
+                <ImpactReportForm />
+              </div>
+            </div>
           </div>
           <a
             href={report.pdf}

@@ -175,6 +175,8 @@ export const formSchemas = {
   sponsor: sponsorSchema,
   join: joinSchema,
   newsletter: newsletterSchema,
+  /** Same fields as the newsletter, kept as its own list: people asking for IMPACT Reports. */
+  impactReport: newsletterSchema,
 } as const;
 
 export type FormType = keyof typeof formSchemas;
@@ -187,6 +189,7 @@ export const FORM_LABELS: Record<FormType, string> = {
   sponsor: "Sponsor / partner inquiry",
   join: "Program application",
   newsletter: "Newsletter signup",
+  impactReport: "IMPACT Report signup",
 };
 
 const MULTI_FIELDS = new Set(["interests", "days", "times"]);

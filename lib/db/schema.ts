@@ -34,3 +34,14 @@ export const submissions = pgTable(
 );
 
 export type Submission = typeof submissions.$inferSelect;
+
+/**
+ * Small key/value store for third-party credentials that change over time.
+ * Constant Contact issues a new refresh token on every refresh, so the latest
+ * one is kept here rather than in an environment variable.
+ */
+export const integrationTokens = pgTable("integration_tokens", {
+  name: text("name").primaryKey(),
+  value: text("value").notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});

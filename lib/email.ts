@@ -62,6 +62,10 @@ const CONFIRMATIONS: Partial<Record<FormType, { subject: string; body: string }>
   volunteer: { subject: "Thanks for volunteering with SGSF", body: "Thank you for offering your time to SUPERGirls SHINE Foundation! Our team will contact you about upcoming volunteer opportunities." },
   mentor: { subject: "Your SGSF mentor application", body: "Thank you for applying to mentor with SUPERGirls SHINE Foundation. Our team will review your application and contact you about next steps, including screening and training." },
   sponsor: { subject: "Thanks for your interest in partnering with SGSF", body: "Thank you for your interest in supporting SUPERGirls SHINE Foundation. A member of our team will follow up with sponsorship and partnership details." },
+  impactReport: {
+    subject: "You’re on the list for SGSF’s IMPACT Report",
+    body: `Thank you for your interest in SUPERGirls SHINE Foundation’s IMPACT. We’ll send you our next IMPACT Report as soon as it’s released. In the meantime, you can read our latest report here: ${site.url}/impact#report`,
+  },
   join: { subject: "Your SGSF program application", body: "Thank you for your interest in a SUPERGirls SHINE Foundation program. Our team will review your answers and contact you about next steps, including invitations to our Community IMPACT Activations (CIA)." },
 };
 
@@ -75,7 +79,8 @@ export async function sendSubmissionEmails(formType: FormType, data: Record<stri
   const who = [data.firstName, data.lastName].filter(Boolean).join(" ") || data.email;
   const jobs: Promise<unknown>[] = [];
 
-  if (formType !== "newsletter") {
+  // Mailing-list signups don't notify SGSF one by one; they're listed in the admin page.
+  if (formType !== "newsletter" && formType !== "impactReport") {
     jobs.push(
       r.emails.send({
         from: from(),

@@ -1,5 +1,6 @@
 "use server";
 
+import { addToConstantContact } from "@/lib/constant-contact";
 import { getDb } from "@/lib/db";
 import { contacts, submissions } from "@/lib/db/schema";
 import { sendSubmissionEmails } from "@/lib/email";
@@ -71,6 +72,7 @@ export async function submitForm(_prev: FormState, fd: FormData): Promise<FormSt
     return { status: "error", message: "Sorry, something went wrong saving your form. Please try again or email us." };
   }
 
-  await sendSubmissionEmails(formType, data);
+  // Both log their own failures and never throw: the submission is already saved.
+  await Promise.all([sendSubmissionEmails(formType, data), addToConstantContact(formType, data)]);
   return { status: "success", firstName: data.firstName };
 }

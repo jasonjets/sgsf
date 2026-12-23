@@ -224,3 +224,18 @@ export function NewsletterForm() {
     </FormShell>
   );
 }
+
+/** Its own list, separate from the newsletter: people who want the next IMPACT Report. */
+export function ImpactReportForm() {
+  return (
+    <FormShell
+      formType="impactReport"
+      compact
+      submitLabel="Keep me in the loop"
+      successTitle={() => "You’re on the list!"}
+      successBody="We’ll send you our next IMPACT Report as soon as it’s released."
+    >
+      <TextField name="email" label="Email address" type="email" required autoComplete="email" />
+    </FormShell>
+  );
+}

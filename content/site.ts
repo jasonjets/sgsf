@@ -63,8 +63,8 @@ export const mainNav: NavItem[] = [
       { href: "/about#vision", label: "Vision" },
       { href: "/about#values", label: "Core Values" },
       { href: "/about#herstory", label: "Our HERstory" },
-      { href: "/about#leadership", label: "leadHERship" },
-      { href: "/about#board", label: "Board" },
+      { href: "/about#board", label: "Board of Directors" },
+      { href: "/about#leadership", label: "Our Team" },
     ],
   },
   {

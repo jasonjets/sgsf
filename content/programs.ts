@@ -76,12 +76,12 @@ export const programs: Program[] = [
   {
     slug: "global-pen-pal",
     featured: true,
-    name: "Global STEM Pen Pal Program",
+    name: "SGSF Global STEM Pal Program",
     audience: "New program",
     summary: "SGSF’s newest program. Full details are coming soon.",
     image: photos.penPalEffectiveCommunication,
     intro: [
-      "The Global STEM Pen Pal Program is the newest addition to SGSF’s programs. Full program details are coming soon.",
+      "The SGSF Global STEM Pal Program is the newest addition to SGSF’s programs. Full program details are coming soon.",
       "Interested in taking part, or in bringing the program to your school or organization? Connect with us and we’ll follow up as soon as details are available.",
     ],
     cta: { label: "Connect with us", href: site.connectUrl },

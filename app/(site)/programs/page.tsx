@@ -7,7 +7,7 @@ import { featuredPrograms, otherPrograms } from "@/content/programs";
 export const metadata: Metadata = {
   title: "Programs",
   description:
-    "SGSF programs: the #SUPERGirlsInSTEM Mentorship Program, the Project-Based Internship Program and the Global STEM Pen Pal Program.",
+    "SGSF programs: the #SUPERGirlsInSTEM Mentorship Program, the Project-Based Internship Program and the SGSF Global STEM Pal Program.",
 };
 
 export default function ProgramsPage() {

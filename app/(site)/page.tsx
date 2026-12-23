@@ -70,7 +70,7 @@ export default function HomePage() {
           <SectionHeading
             eyebrow="Programs"
             title="A path from first spark to first career."
-            lead="From #SUPERGirlsInSTEM mentorship to project-based internships and the Global STEM Pen Pal Program, SGSF stays with girls and young women at every step."
+            lead="From #SUPERGirlsInSTEM mentorship to project-based internships and the SGSF Global STEM Pal Program, SGSF stays with girls and young women at every step."
           />
           <ButtonLink href="/programs" variant="outline" size="lg" className="h-11 rounded-full px-5">
             All programs <ArrowRight />

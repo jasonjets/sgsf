@@ -73,7 +73,7 @@ export const mainNav: NavItem[] = [
     children: [
       { href: "/programs/mentor-membership", label: "#SUPERGirlsInSTEM Mentorship" },
       { href: "/programs/internships", label: "Project-Based Internship Program" },
-      { href: "/programs/global-pen-pal", label: "Global STEM Pen Pal" },
+      { href: "/programs/global-pen-pal", label: "SGSF Global STEM Pal Program" },
       { href: "/programs", label: "All programs" },
     ],
   },
@@ -105,7 +105,7 @@ export const footerGroups: { title: string; links: NavItem[] }[] = [
     links: [
       { href: "/programs/mentor-membership", label: "#SUPERGirlsInSTEM Mentorship" },
       { href: "/programs/internships", label: "Project-Based Internship Program" },
-      { href: "/programs/global-pen-pal", label: "Global STEM Pen Pal" },
+      { href: "/programs/global-pen-pal", label: "SGSF Global STEM Pal Program" },
       { href: "/programs", label: "All Programs" },
     ],
   },

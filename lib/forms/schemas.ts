@@ -59,7 +59,7 @@ export const SPONSOR_INTERESTS = [
 export const JOIN_PROGRAMS = {
   "mentor-membership": "#SUPERGirlsInSTEM Mentorship",
   internships: "Project-Based Internship Program",
-  "global-pen-pal": "SGSF Global STEM Pen Pal Program",
+  "global-pen-pal": "SGSF Global STEM Pal Program",
 } as const;
 
 export const GRADES = ["8th", "9th", "10th", "11th", "12th"] as const;

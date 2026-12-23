@@ -82,10 +82,10 @@ export const mainNav: NavItem[] = [
     href: "/impact",
     label: "IMPACT",
     children: [
-      { href: "/impact#report", label: "IMPACT Report" },
-      { href: "/impact#newsletters", label: "Newsletters" },
       { href: "/about#sponsors", label: "Sponsors" },
       { href: "/about#partners", label: "Partner Affiliations" },
+      { href: "/impact#report", label: "IMPACT Report" },
+      { href: "/impact#newsletters", label: "Newsletters" },
     ],
   },
 ];

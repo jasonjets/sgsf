@@ -212,13 +212,13 @@ export const partnerReasons = [
 /** The latest IMPACT Report, shown on /impact#report. To publish a newer one,
  *  put the PDF in public/reports/ and a page-1 image in public/images/photos/. */
 export const latestImpactReport = {
-  title: "#SUPERGirlsInSTEM Day 2024 IMPACT Report",
-  pdf: "/reports/sgsf-impact-report-2024.pdf",
-  pdfSize: "7 MB",
+  title: "Fall 2025 KIPP Jumping Into STEM Workforce BOOTCAMP IMPACT Report",
+  pdf: "/reports/sgsf-impact-report-2025-fall-kipp-bootcamp.pdf",
+  pdfSize: "3.4 MB",
   cover: {
-    src: "/images/photos/impact-report-2024-cover.jpg",
+    src: "/images/photos/impact-report-2025-fall-cover.jpg",
     width: 900,
-    height: 1200,
-    alt: "Cover page of the #SUPERGirlsInSTEM Day 2024 IMPACT Report, with event photos and charts of participant information",
+    height: 1273,
+    alt: "First page of the Fall 2025 KIPP Jumping Into STEM Workforce BOOTCAMP IMPACT Report, with participant statistics, bootcamp benefits and event photos",
   },
 };

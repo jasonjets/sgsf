@@ -31,8 +31,7 @@ export default function ImpactPage() {
               title="Our IMPACT Report"
               lead="Our IMPACT Reports provide transformational metrics and stories of rising leadHERs."
             />
-            <p className="mt-6 text-sm font-semibold tracking-wider text-brand-teal uppercase">Latest report</p>
-            <p className="mt-1 text-lg font-semibold">{report.title}</p>
+            <p className="mt-6 text-lg font-semibold">{report.title}</p>
             <div className="mt-6 flex flex-wrap gap-3">
               <ButtonLink href={report.pdf} target="_blank" rel="noopener noreferrer" className="h-12 rounded-full px-6 text-base">
                 <Download /> View the IMPACT Report

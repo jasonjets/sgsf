@@ -82,6 +82,7 @@ export const mainNav: NavItem[] = [
     href: "/impact",
     label: "IMPACT",
     children: [
+      { href: "/get-involved#mentor", label: "Mentor / Volunteer" },
       { href: "/about#sponsors", label: "Sponsors" },
       { href: "/about#partners", label: "Partner Affiliations" },
       { href: "/impact#report", label: "IMPACT Report" },

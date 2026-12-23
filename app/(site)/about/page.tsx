@@ -143,7 +143,7 @@ export default function AboutPage() {
           </div>
           <div className="space-y-6">
             <div className="overflow-hidden rounded-3xl">
-              <Photo img={photos.groupPinkShirts} sizes="(min-width: 1024px) 40vw, 100vw" className="aspect-[16/10]" />
+              <Photo img={photos.groupPinkShirts} sizes="(min-width: 1024px) 40vw, 100vw" className="aspect-[16/9]" />
             </div>
             <div className="rounded-3xl border bg-card p-7">
               <h3 className="text-center text-xl font-semibold">{creed.title}</h3>

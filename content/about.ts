@@ -130,6 +130,16 @@ const logo = (file: string, width: number, height: number, name: string) => ({
 
 /** "2024 Sponsors" from the old Sponsor page. */
 export const sponsors: Partner[] = [
+  { name: "The Bill & Helen Crowder Foundation", logo: logo("bill-and-helen-crowder-foundation", 920, 266, "The Bill & Helen Crowder Foundation") },
+  { name: "The Gessner Foundation", logo: logo("gessner-foundation", 982, 141, "The Gessner Foundation") },
+  { name: "D’Juanna Hasberry", logo: logo("djuanna-hasberry", 847, 147, "D’Juanna Hasberry") },
+  { name: "Chevron Phillips Chemical", logo: logo("chevron-phillips-chemical", 807, 470, "Chevron Phillips Chemical") },
+  { name: "Comcast", logo: logo("comcast", 642, 258, "Comcast") },
+  { name: "Comerica", logo: logo("comerica", 982, 371, "Comerica") },
+  { name: "Syzygy", logo: logo("syzygy", 343, 436, "Syzygy") },
+  { name: "Technip Energies", logo: logo("technip-energies", 917, 478, "Technip Energies") },
+  { name: "Texas First Bank", logo: logo("texas-first-bank", 599, 128, "Texas First Bank") },
+  { name: "Topsoe", logo: logo("topsoe", 323, 79, "Topsoe"), logoScale: 0.8 },
   { name: "Halliburton Charitable Foundation", logo: logo("halliburton-foundation", 650, 158, "Halliburton Charitable Foundation") },
   { name: "ExxonMobil Foundation", logo: logo("exxonmobil-foundation", 225, 73, "ExxonMobil Foundation") },
   { name: "TC Energy", logo: logo("tc-energy", 734, 214, "TC Energy") },
@@ -153,6 +163,15 @@ const school = (file: string, width: number, height: number, name: string): Part
 /** School & university affiliates, cut from SGSF's single logo sheet. Three
  *  logos carry no readable school name; SGSF to confirm which schools they are. */
 export const schoolAffiliates: Partner[] = [
+  school("brazoswood-high-school", 103, 98, "Brazoswood High School"),
+  school("clements-high-school", 303, 296, "Clements High School"),
+  school("fort-bend-christian-academy", 158, 158, "Fort Bend Christian Academy"),
+  school("glenda-dawson-high-school", 204, 232, "Glenda Dawson High School"),
+  school("hightower-high-school", 267, 183, "Hightower High School"),
+  school("north-shore-middle-school", 439, 466, "North Shore Middle School"),
+  school("seabrook-intermediate", 276, 224, "Seabrook Intermediate"),
+  school("young-womens-college-preparatory-academy", 392, 440, "Young Women’s College Preparatory Academy"),
+  school("kipp-journey-collegiate", 339, 93, "KIPP Journey Collegiate"),
   school("abeka-academy", 121, 82, "Abeka Academy"),
   school("bondy-intermediate", 81, 82, "Elmer G. Bondy Intermediate"),
   school("cobb-cougars", 84, 82, "Cobb Cougars"),

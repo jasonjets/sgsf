@@ -130,29 +130,24 @@ const logo = (file: string, width: number, height: number, name: string) => ({
 
 /** "2024 Sponsors" from the old Sponsor page. */
 export const sponsors: Partner[] = [
+  { name: "Flowserve Cares", logo: logo("flowserve-cares", 415, 394, "Flowserve Cares") },
+  { name: "Halliburton Charitable Foundation", logo: logo("halliburton-foundation", 650, 158, "Halliburton Charitable Foundation") },
+  { name: "Microsoft", logo: logo("microsoft", 617, 177, "Microsoft") },
+  { name: "HomeBank", logo: logo("homebank", 516, 156, "HomeBank") },
+  { name: "Civitas", logo: logo("civitas", 800, 242, "Civitas") },
   { name: "The Bill & Helen Crowder Foundation", logo: logo("bill-and-helen-crowder-foundation", 920, 266, "The Bill & Helen Crowder Foundation") },
   { name: "The Gessner Foundation", logo: logo("gessner-foundation", 982, 141, "The Gessner Foundation") },
   { name: "D’Juanna Hasberry", logo: logo("djuanna-hasberry", 847, 147, "D’Juanna Hasberry") },
   { name: "Chevron Phillips Chemical", logo: logo("chevron-phillips-chemical", 807, 470, "Chevron Phillips Chemical") },
+  { name: "Topsoe", logo: logo("topsoe", 323, 79, "Topsoe"), logoScale: 0.8 },
   { name: "Comcast", logo: logo("comcast", 642, 258, "Comcast") },
   { name: "Comerica", logo: logo("comerica", 982, 371, "Comerica") },
   { name: "Syzygy", logo: logo("syzygy", 343, 436, "Syzygy") },
   { name: "Technip Energies", logo: logo("technip-energies", 917, 478, "Technip Energies") },
   { name: "Texas First Bank", logo: logo("texas-first-bank", 599, 128, "Texas First Bank") },
-  { name: "Topsoe", logo: logo("topsoe", 323, 79, "Topsoe"), logoScale: 0.8 },
-  { name: "Halliburton Charitable Foundation", logo: logo("halliburton-foundation", 650, 158, "Halliburton Charitable Foundation") },
   { name: "ExxonMobil Foundation", logo: logo("exxonmobil-foundation", 225, 73, "ExxonMobil Foundation") },
   { name: "TC Energy", logo: logo("tc-energy", 734, 214, "TC Energy") },
-  { name: "New York Life Foundation", logo: logo("new-york-life-foundation", 559, 206, "New York Life Foundation"), logoScale: 1.15 },
   { name: "Houston Methodist", logo: logo("houston-methodist-navy", 1218, 448, "Houston Methodist") },
-  { name: "Flowserve Cares", logo: logo("flowserve-cares", 415, 394, "Flowserve Cares") },
-  { name: "Air Liquide", logo: logo("air-liquide", 390, 152, "Air Liquide"), logoScale: 1.12 },
-  { name: "Civitas", logo: logo("civitas", 800, 242, "Civitas") },
-  { name: "CI&T", logo: logo("ci-and-t", 626, 285, "CI&T") },
-  { name: "ResMan", logo: logo("resman", 406, 116, "ResMan") },
-  { name: "HomeBank", logo: logo("homebank", 223, 78, "HomeBank") },
-  { name: "Pearland Innovation Hub", logo: logo("pearland-innovation-hub-blue", 642, 282, "Pearland Innovation Hub"), logoScale: 1.15 },
-  { name: "Microsoft", logo: logo("microsoft", 617, 177, "Microsoft") },
 ];
 
 const school = (file: string, width: number, height: number, name: string): Partner => ({
@@ -163,6 +158,10 @@ const school = (file: string, width: number, height: number, name: string): Part
 /** School & university affiliates, cut from SGSF's single logo sheet. Three
  *  logos carry no readable school name; SGSF to confirm which schools they are. */
 export const schoolAffiliates: Partner[] = [
+  school("houston-community-college", 118, 75, "Houston Community College"),
+  school("san-jacinto-college", 339, 654, "San Jacinto College"),
+  school("university-of-houston-clear-lake", 150, 106, "University of Houston–Clear Lake"),
+  school("university-of-st-thomas", 134, 123, "University of St. Thomas"),
   school("brazoswood-high-school", 103, 98, "Brazoswood High School"),
   school("clements-high-school", 303, 296, "Clements High School"),
   school("fort-bend-christian-academy", 158, 158, "Fort Bend Christian Academy"),

@@ -9,13 +9,13 @@ export const metadata: Metadata = { title: "Privacy Policy" };
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy Policy" updated="December 16, 2026">
+    <LegalPage title="Privacy Policy" updated="December 23, 2026">
       <p>
-        {site.name} (“SGSF,” “we,” “us”) respects your privacy. This policy explains what information this website collects, why,
-        and how we protect it.
+        {site.name} (“SGSF,” “we,” “us”) respects your privacy. This policy explains what information we collect through this
+        website and through our full program applications, why, and how we protect it.
       </p>
 
-      <h2>What we collect</h2>
+      <h2>What we collect on this website</h2>
       <p>We only collect information you choose to give us through the forms on this site:</p>
       <ul>
         <li>
@@ -27,17 +27,36 @@ export default function PrivacyPage() {
           <strong>Waiting-list forms for girls in 8th–12th grade:</strong> completed by a parent or guardian. We collect the parent or
           guardian’s name, email and direct cell number, whether their employer matches gifts, an annual average income range, how
           many people live in the home and the home ZIP code, plus the girl’s first name, grade, school and the school’s ZIP code.
-          We ask for the household answers so we can assess alignment with SGSF’s mission before inviting a full application. We do
-          not ask for a child’s email address, phone number or date of birth.
+          We ask for the household answers so we can assess alignment with SGSF’s mission before inviting a full application. These
+          website forms do not ask for a child’s email address, phone number or date of birth.
         </li>
         <li>
-          <strong>College program applications:</strong> applicants confirm they are 18 or older and share their name, contact
-          details, school, major and graduation year.
+          <strong>Project-Based Internship Program interest forms:</strong> applicants share their name, contact details, school, major and
+          graduation year, and tell us they are 18 or older. We do not independently verify an applicant’s age.
         </li>
         <li>
           <strong>Newsletter:</strong> your email address.
         </li>
       </ul>
+
+      <h2>Full program applications</h2>
+      <p>
+        When we invite a student to fully apply for a program, the application asks for more information than the website forms do:
+      </p>
+      <ul>
+        <li>
+          <strong>Mentorship and membership applications</strong> (girls in 8th–12th grade): the student’s own contact details,
+          such as her email address and cell phone number, along with the information needed to enroll her in the program.
+        </li>
+        <li>
+          <strong>Project-Based Internship Program applications:</strong> the applicant’s date of birth and other personal details needed to
+          enroll them in the program.
+        </li>
+      </ul>
+      <p>
+        We use this information only to run our programs and to stay in touch with participants and their families, and we protect
+        it the same way as the information collected on this website.
+      </p>
 
       <h2>Children’s privacy</h2>
       <p>

@@ -1,5 +1,6 @@
 // Conversion events (donate clicks, form submits) pushed to the dataLayer.
-// Wire Google Tag Manager / Ad Grants conversions to these when ready.
+// Google Tag Manager (components/site/google-tag-manager.tsx) reads them; use
+// each event name as a Custom Event trigger there.
 
 type Params = Record<string, string | number | boolean | undefined>;
 

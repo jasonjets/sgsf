@@ -18,7 +18,7 @@ export const newsletters: Newsletter[] = [
     slug: "2026-10-special-edition",
     title: "Dose of SHINE: Special Edition, October 2026",
     date: "2026-10-07",
-    summary: "An alumna spotlight on Maxine “Max” Cramer, our Mentor & Member Kick-off, IGNITE Possibilities and Houston-area STEM activities.",
+    summary: "An alumnae spotlight on Maxine “Max” Cramer, our Mentor & Member Kick-off, IGNITE Possibilities and Houston-area STEM activities.",
     cover: cover("dose-of-shine-2026-10-special-edition", "Cover of the October 2026 Special Edition Dose of SHINE newsletter: lead with VISION!"),
     canvaUrl: "https://www.canva.com/design/DAHT01I66ho/1Zw7Egm6QaVqU1_nksCfMg/view",
     pages: 9,

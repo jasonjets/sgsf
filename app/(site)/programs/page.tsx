@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { PageHero, Section } from "@/components/site/bits";
 import { CtaTrio, ProgramCard, SplitFeature } from "@/components/site/blocks";
 import { photos } from "@/content/images";
@@ -36,7 +38,11 @@ export default function ProgramsPage() {
       )}
       <SplitFeature id="alumnae" img={photos.internPanel} eyebrow="Coming soon" title="SGSF Alumnae Network Association">
         <p>Once a SUPERGirl, always a SUPERGirl. The SGSF Alumnae Network Association will keep our graduates connected to SGSF and to each other as they grow in college, careers and leadership.</p>
-        <p>Details are coming soon.</p>
+        <p>
+          <Link href="/alumnae" className="inline-flex items-center gap-1 font-semibold text-primary hover:gap-2">
+            About the Alumnae Network <ArrowRight className="size-4" aria-hidden />
+          </Link>
+        </p>
       </SplitFeature>
       <CtaTrio />
     </>

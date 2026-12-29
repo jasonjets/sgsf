@@ -40,7 +40,7 @@ const LABELS: Record<string, string> = {
   annualIncome: "Annual average income",
   householdSize: "People living in the home",
   homeZip: "Home ZIP code",
-  girlFirstName: "Girl’s first name",
+  girlFirstName: "Student’s first name",
   grade: "Grade",
   school: "School",
   schoolZip: "School ZIP code",

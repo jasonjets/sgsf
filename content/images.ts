@@ -46,6 +46,11 @@ export const galleryImages = {
   tea: img("gallery/ladies-girls-tea.jpg", 2000, 1333, "Women and girls in dresses posing together on stage at the Ladies & Girls Tea"),
 };
 
+export const flyerImages = {
+  leadhershipSeries2027: img("flyers/leadhership-series-2027.jpg", 1092, 1440, "Flyer: leadHERship Series, Uncover the leadHER in you. January 26, April 27, June 29 and October 26, 6:30 to 8:15 p.m., open to the public"),
+  retreat2027: img("flyers/citywide-leadhership-retreat-2027.jpg", 1600, 2070, "Flyer: You’re invited to the Citywide leadHERship Retreat, January 23, 2027, 9 a.m. to 3 p.m., check-in and photos at 8 a.m., invitation only"),
+};
+
 export const peopleImages = {
   loretta: img("people/loretta-williams-gurnell.jpg", 800, 800, "Portrait of Loretta Williams Gurnell"),
   re: img("people/re-kenebrew.jpg", 400, 400, "Portrait of Clintarista “Re” Kenebrew"),

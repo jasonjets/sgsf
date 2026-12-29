@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ArrowRight, Check, Play } from "lucide-react";
+import { ArrowRight, Check, Heart, Play } from "lucide-react";
 import { Eyebrow, Section, SectionHeading } from "@/components/site/bits";
 import { CtaTrio, Photo, ProgramCard } from "@/components/site/blocks";
 import { ButtonLink } from "@/components/site/button-link";
+import { DropDown } from "@/components/site/drop-down";
+import { ZeffyForm } from "@/components/site/zeffy-form";
 import { featuredPrograms, getProgram, programs } from "@/content/programs";
 
 export function generateStaticParams() {
@@ -22,6 +24,7 @@ export default async function ProgramPage({ params }: { params: Promise<{ slug: 
   const others = featuredPrograms.filter((p) => p.slug !== program.slug);
   // Programs without a benefits list have a short intro, so their section is laid out tighter.
   const compact = !program.benefits;
+  const shortHighlights = program.highlights?.every((h) => h.length <= 35);
 
   return (
     <>
@@ -100,9 +103,10 @@ export default async function ProgramPage({ params }: { params: Promise<{ slug: 
             )}
           </div>
           {program.highlights && program.highlights.length > 0 && (
-          <aside className="h-fit rounded-3xl bg-secondary/70 p-7">
+          // A longer list leads, because the text beside it follows on from it.
+          <aside className={`h-fit rounded-3xl bg-secondary/70 p-7 ${compact && !shortHighlights ? "order-first" : ""}`}>
             <h2 className="text-xl font-semibold">{program.highlightsTitle}</h2>
-            {compact ? (
+            {compact && shortHighlights ? (
               // Short items (e.g. degrees) as tags, so the box stays about as tall as the intro beside it.
               <ul className="mt-5 flex flex-wrap gap-2">
                 {program.highlights.map((h) => (
@@ -128,6 +132,24 @@ export default async function ProgramPage({ params }: { params: Promise<{ slug: 
           )}
         </div>
       </Section>
+
+      {program.donateUrl && (
+        <Section id="give" className="pt-0 sm:pt-0">
+          <SectionHeading eyebrow="GIVE" title="Support this program" center className="mx-auto" />
+          <DropDown
+            id="give-form"
+            className="mx-auto mt-8 max-w-3xl"
+            buttonClassName="mx-auto"
+            label={
+              <>
+                <Heart className="size-4 fill-current" aria-hidden /> Give to this program
+              </>
+            }
+          >
+            <ZeffyForm url={program.donateUrl} title={program.name} />
+          </DropDown>
+        </Section>
+      )}
 
       <Section className="bg-secondary/60">
         <h2 className="text-2xl font-semibold">More programs</h2>

@@ -15,7 +15,7 @@ const wixRedirects: [string, string][] = [
   ["/meet-our-board", "/about#board"],
   ["/leadership", "/about#leadership"],
   ["/partners", "/about#partners"],
-  ["/alumna", "/about"],
+  ["/alumna", "/alumnae"],
   ["/success-stories", "/news"],
   ["/data-reports", "/impact#report"],
   ["/gallery", "/events#gallery"],

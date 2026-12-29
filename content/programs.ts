@@ -77,14 +77,24 @@ export const programs: Program[] = [
     slug: "global-pen-pal",
     featured: true,
     name: "SGSF Global STEM Pal Program",
-    audience: "New program",
-    summary: "SGSF’s newest program. Full details are coming soon.",
+    audience: "New program · Open to all students",
+    summary:
+      "The SUPERGirls SHINE Foundation’s Global STEM Pal Program connects students domestically and internationally through STEM education, cultural exchange, and meaningful collaboration.",
     image: photos.penPalEffectiveCommunication,
     intro: [
-      "The SGSF Global STEM Pal Program is the newest addition to SGSF’s programs. Full program details are coming soon.",
-      "Interested in taking part, or in bringing the program to your school or organization? Connect with us and we’ll follow up as soon as details are available.",
+      "Through these experiences, students are empowered to think beyond their communities, embrace cultural diversity, and become the next generation of globally minded STEM leaders.",
+      "Interested in taking part, or in bringing the program to your school or organization? Connect with us and we’ll follow up.",
+    ],
+    highlightsTitle: "By connecting students across the United States and Kenya, the program creates opportunities to:",
+    highlights: [
+      "Inspire STEM education domestically and globally.",
+      "Build meaningful relationships and strengthen communities.",
+      "Expand cultural awareness beyond borders.",
+      "Engage in collaborative STEM projects, activities, and educational camps.",
+      "Develop global leadership skills and broaden perspectives.",
     ],
     cta: { label: "Connect with us", href: site.connectUrl },
+    donateUrl: "https://www.zeffy.com/en-US/donation-form/global-stem-pal-program",
   },
 ];
 

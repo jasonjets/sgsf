@@ -33,6 +33,14 @@ npm run dev                  # http://localhost:3000
 
 Content is in typed files for now, so a missing field fails the build. When SGSF picks a CMS, it replaces the `content/` files without changing the pages.
 
+## Add an event flyer
+
+An event with a flyer automatically gets a thumbnail on its card and its own page at `/events/<slug>`. Events without one stay as plain cards.
+
+1. Save the flyer as a JPG (about 1600 px wide) in `public/images/flyers/`.
+2. Add it to `flyerImages` in `content/images.ts`, with its size and alt text covering what the flyer says.
+3. In `content/events.ts`, set `flyer` on the event. Optional: `details` (paragraphs and a bulleted list), `panelists` (name, role, LinkedIn link) and `registerUrl`.
+
 ## Database
 
 ```bash

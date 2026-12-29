@@ -23,6 +23,8 @@ export type Program = {
   highlights?: string[];
   benefits?: { title: string; items: string[] };
   cta: { label: string; href: string };
+  /** Zeffy donation form for this program, embedded on its page. */
+  donateUrl?: string;
   /** YouTube videos shown under the hero. A video without youtubeId shows a
    *  "coming soon" placeholder over its poster photo. */
   videos?: { eyebrow: string; title: string; lead?: string; items: { title: string; caption?: string; youtubeId?: string; poster: Img }[] };
@@ -58,6 +60,12 @@ export type SgsfEvent = {
   note?: string;
   /** Registration form; shows a Register link on upcoming events. */
   registerUrl?: string;
+  /** Event flyer. Gives the event its own page (/events/slug) with the flyer shown large. */
+  flyer?: Img;
+  /** Panelists, listed by name and linked to LinkedIn when there is a link. */
+  panelists?: { name: string; role?: string; linkedin?: string }[];
+  /** Extra information for the event's own page. */
+  details?: { paragraphs?: string[]; list?: { title: string; items: string[] } };
   image?: Img;
 };
 

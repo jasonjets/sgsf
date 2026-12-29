@@ -66,10 +66,35 @@ export function ProgramCard({ program }: { program: Program }) {
   );
 }
 
+export function Panelists({ event, className }: { event: SgsfEvent; className?: string }) {
+  if (!event.panelists?.length) return null;
+  return (
+    <div className={className}>
+      <p className="font-semibold">Panelists</p>
+      <ul className="mt-1 space-y-1">
+        {event.panelists.map((p) => (
+          <li key={p.name}>
+            {p.linkedin ? (
+              <a href={p.linkedin} target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline underline-offset-2">
+                {p.name}
+                <span className="sr-only"> on LinkedIn (opens in a new tab)</span>
+              </a>
+            ) : (
+              <span className="font-medium">{p.name}</span>
+            )}
+            {p.role && <span className="text-muted-foreground">, {p.role}</span>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export function EventCard({ event, past }: { event: SgsfEvent; past?: boolean }) {
   const { month, day, year } = dateParts(event.date);
   return (
-    <article className="flex gap-4 rounded-2xl border bg-card p-5">
+    <article className="@container rounded-2xl border bg-card p-5">
+      <div className="flex gap-4">
       <div className={cn("grid h-20 w-16 shrink-0 place-items-center rounded-xl text-center leading-none", past ? "bg-muted text-muted-foreground" : "bg-primary text-primary-foreground")}>
         <div>
           <p className="text-xs font-semibold tracking-wider uppercase">{month}</p>
@@ -77,7 +102,8 @@ export function EventCard({ event, past }: { event: SgsfEvent; past?: boolean })
           <p className="mt-1 text-[11px]">{year}</p>
         </div>
       </div>
-      <div className="min-w-0">
+      <div className="flex min-w-0 flex-1 flex-col gap-4 @md:flex-row @md:justify-between">
+        <div className="min-w-0">
         <h3 className="font-semibold">{event.name}</h3>
         <p className="mt-1 flex items-center gap-1.5 text-sm text-muted-foreground">
           <CalendarDays className="size-3.5 shrink-0" aria-hidden />
@@ -91,17 +117,32 @@ export function EventCard({ event, past }: { event: SgsfEvent; past?: boolean })
           {event.summary}
           {event.note && <strong className="font-semibold"> {event.note}</strong>}
         </p>
+        <Panelists event={event} className="mt-3 text-sm" />
         {event.registerUrl && !past && (
-          <a
-            href={event.registerUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            // Events with their own page register there; the rest go straight to the form.
+            href={event.flyer ? `/events/${event.slug}#register` : event.registerUrl}
+            {...(event.flyer ? {} : { target: "_blank", rel: "noopener noreferrer" })}
             className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-primary hover:gap-1.5 hover:underline"
           >
-            Register <ArrowUpRight className="size-4" aria-hidden />
-            <span className="sr-only"> for {event.name} on {fmtDate(event.date, "long")} (opens in a new tab)</span>
-          </a>
+            Register {event.flyer ? <ArrowRight className="size-4" aria-hidden /> : <ArrowUpRight className="size-4" aria-hidden />}
+            <span className="sr-only"> for {event.name} on {fmtDate(event.date, "long")}{!event.flyer && " (opens in a new tab)"}</span>
+          </Link>
         )}
+        </div>
+        {/* Beside the text where the card is wide enough, below it where it isn't. */}
+        {event.flyer && (
+          <Link href={`/events/${event.slug}`} className="group w-32 shrink-0 text-sm font-semibold text-primary">
+            <span className="block overflow-hidden rounded-lg border shadow-sm transition-shadow group-hover:shadow-md">
+              <Photo img={event.flyer} sizes="128px" className="h-auto" />
+            </span>
+            <span className="mt-2 inline-flex items-center gap-1 group-hover:underline">
+              View flyer <ArrowRight className="size-4" aria-hidden />
+              <span className="sr-only"> and details for {event.name} on {fmtDate(event.date, "long")}</span>
+            </span>
+          </Link>
+        )}
+      </div>
       </div>
     </article>
   );

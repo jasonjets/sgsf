@@ -121,19 +121,19 @@ type JoinProgram = keyof typeof JOIN_PROGRAMS;
 
 export function JoinForm({ defaultProgram }: { defaultProgram?: JoinProgram }) {
   const [program, setProgram] = useState<JoinProgram | "">(defaultProgram ?? "");
-  // Programs for girls: a parent or guardian completes the form (no child contact details).
-  const isGirlsProgram = program === "mentor-membership" || program === "global-pen-pal";
+  // Programs for 8th – 12th graders: a parent or guardian completes the form (no child contact details).
+  const isParentForm = program === "mentor-membership" || program === "global-pen-pal";
   const isPenPal = program === "global-pen-pal";
 
   return (
     <FormShell
       formType="join"
-      submitLabel={isGirlsProgram ? "Join the waiting list" : "Submit application"}
+      submitLabel={isParentForm ? "Join the waiting list" : "Submit application"}
       successTitle={thanks}
       successBody={
         isPenPal
           ? "You’re on the SGSF Global STEM Pal Program waiting list. We’ll review your answers and share program details as soon as they’re ready."
-          : isGirlsProgram
+          : isParentForm
             ? "You’re on the #SUPERGirlsInSTEM waiting list. We’ll review your answers, keep you in the loop and invite you to our next Community IMPACT Activation (CIA)."
             : "We’ve received the application. Our team will review it and contact you about next steps."
       }
@@ -147,11 +147,11 @@ export function JoinForm({ defaultProgram }: { defaultProgram?: JoinProgram }) {
         onChange={(v) => setProgram(v as JoinProgram)}
       />
 
-      {isGirlsProgram && (
+      {isParentForm && (
         <>
           <p className="rounded-xl bg-accent px-4 py-3 text-sm text-accent-foreground">
             {isPenPal
-              ? "Our SGSF Global STEM Pal Program is SGSF’s newest program for girls, so a "
+              ? "Our SGSF Global STEM Pal Program, SGSF’s newest program, is open to all students in 8th – 12th grade, so a "
               : "Our #SUPERGirlsInSTEM Mentorship Program is designed for 8th – 12th grade girls desiring to explore STEM as a career path, so a "}
             <strong>parent or guardian</strong> completes this form. <strong>Please Note:</strong> This step allows us to view the applicant’s alignment
             to SGSF’s mission, vision and core values. If selected, a full application will be used to assess program capability.
@@ -172,9 +172,9 @@ export function JoinForm({ defaultProgram }: { defaultProgram?: JoinProgram }) {
             <TextField name="homeZip" label="Home ZIP code" inputMode="numeric" required autoComplete="postal-code" />
           </fieldset>
           <fieldset className="space-y-4">
-            <legend className="text-sm font-semibold">Your daughter’s information</legend>
+            <legend className="text-sm font-semibold">{isPenPal ? "Your student’s information" : "Your daughter’s information"}</legend>
             <Row>
-              <TextField name="girlFirstName" label="Her first name" required autoComplete="off" />
+              <TextField name="girlFirstName" label={isPenPal ? "Student’s first name" : "Her first name"} required autoComplete="off" />
               <SelectField name="grade" label="Current grade" options={GRADES} required />
             </Row>
             <Row>
@@ -184,7 +184,7 @@ export function JoinForm({ defaultProgram }: { defaultProgram?: JoinProgram }) {
           </fieldset>
           <TextAreaField
             name="message"
-            label="What are some topics or opportunities your daughter is excited to explore?"
+            label={`What are some topics or opportunities your ${isPenPal ? "student" : "daughter"} is excited to explore?`}
             required
             rows={3}
           />
@@ -199,7 +199,7 @@ export function JoinForm({ defaultProgram }: { defaultProgram?: JoinProgram }) {
         </>
       )}
 
-      {program && !isGirlsProgram && (
+      {program && !isParentForm && (
         <>
           <NameEmailPhone />
           <Row>
